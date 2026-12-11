@@ -311,37 +311,7 @@ function meterMeasure(){
 $('meterMeasure').addEventListener('click',meterMeasure);
 $('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona el punto y pulsa Medir';$('meterStatus').textContent='Función seleccionada: '+$('meterMode').selectedOptions[0].text});
 $('meterPoint').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Pulsa Medir para obtener la lectura';});
-// Banco de fallas didácticas: casos independientes del mando principal del simulador.
-const diagnosticCases=[
-{level:'Básico',symptom:'El motor no arranca. Al pulsar Marcha, KM1 no se energiza.',measurements:['QF1: salida sin tensión en una fase.','S0 NC: continuidad correcta.','RT1 95-96: cerrado.','Bobina KM1: resistencia dentro de rango.'],options:['QF1 abierto o disparado','Pulsador S0 abierto','Bobina KM1 interrumpida'],answer:0,solution:'QF1 está abierto/disparado: no entrega alimentación al circuito. Verifica la causa de la apertura y la protección antes de reponerlo.'},
-{level:'Básico',symptom:'El motor no arranca y la bobina KM1 no recibe tensión de mando.',measurements:['QF1: alimentación presente.','S0: contacto NC sin continuidad al pulsarlo en reposo.','RT1 95-96: cerrado.','Bobina KM1: continuidad correcta.'],options:['Contacto NC de S0 defectuoso','Relé térmico disparado','Motor con carga excesiva'],answer:0,solution:'El contacto NC de S0 está abierto en reposo. El circuito de mando queda interrumpido antes de llegar a la bobina.'},
-{level:'Intermedio',symptom:'El motor se detiene después de funcionar y el indicador RT1 señala disparo.',measurements:['QF1: permanece cerrado.','KM1: bobina desenergizada.','RT1 95-96: abierto.','Corriente medida antes del disparo: superior al ajuste del relé.'],options:['Disparo por sobrecarga de RT1','Fallo del contacto auxiliar 13-14','Fallo mecánico del pulsador Marcha'],answer:0,solution:'RT1 actuó por sobrecarga. Investiga la corriente, la carga mecánica y el ajuste del relé; no rearme sin identificar la causa.'},
-{level:'Intermedio',symptom:'El motor arranca mientras se mantiene pulsado Marcha, pero se detiene al soltarlo.',measurements:['QF1: correcto.','S0 NC y RT1 95-96: cerrados.','Bobina KM1: energizada mientras S1 está pulsado.','Auxiliar KM1 13-14: no cierra al energizarse KM1.'],options:['Contacto auxiliar 13-14 defectuoso','Contacto principal KM1 soldado','RT1 ajustado demasiado alto'],answer:0,solution:'El auxiliar NO 13-14 no realiza el enclavamiento. El motor solo permanece en marcha mientras S1 alimenta la bobina.'},
-{level:'Avanzado',symptom:'La bobina KM1 recibe tensión correcta, pero el motor no recibe las tres fases.',measurements:['Tensión de mando A1-A2: nominal.','KM1: bobina energizada.','Dos contactos principales: continuidad cerrada.','Tercer polo principal: circuito abierto.'],options:['Un polo principal de KM1 está dañado','Contacto auxiliar 13-14 abierto','S0 NC abierto'],answer:0,solution:'Un contacto principal de KM1 no cierra. El contactor requiere inspección y sustitución/reparación según fabricante; no se debe puentear.'}
-];
-let diagCurrent=null,diagSolved=0,diagCorrect=0,diagLocked=false;
-function newDiagnosticCase(){
- diagCurrent=diagnosticCases[Math.floor(Math.random()*diagnosticCases.length)];diagLocked=false;
- $('diagLevel').textContent='Caso de diagnóstico · Nivel '+diagCurrent.level;
- $('diagSymptom').textContent=diagCurrent.symptom;
- $('diagMeasurements').innerHTML=diagCurrent.measurements.map(x=>'• '+x).join('<br>');
- $('diagOptions').innerHTML=diagCurrent.options.map((x,i)=>'<label style="display:block"><input type="radio" name="diagAnswer" value="'+i+'"> '+x+'</label>').join('');
- $('diagFeedback').textContent='Analiza los síntomas y selecciona una causa probable.';
- $('diagFeedback').className='feedback';
- $('diagCheck').disabled=false;
-}
-$('diagNew').addEventListener('click',newDiagnosticCase);
-$('diagCheck').addEventListener('click',()=>{
- if(!diagCurrent||diagLocked)return;
- const selected=document.querySelector('input[name="diagAnswer"]:checked');
- if(!selected){$('diagFeedback').textContent='Selecciona una hipótesis antes de comprobar.';return}
- diagLocked=true;diagSolved++;
- const correct=Number(selected.value)===diagCurrent.answer;if(correct)diagCorrect++;
- $('diagFeedback').textContent=(correct?'Correcto. ':'No es correcto. ') + diagCurrent.solution;
- $('diagFeedback').className='feedback '+(correct?'correct':'incorrect');
- $('diagScore').textContent='Casos resueltos: '+diagSolved+' · Aciertos: '+diagCorrect;
- $('diagCheck').disabled=true;
-});
+
 
 </script>
 <script>
@@ -406,5 +376,38 @@ function finishQuiz(){
 $('quizStart').addEventListener('click',startQuiz);
 $('clearQuizHistory').addEventListener('click',()=>{if(confirm('¿Borrar todos los resultados guardados en este navegador?')){localStorage.removeItem(HISTORY_KEY);renderQuizHistory()}});
 renderQuizHistory();
+</script>
+<script>
+// Banco de fallas didácticas: casos independientes del mando principal del simulador.
+const diagnosticCases=[
+{level:'Básico',symptom:'El motor no arranca. Al pulsar Marcha, KM1 no se energiza.',measurements:['QF1: salida sin tensión en una fase.','S0 NC: continuidad correcta.','RT1 95-96: cerrado.','Bobina KM1: resistencia dentro de rango.'],options:['QF1 abierto o disparado','Pulsador S0 abierto','Bobina KM1 interrumpida'],answer:0,solution:'QF1 está abierto/disparado: no entrega alimentación al circuito. Verifica la causa de la apertura y la protección antes de reponerlo.'},
+{level:'Básico',symptom:'El motor no arranca y la bobina KM1 no recibe tensión de mando.',measurements:['QF1: alimentación presente.','S0: contacto NC sin continuidad al pulsarlo en reposo.','RT1 95-96: cerrado.','Bobina KM1: continuidad correcta.'],options:['Contacto NC de S0 defectuoso','Relé térmico disparado','Motor con carga excesiva'],answer:0,solution:'El contacto NC de S0 está abierto en reposo. El circuito de mando queda interrumpido antes de llegar a la bobina.'},
+{level:'Intermedio',symptom:'El motor se detiene después de funcionar y el indicador RT1 señala disparo.',measurements:['QF1: permanece cerrado.','KM1: bobina desenergizada.','RT1 95-96: abierto.','Corriente medida antes del disparo: superior al ajuste del relé.'],options:['Disparo por sobrecarga de RT1','Fallo del contacto auxiliar 13-14','Fallo mecánico del pulsador Marcha'],answer:0,solution:'RT1 actuó por sobrecarga. Investiga la corriente, la carga mecánica y el ajuste del relé; no rearme sin identificar la causa.'},
+{level:'Intermedio',symptom:'El motor arranca mientras se mantiene pulsado Marcha, pero se detiene al soltarlo.',measurements:['QF1: correcto.','S0 NC y RT1 95-96: cerrados.','Bobina KM1: energizada mientras S1 está pulsado.','Auxiliar KM1 13-14: no cierra al energizarse KM1.'],options:['Contacto auxiliar 13-14 defectuoso','Contacto principal KM1 soldado','RT1 ajustado demasiado alto'],answer:0,solution:'El auxiliar NO 13-14 no realiza el enclavamiento. El motor solo permanece en marcha mientras S1 alimenta la bobina.'},
+{level:'Avanzado',symptom:'La bobina KM1 recibe tensión correcta, pero el motor no recibe las tres fases.',measurements:['Tensión de mando A1-A2: nominal.','KM1: bobina energizada.','Dos contactos principales: continuidad cerrada.','Tercer polo principal: circuito abierto.'],options:['Un polo principal de KM1 está dañado','Contacto auxiliar 13-14 abierto','S0 NC abierto'],answer:0,solution:'Un contacto principal de KM1 no cierra. El contactor requiere inspección y sustitución/reparación según fabricante; no se debe puentear.'}
+];
+let diagCurrent=null,diagSolved=0,diagCorrect=0,diagLocked=false;
+function newDiagnosticCase(){
+ diagCurrent=diagnosticCases[Math.floor(Math.random()*diagnosticCases.length)];diagLocked=false;
+ $('diagLevel').textContent='Caso de diagnóstico · Nivel '+diagCurrent.level;
+ $('diagSymptom').textContent=diagCurrent.symptom;
+ $('diagMeasurements').innerHTML=diagCurrent.measurements.map(x=>'• '+x).join('<br>');
+ $('diagOptions').innerHTML=diagCurrent.options.map((x,i)=>'<label style="display:block"><input type="radio" name="diagAnswer" value="'+i+'"> '+x+'</label>').join('');
+ $('diagFeedback').textContent='Analiza los síntomas y selecciona una causa probable.';
+ $('diagFeedback').className='feedback';
+ $('diagCheck').disabled=false;
+}
+$('diagNew').addEventListener('click',newDiagnosticCase);
+$('diagCheck').addEventListener('click',()=>{
+ if(!diagCurrent||diagLocked)return;
+ const selected=document.querySelector('input[name="diagAnswer"]:checked');
+ if(!selected){$('diagFeedback').textContent='Selecciona una hipótesis antes de comprobar.';return}
+ diagLocked=true;diagSolved++;
+ const correct=Number(selected.value)===diagCurrent.answer;if(correct)diagCorrect++;
+ $('diagFeedback').textContent=(correct?'Correcto. ':'No es correcto. ') + diagCurrent.solution;
+ $('diagFeedback').className='feedback '+(correct?'correct':'incorrect');
+ $('diagScore').textContent='Casos resueltos: '+diagSolved+' · Aciertos: '+diagCorrect;
+ $('diagCheck').disabled=true;
+});
 </script>
 </body></html>
