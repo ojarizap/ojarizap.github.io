@@ -170,6 +170,14 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
  <text x="410" y="425" class="small">S0 y RT1 en serie; S1 y KM1 13-14 en paralelo; bobina KM1 al final del mando.</text>
 </g>
 <circle id="coilLamp" class="lamp" cx="695" cy="260" r="7"/>
+<g id="pilotLamps" aria-label="Testigos luminosos del circuito de mando">
+ <text x="465" y="370" text-anchor="middle" class="small" font-weight="bold">H1 · MARCHA</text>
+ <circle id="lampGreen" class="lamp" cx="465" cy="390" r="10"/>
+ <text x="555" y="370" text-anchor="middle" class="small" font-weight="bold">H2 · TÉRMICO</text>
+ <circle id="lampRed" class="lamp" cx="555" cy="390" r="10"/>
+ <text x="650" y="370" text-anchor="middle" class="small" font-weight="bold">H3 · EMERGENCIA</text>
+ <circle id="lampAmber" class="lamp" cx="650" cy="390" r="10"/>
+</g>
 </svg></div>
 <div class="legend"><span><i class="key"></i>Desenergizado</span><span><i class="key active"></i>Estado activo</span><span><i class="key fault"></i>Disparo / falla</span></div>
 <div class="controls"><button class="btn" id="start">▶ Marcha</button><button class="btn stop" id="stop">■ Paro</button><button class="btn stop" id="emergency">✹ PARADA DE EMERGENCIA</button><button class="btn reset" id="emergencyReset" disabled>↺ Liberar / rearmar emergencia</button><button class="btn reset" id="reset">↺ Rearmar protección</button><button class="btn reset" id="fault">⚠ Simular sobrecarga</button></div>
@@ -265,6 +273,8 @@ $('start').disabled=running||tripped||emergencyLatched;$('stop').disabled=!runni
 $('greenPilot').textContent=running?'● ENCENDIDO':'● APAGADO';$('greenPilot').style.color=running?'#34d399':'#64748b';
 $('redPilot').textContent=tripped?'● ENCENDIDO':'● APAGADO';$('redPilot').style.color=tripped?'#fb7185':'#64748b';
 $('amberPilot').textContent=emergencyLatched?'● ENCENDIDO':'● APAGADO';$('amberPilot').style.color=emergencyLatched?'#fbbf24':'#64748b';
+const lampStates=[['lampGreen',running,'#34d399','#0b3b2c'],['lampRed',tripped,'#fb7185','#4b1724'],['lampAmber',emergencyLatched,'#fbbf24','#4a3510']];
+lampStates.forEach(([id,on,color,off])=>{const lamp=$(id);if(lamp){lamp.setAttribute('fill',on?color:off);lamp.setAttribute('stroke',on?color:'#64748b');lamp.style.filter=on?'drop-shadow(0 0 7px '+color+')':'none';}});
 $('diagram').classList.toggle('running',running);
 $('coilLamp').classList.toggle('on',running);
 $('coilLamp').setAttribute('fill',tripped?'#f7dada':running?'#35c98b':'#e4ebf1');
