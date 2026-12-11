@@ -211,7 +211,21 @@ const stopContact=document.querySelector('#stopContact .wire');if(stopContact){s
 };
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',()=>{if(!running)return;running=false;log('Pulsador S0: circuito de mando abierto; motor detenido.');update()});
-$('reset').addEventListener('click',()=>{if(!tripped)return;tripped=false;thermal=0;log('RT1 rearmado manualmente. Verifique la causa antes de volver a arrancar.');update()});
+function resetProtection(){
+ if(!tripped){log('Rearme no disponible: RT1 no está disparado.');return}
+ stopThermalModel();
+ running=false;
+ tripped=false;
+ thermal=0;
+ update();
+ if(current()>+$('overload').value){
+  log('RT1 rearmado. ATENCIÓN: la corriente estimada supera el ajuste; al arrancar volverá a acumular temperatura y puede disparar.');
+ }else{
+  log('RT1 rearmado correctamente. Compruebe la causa del disparo antes de volver a arrancar.');
+ }
+}
+$('reset').type='button';
+$('reset').addEventListener('click',resetProtection);
 $('fault').addEventListener('click',()=>{if(!running){log('Para provocar la sobrecarga, arranque primero el motor.');return} $('load').value=Math.min(150,Math.max(125,+$('load').value));update();log('Carga elevada al '+$('load').value+' %. El modelo térmico comenzará a acumular calor si la corriente supera el ajuste.');});
 ['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
 update();
