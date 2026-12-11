@@ -183,7 +183,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 </main><footer>Omar Ariza · Tecnología e Ingeniería · Laboratorio virtual educativo</footer>
 <script>
 const $=id=>document.getElementById(id);
-let running=false,tripped=false,events=[],thermal=0,thermalTimer=null,lastThermal=0;
+let running=false,tripped=false,events=[],thermal=0,thermalTimer=null,lastThermal=0,demoOverload=false,demoPreviousLimit=null;
 function log(msg){const t=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',second:'2-digit'});events.unshift('['+t+'] '+msg);$('log').textContent=events.slice(0,12).join('\n')}
 function current(){const load=+$('load').value;const rated=+$('rated').value;return rated*(.25+.75*load/100)}
 function update(){
@@ -198,8 +198,8 @@ $('coilLamp').classList.toggle('on',running);
 $('coilLamp').setAttribute('fill',tripped?'#f7dada':running?'#35c98b':'#e4ebf1');
 }
 function start(){if(tripped){log('Marcha bloqueada: rearme RT1 requerido.');return}if(running)return;running=true;lastThermal=Date.now();log('Pulsador S1: KM1 energizado; contactos principales cerrados; motor en marcha.');update();startThermalModel()}
-function trip(){running=false;tripped=true;thermal=100;stopThermalModel();log('Disparo de RT1: el modelo térmico alcanzó el umbral; contacto 95-96 abierto y KM1 desenergizado.');update()}
-function startThermalModel(){stopThermalModel();thermalTimer=setInterval(()=>{if(!running){if(!tripped){thermal=Math.max(0,thermal-1.8*.1);update()}return}const ratio=current()/Math.max(0.1,+$('overload').value);const dt=.1; if(ratio>1){const rate=Math.pow(ratio*ratio-1,0.7)*3.2;thermal=Math.min(100,thermal+rate*dt)}else{thermal=Math.max(0,thermal-1.8*dt)}if(thermal>=100){trip();return}update()},100)}
+function trip(){running=false;tripped=true;thermal=100;demoOverload=false;stopThermalModel();log('DISPARO RT1: sobrecarga detectada; abre 95-96, cae KM1 y el motor se detiene.');update()}
+function startThermalModel(){stopThermalModel();thermalTimer=setInterval(()=>{if(!running){if(!tripped){thermal=Math.max(0,thermal-1.8*.1);update()}return}const ratio=current()/Math.max(0.1,+$('overload').value);const dt=.1; if(ratio>1){const rate=Math.pow(ratio*ratio-1,0.7)*3.2*(demoOverload?18:1);thermal=Math.min(100,thermal+rate*dt)}else{thermal=Math.max(0,thermal-1.8*dt)}if(thermal>=100){trip();return}update()},100)}
 function stopThermalModel(){if(thermalTimer){clearInterval(thermalTimer);thermalTimer=null}}
 const originalUpdate=update;
 update=function(){originalUpdate();const pct=Math.round(thermal);$('thermalOut').textContent=pct+' %';$('thermalBar').style.width=pct+'%';$('thermalBar').style.background=tripped?'#c43d3d':pct>70?'#b87912':'#13845b';
@@ -214,21 +214,22 @@ const rtContact=document.querySelector('#rtContact path');if(rtContact){rtContac
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',()=>{if(!running)return;running=false;log('Pulsador S0: circuito de mando abierto; motor detenido.');update()});
 function resetProtection(){
- if(!tripped){log('Rearme no disponible: RT1 no está disparado.');return}
- stopThermalModel();
- running=false;
- tripped=false;
- thermal=0;
- update();
- if(current()>+$('overload').value){
-  log('RT1 rearmado. ATENCIÓN: la corriente estimada supera el ajuste; al arrancar volverá a acumular temperatura y puede disparar.');
- }else{
-  log('RT1 rearmado correctamente. Compruebe la causa del disparo antes de volver a arrancar.');
- }
+ if(!tripped){log('REARME: RT1 no está disparado; no se requiere rearme.');return}
+ stopThermalModel();running=false;tripped=false;thermal=0;demoOverload=false;
+ if(demoPreviousLimit!==null){$('overload').value=demoPreviousLimit;demoPreviousLimit=null}
+ update();log('REARME CORRECTO: RT1 vuelve a estado LISTO, 95-96 cerrado y KM1 preparado. Verifique la causa antes de arrancar.');
 }
-$('reset').type='button';
-$('reset').addEventListener('click',resetProtection);
-$('fault').addEventListener('click',()=>{if(!running){log('Para provocar la sobrecarga, arranque primero el motor.');return} $('load').value=Math.min(150,Math.max(125,+$('load').value));update();log('Carga elevada al '+$('load').value+' %. El modelo térmico comenzará a acumular calor si la corriente supera el ajuste.');});
+$('reset').type='button';$('reset').addEventListener('click',resetProtection);
+$('fault').type='button';$('fault').addEventListener('click',()=>{
+ if(tripped){log('RT1 ya está disparado. Pulse REARMAR antes de una nueva prueba.');return}
+ if(!running)start();
+ $('load').value=150;
+ demoPreviousLimit=+$('overload').value;
+ const demoLimit=Math.max(1,Math.min(40,Math.floor(current()*0.7*2)/2));
+ $('overload').value=demoLimit;
+ thermal=72;demoOverload=true;update();startThermalModel();
+ log('PRUEBA DE SOBRECARGA: carga al 150 %, ajuste didáctico temporal '+demoLimit.toFixed(1)+' A. RT1 acumulará térmicamente y disparará en unos segundos.');
+});
 ['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
 update();
 // Evaluación guiada: selección, retroalimentación y avance secuencial.
