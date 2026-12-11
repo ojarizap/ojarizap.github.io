@@ -237,7 +237,13 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 </section>
 <div class="note"><strong>Alcance y seguridad:</strong> simulador conceptual para formación. El esquema está simplificado y no sustituye planos, coordinación de protecciones, cálculo de conductores, normativa aplicable ni procedimientos LOTO. No representa una instalación real ni debe utilizarse para cablear equipos.</div>
 </main><footer>Omar Ariza · Tecnología e Ingeniería · Laboratorio virtual educativo</footer>
+
+
+
 <script>
+
+/* Módulo 1 */
+
 const $=id=>document.getElementById(id);
 let running=false,tripped=false,events=[],thermal=0,thermalTimer=null,lastThermal=0,demoOverload=false,demoPreviousLimit=null;
 function log(msg){const t=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',second:'2-digit'});events.unshift('['+t+'] '+msg);$('log').textContent=events.slice(0,12).join('\n')}
@@ -313,8 +319,10 @@ $('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---
 $('meterPoint').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Pulsa Medir para obtener la lectura';});
 
 
-</script>
-<script>
+
+
+/* Módulo 2 */
+
 // Evaluación guiada: selección, retroalimentación y avance secuencial.
 const quizBank=[
 {level:'Básico',q:'¿Cuál es la función principal de QF1 en el circuito de potencia?',o:['Proteger y seccionar el circuito','Mantener la bobina energizada','Medir la temperatura del motor','Realizar el enclavamiento'],a:0,e:'QF1 es el dispositivo de protección y seccionamiento del circuito de potencia, según su selección y coordinación.',w:'El enclavamiento corresponde al auxiliar de KM1; la temperatura la supervisa RT1.'},
@@ -376,8 +384,10 @@ function finishQuiz(){
 $('quizStart').addEventListener('click',startQuiz);
 $('clearQuizHistory').addEventListener('click',()=>{if(confirm('¿Borrar todos los resultados guardados en este navegador?')){localStorage.removeItem(HISTORY_KEY);renderQuizHistory()}});
 renderQuizHistory();
-</script>
-<script>
+
+
+/* Módulo 3 */
+
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
 const diagnosticCases=[
 {level:'Básico',symptom:'El motor no arranca. Al pulsar Marcha, KM1 no se energiza.',measurements:['QF1: salida sin tensión en una fase.','S0 NC: continuidad correcta.','RT1 95-96: cerrado.','Bobina KM1: resistencia dentro de rango.'],options:['QF1 abierto o disparado','Pulsador S0 abierto','Bobina KM1 interrumpida'],answer:0,solution:'QF1 está abierto/disparado: no entrega alimentación al circuito. Verifica la causa de la apertura y la protección antes de reponerlo.'},
@@ -409,5 +419,6 @@ $('diagCheck').addEventListener('click',()=>{
  $('diagScore').textContent='Casos resueltos: '+diagSolved+' · Aciertos: '+diagCorrect;
  $('diagCheck').disabled=true;
 });
+
 </script>
 </body></html>
