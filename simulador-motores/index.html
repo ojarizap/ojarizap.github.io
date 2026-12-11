@@ -23,7 +23,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <body>
 <header><div class="eyebrow">Omar Ariza · Tecnología e Ingeniería</div><h1>Laboratorio virtual de motores trifásicos</h1><p>Módulo 01 · Arranque directo (DOL) · Potencia, mando y protección</p></header>
 <main>
-<div class="intro"><p>Explora el funcionamiento de un arranque directo. Acciona los pulsadores, modifica la carga y observa cómo responden el contactor, el relé térmico y el motor.</p><span class="tag">SIMULACIÓN EDUCATIVA · V1.0</span></div>
+<div class="intro"><p>Explora el funcionamiento de un arranque directo. Acciona los pulsadores, modifica la carga y observa cómo responden el contactor, el relé térmico y el motor.</p><span class="tag">SIMULACIÓN EDUCATIVA · V2.0</span></div>
 <div class="grid">
 <section class="panel">
 <h2>Esquema eléctrico interactivo</h2><p class="sub">Izquierda: circuito de potencia · Derecha: circuito de mando simplificado</p>
@@ -61,22 +61,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <div class="field"><label for="rated">Corriente nominal del motor</label><output id="ratedOut">8.0 A</output><input id="rated" type="range" min="1" max="40" step=".5" value="8"></div>
 <div class="field"><label for="load">Carga mecánica estimada</label><output id="loadOut">75 %</output><input id="load" type="range" min="0" max="150" step="5" value="75"></div>
 <div class="field"><label for="overload">Ajuste del relé térmico</label><output id="overloadOut">8.0 A</output><input id="overload" type="range" min="1" max="40" step=".5" value="8"></div>
+<div class="field"><label>Modelo térmico acumulado</label><output id="thermalOut">0 %</output><div style="grid-column:1/-1;height:10px;background:#e8eef3;border-radius:20px;overflow:hidden"><div id="thermalBar" style="height:100%;width:0%;background:#13845b;transition:width .15s"></div></div></div>
 <div class="metrics">
 <div class="metric"><span>Velocidad estimada</span><strong id="rpm">0 rpm</strong></div><div class="metric"><span>Corriente estimada</span><strong id="amps">0.0 A</strong></div>
 <div class="metric"><span>Contactor KM1</span><strong id="km">ABIERTO</strong></div><div class="metric"><span>Protección RT1</span><strong id="rt">LISTA</strong></div>
 </div>
-<p class="sub" style="margin:13px 0 0">La velocidad usa un deslizamiento fijo aproximado del 4 %. La corriente es un modelo didáctico simplificado, no un cálculo de fabricante.</p>
+<p class="sub" style="margin:13px 0 0">La velocidad usa un deslizamiento fijo aproximado del 4 %. La corriente es un modelo didáctico simplificado, no un cálculo de fabricante. El disparo térmico de esta versión usa una aproximación educativa de acumulación de calor.</p>
 </aside>
 </div>
 <div class="bottom">
 <section class="panel"><h2>Secuencia de funcionamiento</h2><ol class="steps"><li>QF1 habilita la alimentación del circuito.</li><li>Al pulsar Marcha, se energiza la bobina KM1 si el contacto de paro y el térmico están cerrados.</li><li>Los contactos principales cierran y alimentan el motor.</li><li>El contacto auxiliar KM1 realiza la retención después de soltar Marcha.</li><li>Paro o disparo térmico abre el circuito de mando y detiene el motor.</li></ol></section>
 <section class="panel"><h2>Registro de eventos</h2><p class="sub">Historial de acciones de la simulación</p><div id="log" class="log" aria-live="polite">[Sistema] Laboratorio inicializado. Motor detenido.</div></section>
 </div>
+<section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar el contacto auxiliar de retención del contacto principal.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
 <div class="note"><strong>Alcance y seguridad:</strong> simulador conceptual para formación. El esquema está simplificado y no sustituye planos, coordinación de protecciones, cálculo de conductores, normativa aplicable ni procedimientos LOTO. No representa una instalación real ni debe utilizarse para cablear equipos.</div>
 </main><footer>Omar Ariza · Tecnología e Ingeniería · Laboratorio virtual educativo</footer>
 <script>
 const $=id=>document.getElementById(id);
-let running=false,tripped=false,events=[];
+let running=false,tripped=false,events=[],thermal=0,thermalTimer=null,lastThermal=0;
 function log(msg){const t=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',second:'2-digit'});events.unshift('['+t+'] '+msg);$('log').textContent=events.slice(0,12).join('\n')}
 function current(){const load=+$('load').value;const rated=+$('rated').value;return rated*(.25+.75*load/100)}
 function update(){
@@ -91,13 +93,22 @@ $('powerGlow').setAttribute('opacity',running?'1':'0');
 $('coilLamp').classList.toggle('on',running);
 $('coilLamp').setAttribute('fill',tripped?'#f7dada':running?'#35c98b':'#e4ebf1');
 }
-function start(){if(tripped){log('Marcha bloqueada: rearme RT1 requerido.');return}if(running)return;running=true;log('Pulsador S1: KM1 energizado; contactos principales cerrados; motor en marcha.');if(current()>+$('overload').value){trip()}else update()}
-function trip(){running=false;tripped=true;log('Disparo de RT1: corriente estimada supera el ajuste; KM1 desenergizado.');update()}
+function start(){if(tripped){log('Marcha bloqueada: rearme RT1 requerido.');return}if(running)return;running=true;lastThermal=Date.now();log('Pulsador S1: KM1 energizado; contactos principales cerrados; motor en marcha.');update();startThermalModel()}
+function trip(){running=false;tripped=true;thermal=100;stopThermalModel();log('Disparo de RT1: el modelo térmico alcanzó el umbral; contacto 95-96 abierto y KM1 desenergizado.');update()}
+function startThermalModel(){stopThermalModel();thermalTimer=setInterval(()=>{if(!running)return;const ratio=current()/Math.max(0.1,+$('overload').value);const dt=.1; if(ratio>1){const rate=Math.pow(ratio*ratio-1,0.7)*3.2;thermal=Math.min(100,thermal+rate*dt)}else{thermal=Math.max(0,thermal-1.8*dt)}if(thermal>=100){trip();return}update()},100)}
+function stopThermalModel(){if(thermalTimer){clearInterval(thermalTimer);thermalTimer=null}}
+const originalUpdate=update;
+update=function(){originalUpdate();const pct=Math.round(thermal);$('thermalOut').textContent=pct+' %';$('thermalBar').style.width=pct+'%';$('thermalBar').style.background=tripped?'#c43d3d':pct>70?'#b87912':'#13845b';
+const main=document.querySelector('#mainContacts .wire');if(main){main.setAttribute('stroke',running?'#13845b':'#526d82');main.setAttribute('stroke-width',running?'4':'2.5')}
+const seal=document.querySelector('#sealContact .wire');if(seal){seal.setAttribute('stroke',running?'#13845b':'#526d82');seal.setAttribute('stroke-width',running?'4':'2.5')}
+const startContact=document.querySelector('#startContact .wire');if(startContact){startContact.setAttribute('stroke','#526d82')}
+const stopContact=document.querySelector('#stopContact .wire');if(stopContact){stopContact.setAttribute('stroke',tripped?'#c43d3d':'#13845b')}
+};
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',()=>{if(!running)return;running=false;log('Pulsador S0: circuito de mando abierto; motor detenido.');update()});
-$('reset').addEventListener('click',()=>{if(!tripped)return;tripped=false;log('RT1 rearmado manualmente. Verifique la causa antes de volver a arrancar.');update()});
-$('fault').addEventListener('click',()=>{if(!running){log('Para provocar la sobrecarga, arranque primero el motor.');return} $('load').value=Math.min(150,Math.max(125,+$('load').value));update();if(current()>+$('overload').value)trip();else log('Carga incrementada; corriente aún dentro del ajuste.');});
-['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{if(running&&current()>+$('overload').value)trip();else update()}));
+$('reset').addEventListener('click',()=>{if(!tripped)return;tripped=false;thermal=0;log('RT1 rearmado manualmente. Verifique la causa antes de volver a arrancar.');update()});
+$('fault').addEventListener('click',()=>{if(!running){log('Para provocar la sobrecarga, arranque primero el motor.');return} $('load').value=Math.min(150,Math.max(125,+$('load').value));update();log('Carga elevada al '+$('load').value+' %. El modelo térmico comenzará a acumular calor si la corriente supera el ajuste.');});
+['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
 update();
 </script>
 </body></html>
