@@ -274,7 +274,7 @@ $('greenPilot').textContent=running?'● ENCENDIDO':'● APAGADO';$('greenPilot'
 $('redPilot').textContent=tripped?'● ENCENDIDO':'● APAGADO';$('redPilot').style.color=tripped?'#fb7185':'#64748b';
 $('amberPilot').textContent=emergencyLatched?'● ENCENDIDO':'● APAGADO';$('amberPilot').style.color=emergencyLatched?'#fbbf24':'#64748b';
 const lampStates=[['lampGreen',running,'#34d399','#0b3b2c'],['lampRed',tripped,'#fb7185','#4b1724'],['lampAmber',emergencyLatched,'#fbbf24','#4a3510']];
-lampStates.forEach(([id,on,color,off])=>{const lamp=$(id);if(lamp){lamp.setAttribute('fill',on?color:off);lamp.setAttribute('stroke',on?color:'#64748b');lamp.style.filter=on?'drop-shadow(0 0 7px '+color+')':'none';}});
+lampStates.forEach(([id,on,color,off])=>{const lamp=$(id);if(lamp){lamp.style.fill=on?color:off;lamp.style.stroke=on?color:'#64748b';lamp.style.strokeWidth=on?'2.5':'2';lamp.classList.toggle('on',on);lamp.style.filter=on?'drop-shadow(0 0 7px '+color+')':'none';}});
 $('diagram').classList.toggle('running',running);
 $('coilLamp').classList.toggle('on',running);
 $('coilLamp').setAttribute('fill',tripped?'#f7dada':running?'#35c98b':'#e4ebf1');
@@ -293,9 +293,15 @@ if(mainGroup){mainGroup.dataset.state=running?'closed':'open'}
 const kmDiagramState=document.querySelector('#kmDiagramState');if(kmDiagramState){kmDiagramState.textContent=running?'KM1: CONTACTOS CERRADOS':'KM1: CONTACTOS ABIERTOS';kmDiagramState.setAttribute('fill',running?'#13845b':'#627789')}
 const seal=document.querySelector('#sealContact path');if(seal){seal.setAttribute('d',running?'M595 300 H625':'M595 300 H602 M602 300 l16 -12 M625 300 H632');seal.setAttribute('stroke',running?'#13845b':'#526d82');seal.setAttribute('stroke-width',running?'4':'2.5')}
 const startContact=document.querySelector('#startContact path');if(startContact){startContact.setAttribute('d',running?'M595 220 H625':'M595 220 H602 M602 220 l16 -12 M625 220 H632');startContact.setAttribute('stroke',running?'#13845b':'#526d82');startContact.setAttribute('stroke-width',running?'4':'2.5')}
-const emergencyContact=document.querySelector('#emergencyContact path');if(emergencyContact){emergencyContact.setAttribute('stroke',emergencyLatched?'#fb7185':'#34d399');emergencyContact.setAttribute('stroke-width',emergencyLatched?'3.5':'2.5')}
-const stopContact=document.querySelector('#stopContact path');if(stopContact){stopContact.setAttribute('stroke',tripped?'#c43d3d':'#13845b')}
-const rtContact=document.querySelector('#rtContact path');if(rtContact){rtContact.setAttribute('stroke',tripped?'#c43d3d':'#13845b')}
+// Contactos NC: hoja móvil apoyada físicamente sobre el contacto fijo en reposo.
+const emergencyContact=document.querySelector('#emergencyContact path');
+if(emergencyContact){emergencyContact.setAttribute('d',emergencyLatched?'M438 260 H443 M443 260 L455 248 M458 260 H465':'M438 260 H443 M443 260 L458 260 H465');emergencyContact.style.stroke=emergencyLatched?'#fb7185':'#34d399';emergencyContact.style.strokeWidth='3';}
+const stopContact=document.querySelector('#stopContact path');
+if(stopContact){stopContact.setAttribute('d','M465 260 H472 M472 260 L488 260 H495 M495 260 H502');stopContact.style.stroke='#34d399';stopContact.style.strokeWidth='3';}
+const rtContact=document.querySelector('#rtContact path');
+if(rtContact){rtContact.setAttribute('d',tripped?'M520 260 H527 M527 260 L539 248 M550 260 H557':'M520 260 H527 M527 260 L543 260 H550 M550 260 H557');rtContact.style.stroke=tripped?'#fb7185':'#34d399';rtContact.style.strokeWidth='3';}
+// S1 es pulsador momentáneo: vuelve a abrir al soltar; KM1 13-14 mantiene el enclavamiento.
+if(startContact){startContact.setAttribute('d','M595 220 H602 M602 220 L618 208 M625 220 H632');startContact.style.stroke='#64748b';startContact.style.strokeWidth='2.5';}
 };
 $('start').addEventListener('click',start);
 $('emergency').addEventListener('click',()=>{if(emergencyLatched)return;emergencyLatched=true;running=false;stopThermalModel();$('meterIsolated').checked=false;log('PARADA DE EMERGENCIA S3: contacto NC abierto; KM1 desenergizado y Marcha bloqueada hasta rearme manual.');update()});
