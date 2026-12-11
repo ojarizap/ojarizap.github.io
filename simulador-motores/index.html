@@ -70,6 +70,8 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 #start{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.18)}
 #start:hover:not(:disabled){background:linear-gradient(135deg,#22c55e,#10b981);box-shadow:0 5px 16px rgba(16,185,129,.28)}
 #start:focus-visible{outline:2px solid #86efac;outline-offset:3px}
+
+.meter-label{display:block;margin-top:12px;font-size:12px;color:#cbd5e1;font-weight:700}.meter-select{display:block;width:100%;margin-top:6px;background:#0b1020;color:#f1f5f9;padding:9px;border:1px solid rgba(148,163,184,.32);border-radius:7px}.meter-probes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.probe{border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 10px;color:#fff;font-weight:700;cursor:grab}.probe:active{cursor:grabbing}.probe-black{background:#111827}.probe-red{background:#be123c}.meter-terminal{cursor:pointer;stroke:#fff;stroke-width:2;fill:#64748b}.meter-terminal:hover,.meter-terminal:focus{stroke:#fbbf24;stroke-width:4;outline:none}.meter-terminal.black-selected{fill:#111827;stroke:#94a3b8;stroke-width:4}.meter-terminal.red-selected{fill:#e11d48;stroke:#fecdd3;stroke-width:4}.meter-terminal.drop-target{stroke:#fbbf24;stroke-width:5}
 </style>
 </head>
 <body>
@@ -118,6 +120,21 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <text x="180" y="380" text-anchor="middle" class="dtext" font-weight="bold">M</text>
 <text x="220" y="380" class="small">3~ · U/V/W</text>
 <text x="24" y="425" class="small">L1-L2-L3 → QF1 → KM1 → RT1 → motor</text>
+<g id="meterTerminals" aria-label="Terminales para puntas del multímetro">
+<circle class="meter-terminal" data-terminal="L1" cx="80" cy="55" r="7" tabindex="0"><title>L1</title></circle>
+<circle class="meter-terminal" data-terminal="L2" cx="180" cy="55" r="7" tabindex="0"><title>L2</title></circle>
+<circle class="meter-terminal" data-terminal="L3" cx="280" cy="55" r="7" tabindex="0"><title>L3</title></circle>
+<circle class="meter-terminal" data-terminal="QF1_T1" cx="80" cy="130" r="7" tabindex="0"><title>QF1_T1</title></circle>
+<circle class="meter-terminal" data-terminal="KM1_T1" cx="80" cy="205" r="7" tabindex="0"><title>KM1_T1</title></circle>
+<circle class="meter-terminal" data-terminal="RT1_T1" cx="80" cy="280" r="7" tabindex="0"><title>RT1_T1</title></circle>
+<circle class="meter-terminal" data-terminal="M_U1" cx="80" cy="330" r="7" tabindex="0"><title>M_U1</title></circle>
+<circle class="meter-terminal" data-terminal="A1" cx="695" cy="260" r="7" tabindex="0"><title>A1</title></circle>
+<circle class="meter-terminal" data-terminal="A2" cx="735" cy="345" r="7" tabindex="0"><title>A2</title></circle>
+<circle class="meter-terminal" data-terminal="RT1_95" cx="520" cy="260" r="7" tabindex="0"><title>RT1_95</title></circle>
+<circle class="meter-terminal" data-terminal="RT1_96" cx="550" cy="260" r="7" tabindex="0"><title>RT1_96</title></circle>
+<circle class="meter-terminal" data-terminal="KM1_13" cx="595" cy="300" r="7" tabindex="0"><title>KM1_13</title></circle>
+<circle class="meter-terminal" data-terminal="KM1_14" cx="625" cy="300" r="7" tabindex="0"><title>KM1_14</title></circle>
+</g>
 
 <g class="wire" id="controlWiring">
  <path d="M430 65 V345 M735 65 V345"/>
@@ -174,37 +191,15 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 </div>
 <section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar los tres contactos principales de KM1 del auxiliar NO 13-14 de retención.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
 <section class="panel" style="margin-top:18px" id="multimeterLab">
-<h2>Multímetro digital virtual</h2>
-<p class="sub">Selecciona la función y los puntos de prueba. El instrumento entrega lecturas didácticas coherentes con el estado del circuito.</p>
+<h2>Multímetro digital virtual</h2><p class="sub">Etapa 1: conexión de las puntas mediante selectores o directamente sobre los terminales del esquema. Las mediciones se implementarán en la siguiente etapa.</p>
 <div class="bottom" style="margin-top:0">
- <div class="metric">
-  <span>Instrumento · selector de función</span>
-  <select id="meterMode" style="width:100%;margin-top:8px;background:#0b1020;color:#f1f5f9;padding:10px;border:1px solid #475569;border-radius:8px">
-   <option value="vac">V~ · Tensión AC</option>
-   <option value="continuity">Continuidad / Ω</option>
-   <option value="current">A~ · Corriente (pinza)</option>
-  </select>
-  <label style="display:block;margin-top:12px">Punto de prueba
-   <select id="meterPoint" style="width:100%;margin-top:6px;background:#0b1020;color:#f1f5f9;padding:10px;border:1px solid #475569;border-radius:8px">
-    <option value="supply">Alimentación L1-L2</option>
-    <option value="km">Salida de KM1 hacia RT1</option>
-    <option value="coil">Bobina KM1 · A1-A2</option>
-    <option value="rt">Contacto RT1 · 95-96</option>
-    <option value="seal">Auxiliar KM1 · 13-14</option>
-    <option value="motor">Corriente de una fase del motor</option>
-   </select>
-  </label>
-  <button class="btn" type="button" id="meterMeasure" style="margin-top:12px">Medir</button>
- </div>
- <div class="metric">
-  <span>Display del instrumento</span>
-  <strong id="meterDisplay" style="display:block;font-size:30px;margin:14px 0;color:#38bdf8">---.-</strong>
-  <span id="meterUnit">Selecciona una función y pulsa Medir</span>
-  <div id="meterStatus" class="feedback" style="margin-top:12px">Multímetro apagado / sin medición.</div>
- </div>
-</div>
-<div class="note" style="margin-top:12px"><strong>Uso didáctico:</strong> las lecturas son simuladas, no provienen de un circuito físico. Para continuidad o resistencia real, desenergiza, aplica LOTO y verifica ausencia de tensión. Para medir corriente con pinza, abraza un solo conductor.</div>
-</section>
+ <div class="metric"><span>Selector de función</span><select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select>
+ <label class="meter-label">Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
+ <label class="meter-label">Punta roja · V / Ω<select id="meterRed" class="meter-select"><option value="L2">L2 · Entrada</option><option value="L1">L1 · Entrada</option><option value="L3">L3 · Entrada</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
+ <div class="meter-probes"><button type="button" class="probe probe-black" draggable="true" data-probe="black">Punta negra · arrastrar</button><button type="button" class="probe probe-red" draggable="true" data-probe="red">Punta roja · arrastrar</button></div>
+ <p class="sub" style="margin:10px 0 0">También puedes seleccionar una punta y tocar un terminal del esquema.</p><div id="meterConnectionStatus" class="feedback" aria-live="polite">Negra: L1 · Roja: L2</div><button class="btn" type="button" id="meterMeasure" style="margin-top:12px">Medir</button></div>
+ <div class="metric"><span>Display del instrumento</span><strong id="meterDisplay" style="display:block;font-size:30px;margin:14px 0;color:#38bdf8">---.-</strong><span id="meterUnit">Etapa 1 · conexión de puntas</span><div id="meterStatus" class="feedback" style="margin-top:12px">Conecta las puntas a dos terminales.</div></div>
+</div><div class="note" style="margin-top:12px"><strong>Alcance:</strong> esta etapa implementa la conexión visual y por selectores. No presenta todavía lecturas eléctricas calculadas.</div></section>
 <section class="panel" style="margin-top:18px" id="diagnosticLab">
 <h2>Práctica de diagnóstico de averías</h2>
 <p class="sub">Como en una práctica de mantenimiento: recibe un síntoma, revisa las mediciones y determina la causa antes de ver la solución.</p>
@@ -297,97 +292,16 @@ $('fault').type='button';$('fault').addEventListener('click',()=>{
 });
 ['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
 update();
-// Multímetro virtual: lecturas simuladas a partir de estados lógicos del circuito DOL.
-const meterPoints={
- supply:{name:'Alimentación L1-L2',vac:()=>+$('voltage').value,continuity:()=>({value:'OL',unit:'',status:'Tensión presente: no medir continuidad en este punto energizado.'})},
- km:{name:'Salida de KM1 hacia RT1',vac:()=>running?+$('voltage').value:0,continuity:()=>({value:running?'0.3':'OL',unit:'Ω',status:running?'Polos principales cerrados (valor de contacto didáctico).':'KM1 abierto: no hay continuidad hacia RT1.'})},
- coil:{name:'Bobina KM1 A1-A2',vac:()=>running?+$('voltage').value:0,continuity:()=>({value:'420',unit:'Ω',status:'Resistencia didáctica de bobina; valor ilustrativo, no universal.'})},
- rt:{name:'Contacto RT1 95-96',vac:()=>tripped?+$('voltage').value:0,continuity:()=>({value:tripped?'OL':'0.2',unit:'Ω',status:tripped?'RT1 disparado: contacto NC abierto.':'RT1 en estado normal: contacto NC cerrado.'})},
- seal:{name:'Auxiliar KM1 13-14',vac:()=>running?+$('voltage').value:0,continuity:()=>({value:running?'0.2':'OL',unit:'Ω',status:running?'Auxiliar NO cerrado por KM1 energizado.':'Auxiliar NO abierto con KM1 desenergizado.'})},
- motor:{name:'Corriente de una fase del motor',current:()=>running?current():0}
-};
-function meterMeasure(){
- const mode=$('meterMode').value,point=$('meterPoint').value,p=meterPoints[point];
- if(mode==='current'&&point!=='motor'){$('meterDisplay').textContent='---';$('meterUnit').textContent='A';$('meterStatus').textContent='Selecciona «Corriente de una fase del motor» para usar la pinza amperimétrica.';return}
- if(mode!=='current'&&point==='motor'){$('meterDisplay').textContent='---';$('meterUnit').textContent='';$('meterStatus').textContent='La corriente se mide con la función A~ y pinza alrededor de un solo conductor.';return}
- if(mode==='vac'){$('meterDisplay').textContent=p.vac().toFixed(1);$('meterUnit').textContent='V AC · '+p.name;$('meterStatus').textContent=p.vac()>0?'Tensión detectada en el punto de prueba.':'0 V en este punto: circuito de potencia/mando sin alimentación por el estado simulado.';return}
- if(mode==='current'){$('meterDisplay').textContent=p.current().toFixed(2);$('meterUnit').textContent='A AC · '+p.name;$('meterStatus').textContent=running?'Motor en marcha: corriente estimada por el modelo.':'Motor detenido: corriente de carga 0 A.';return}
- const result=p.continuity();$('meterDisplay').textContent=result.value;$('meterUnit').textContent=result.unit+' · '+p.name;$('meterStatus').textContent=result.status;
-}
-$('meterMeasure').addEventListener('click',meterMeasure);
-$('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona el punto y pulsa Medir';$('meterStatus').textContent='Función seleccionada: '+$('meterMode').selectedOptions[0].text});
-$('meterPoint').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Pulsa Medir para obtener la lectura';});
-
-
-
-
-/* Módulo 2 */
-
-// Evaluación guiada: selección, retroalimentación y avance secuencial.
-const quizBank=[
-{level:'Básico',q:'¿Cuál es la función principal de QF1 en el circuito de potencia?',o:['Proteger y seccionar el circuito','Mantener la bobina energizada','Medir la temperatura del motor','Realizar el enclavamiento'],a:0,e:'QF1 es el dispositivo de protección y seccionamiento del circuito de potencia, según su selección y coordinación.',w:'El enclavamiento corresponde al auxiliar de KM1; la temperatura la supervisa RT1.'},
-{level:'Básico',q:'En un arranque directo, ¿qué elemento conecta eléctricamente el motor a la red?',o:['El contactor KM1','El pulsador S0','El contacto 95-96','El temporizador'],a:0,e:'Los contactos principales de KM1 conectan las fases hacia el motor.',w:'S0 y 95-96 pertenecen al circuito de mando y no conectan directamente la potencia del motor.'},
-{level:'Básico',q:'¿Qué tipo de contacto es normalmente el pulsador de Paro S0?',o:['Normalmente cerrado (NC)','Normalmente abierto (NO)','Conmutado temporizado','Contacto de potencia tripolar'],a:0,e:'S0 se usa normalmente cerrado para que al pulsarlo abra el circuito de mando.',w:'El pulsador de Marcha suele ser NO; Paro debe interrumpir el mando al accionarse.'},
-{level:'Básico',q:'¿Qué identifica la numeración 95-96 de un relé térmico convencional?',o:['Contacto auxiliar NC de disparo','Contacto auxiliar NO de señal','Bornes de alimentación del motor','Terminales de la bobina'],a:0,e:'95-96 identifica normalmente el contacto auxiliar NC que abre al dispararse el relé.',w:'La numeración 95-96 corresponde al contacto NC; 97-98 suele identificar un contacto NO de señal.'},
-{level:'Básico',q:'¿Qué significa que un contactor KM1 esté energizado?',o:['Su bobina recibe tensión y acciona el mecanismo','El motor está necesariamente desconectado','El relé térmico está disparado','QF1 está abierto'],a:0,e:'Al alimentar A1-A2, la bobina acciona el mecanismo y cambia el estado de los contactos.',w:'La bobina energizada normalmente cierra los contactos principales y auxiliares NO.'},
-{level:'Básico',q:'¿Cuál es la unidad de frecuencia eléctrica?',o:['Hertz (Hz)','Ohmio (Ω)','Watt (W)','Ampere (A)'],a:0,e:'La frecuencia se expresa en hertz, equivalentes a ciclos por segundo.',w:'Ohmio mide resistencia, watt potencia y ampere corriente.'},
-{level:'Básico',q:'¿Qué instrumento se utiliza para medir corriente con seguridad sin abrir el circuito, si el acceso lo permite?',o:['Pinza amperimétrica','Megóhmetro','Tacómetro','Termómetro infrarrojo'],a:0,e:'La pinza amperimétrica mide corriente alrededor de un conductor individual.',w:'El megóhmetro mide resistencia de aislamiento; el tacómetro mide velocidad.'},
-{level:'Básico',q:'¿Qué indica la placa 3~ en el símbolo del motor?',o:['Motor de corriente alterna trifásica','Motor monofásico','Motor de corriente continua','Motor de dos fases'],a:0,e:'El símbolo 3~ representa alimentación de corriente alterna trifásica.',w:'No representa corriente continua ni alimentación monofásica.'},
-{level:'Básico',q:'¿Qué ocurre al pulsar S0 en un circuito de mando DOL correctamente cableado?',o:['Se abre el mando y cae KM1','Se cierra el auxiliar 13-14','Aumenta la frecuencia','Se rearma RT1'],a:0,e:'S0 abre el circuito de mando, desenergizando la bobina KM1.',w:'S0 es un contacto NC de paro; no rearma protecciones ni cambia la frecuencia.'},
-{level:'Básico',q:'¿Cuál es la función del contacto auxiliar NO 13-14 de KM1?',o:['Enclavamiento o auto-retención','Protección contra cortocircuitos','Medición de tensión','Protección térmica del devanado'],a:0,e:'13-14 cierra al energizar KM1 y mantiene la bobina alimentada al soltar Marcha.',w:'La protección contra cortocircuitos corresponde a QF1 o fusibles; RT1 realiza protección de sobrecarga.'},
-{level:'Intermedio',q:'Un motor de 4 polos opera con una frecuencia de 60 Hz. ¿Cuál es su velocidad síncrona?',o:['1800 rpm','1500 rpm','1200 rpm','3600 rpm'],a:0,e:'Ns = 120 × 60 / 4 = 1800 rpm.',w:'La velocidad síncrona depende de frecuencia y número de polos; 1800 rpm es el resultado del cálculo.'},
-{level:'Intermedio',q:'Un motor de 4 polos trabaja a 60 Hz y gira realmente a 1728 rpm. ¿Cuál es el deslizamiento?',o:['4 %','2 %','6 %','8 %'],a:0,e:'s = (1800 − 1728) / 1800 × 100 = 4 %.',w:'La diferencia es 72 rpm; al dividirla entre 1800 rpm y multiplicar por 100 se obtiene 4 %.'},
-{level:'Intermedio',q:'El motor funciona mientras se mantiene pulsado S1, pero se detiene al soltarlo. ¿Qué revisarías primero?',o:['Auxiliar KM1 13-14 y su cableado','Ajuste de frecuencia de red','Resistencia de aislamiento del motor solamente','Conexión del conductor de protección'],a:0,e:'Si la bobina cae al soltar S1, el circuito de auto-retención no está cerrando: revisa 13-14 y conexiones.',w:'El síntoma está directamente relacionado con el enclavamiento del mando.'},
-{level:'Intermedio',q:'RT1 dispara y abre 95-96. ¿Qué sucede con la bobina KM1 en el circuito de mando convencional?',o:['Se desenergiza','Aumenta su tensión','Permanece enclavada por 13-14','Se alimenta desde 97-98'],a:0,e:'Al abrir 95-96 se interrumpe el camino en serie de la bobina; KM1 cae.',w:'El auxiliar 13-14 está en paralelo con Marcha, no puentea la protección térmica.'},
-{level:'Intermedio',q:'Un motor tiene corriente nominal de placa de 12 A. ¿Qué referencia debe considerarse para ajustar inicialmente un relé térmico instalado en línea?',o:['La corriente nominal de placa, siguiendo fabricante y condiciones de instalación','La corriente de cortocircuito disponible','La corriente de arranque multiplicada por diez','La corriente del circuito de iluminación'],a:0,e:'La corriente de placa es la referencia inicial habitual; el ajuste final debe seguir fabricante, conexión y normativa aplicable.',w:'El ajuste no se basa en la corriente de cortocircuito ni en cargas ajenas al motor.'},
-{level:'Intermedio',q:'En un circuito de mando, S0 NC y RT1 95-96 NC deben conectarse normalmente…',o:['En serie con la bobina KM1','En paralelo entre sí y con la bobina','En serie con el motor en potencia','En paralelo con QF1'],a:0,e:'Ambos contactos de seguridad/paro deben interrumpir el camino de alimentación de la bobina, por eso van en serie.',w:'Si se conectaran en paralelo, la apertura de uno podría no interrumpir el mando.'},
-{level:'Intermedio',q:'¿Qué mide un megóhmetro en un motor desenergizado y aislado de sus circuitos?',o:['Resistencia de aislamiento','Corriente de arranque','Velocidad del rotor','Factor de potencia en carga'],a:0,e:'El megóhmetro aplica una tensión de prueba DC para evaluar la resistencia de aislamiento.',w:'No mide corriente de operación, velocidad ni factor de potencia.'},
-{level:'Intermedio',q:'Un motor trifásico presenta pérdida de una fase durante la marcha. ¿Qué riesgo aparece?',o:['Desequilibrio de corrientes y sobrecalentamiento','Aumento garantizado de velocidad','Corrección automática del factor de potencia','Reducción a cero de la temperatura'],a:0,e:'La pérdida de fase puede producir corrientes desequilibradas, pérdida de par y calentamiento severo.',w:'La pérdida de fase no aumenta la velocidad ni elimina el calentamiento.'},
-{level:'Intermedio',q:'¿Qué representa la corriente de arranque de un motor de inducción conectado directamente a la red?',o:['Una corriente transitoria elevada durante la aceleración','La corriente de fuga a tierra permanente','La corriente nominal exacta en todo instante','Una corriente nula hasta alcanzar velocidad síncrona'],a:0,e:'Al arrancar, el deslizamiento es alto y la corriente suele superar varias veces la nominal durante un intervalo transitorio.',w:'La corriente no es nula; normalmente es elevada hasta que el motor acelera.'},
-{level:'Intermedio',q:'Antes de medir continuidad en un circuito de mando, ¿qué condición debe cumplirse?',o:['Circuito desenergizado y ausencia de tensión verificada','Motor girando a plena carga','Bobina KM1 energizada','RT1 forzado a disparo'],a:0,e:'La continuidad se mide con el circuito desenergizado y comprobado sin tensión para evitar riesgos y lecturas erróneas.',w:'El ohmímetro no debe conectarse a un circuito energizado.'},
-{level:'Avanzado',q:'Un motor de 7.5 kW tiene eficiencia 0.90 y factor de potencia 0.82. Con 400 V trifásicos, ¿cuál es la corriente aproximada a plena carga?',o:['14.7 A','10.8 A','18.5 A','21.2 A'],a:0,e:'I = Pout /(√3 × V × η × fp) = 7500 /(1.732 × 400 × 0.90 × 0.82) ≈ 14.7 A.',w:'La corriente requiere considerar eficiencia y factor de potencia, además de tensión y potencia trifásica.'},
-{level:'Avanzado',q:'Un motor de 6 polos alimentado a 50 Hz tiene una velocidad síncrona de…',o:['1000 rpm','1500 rpm','750 rpm','3000 rpm'],a:0,e:'Ns = 120 × 50 / 6 = 1000 rpm.',w:'La velocidad síncrona se obtiene con Ns = 120f/P.'},
-{level:'Avanzado',q:'En un circuito de mando, el auxiliar 13-14 se ha cableado por error en paralelo con S0. ¿Cuál es el riesgo funcional?',o:['El enclavamiento puede puentear el paro y comprometer la detención','El motor no podrá recibir tensión trifásica','La frecuencia de red se duplicará','RT1 medirá tensión en vez de corriente'],a:0,e:'El contacto de retención debe ir en paralelo con S1, no con el paro. Puentear S0 puede impedir que el pulsador detenga el motor.',w:'La ubicación incorrecta del auxiliar puede anular la función de paro; no altera la frecuencia ni convierte la función de RT1.'},
-{level:'Avanzado',q:'¿Qué diferencia esencial existe entre protección contra sobrecarga y protección contra cortocircuito?',o:['La sobrecarga se atiende térmicamente; el cortocircuito exige despeje de alta corriente','Ambas protecciones tienen idéntica función y respuesta','La sobrecarga solo protege contra sobretensión','El cortocircuito se elimina con el contacto auxiliar 13-14'],a:0,e:'La sobrecarga es una condición de corriente excesiva sostenida que puede atender RT1; el cortocircuito requiere protección de alta capacidad de interrupción, como interruptor o fusible adecuado.',w:'Son fenómenos distintos y requieren coordinación de dispositivos de protección.'},
-{level:'Avanzado',q:'Un contactor tiene tensión nominal de bobina correcta en A1-A2, pero no cierra sus polos. ¿Qué hipótesis es más directa?',o:['Falla mecánica o bobina/armadura defectuosa del contactor','Contacto 95-96 cerrado correctamente','Ajuste de sobrecarga inferior a la corriente nominal','Falta de enclavamiento 13-14 como única causa'],a:0,e:'Con tensión correcta en la bobina y sin cierre mecánico, se investiga bobina, núcleo móvil, mecanismo y estado del contactor.',w:'El auxiliar 13-14 no causa por sí solo que los polos principales no cierren.'},
-{level:'Avanzado',q:'¿Por qué no debe rearmarse repetidamente un relé térmico sin investigar la causa del disparo?',o:['Puede persistir la sobrecarga y provocar daño térmico al motor','Porque el rearme aumenta la frecuencia de alimentación','Porque 95-96 se convierte en contacto de potencia','Porque KM1 queda permanentemente cerrado'],a:0,e:'Si la causa persiste, el motor puede volver a sobrecargarse y acumular calentamiento, dañando el aislamiento.',w:'El rearme no elimina la causa física de la sobrecarga ni modifica la frecuencia.'},
-{level:'Avanzado',q:'En un sistema trifásico equilibrado, la potencia activa se calcula como…',o:['P = √3 × V línea × I línea × fp','P = V línea × I línea / fp','P = 3 × V línea × I línea × frecuencia','P = I² / resistencia de aislamiento'],a:0,e:'Para sistema trifásico equilibrado: P = √3 V_L I_L cosφ.',w:'La expresión debe incluir √3 y factor de potencia para magnitudes de línea.'},
-{level:'Avanzado',q:'Un motor gira a 1440 rpm con velocidad síncrona de 1500 rpm. ¿Cuál es su deslizamiento?',o:['4 %','2 %','6 %','8 %'],a:0,e:'s = (1500 − 1440) / 1500 × 100 = 4 %.',w:'La diferencia de velocidad es 60 rpm, equivalente al 4 % de 1500 rpm.'},
-{level:'Avanzado',q:'En un arranque directo, ¿qué efecto tiene un ajuste térmico por encima de la corriente nominal de placa sin justificación?',o:['Puede retrasar la actuación y reducir la protección efectiva contra sobrecarga','Garantiza que el motor no tenga sobrecalentamiento','Reduce la corriente de arranque','Hace que KM1 abra más rápido'],a:0,e:'Un ajuste excesivo puede permitir que una sobrecarga peligrosa persista más tiempo antes del disparo.',w:'El ajuste no reduce la corriente ni garantiza ausencia de calentamiento.'},
-{level:'Avanzado',q:'¿Qué condición debe comprobarse antes de realizar una prueba de aislamiento con megóhmetro?',o:['Desconectar y aislar equipos electrónicos y componentes sensibles según fabricante','Mantener el variador conectado a los devanados','Energizar el motor desde KM1','Puentea el contacto 95-96'],a:0,e:'La tensión de prueba del megóhmetro puede dañar electrónica conectada; hay que aislarla conforme al procedimiento y fabricante.',w:'No debe aplicarse la tensión de prueba a variadores, PLC u otros componentes sensibles conectados.'},
-{level:'Avanzado',q:'Si el contactor KM1 cae inmediatamente al soltar Marcha aunque 13-14 parece cerrar, ¿qué comprobación es más útil?',o:['Verificar continuidad real de 13-14 y su conexión en paralelo con S1','Cambiar el sentido de giro intercambiando fases','Aumentar el ajuste térmico al máximo','Medir resistencia del motor con el circuito energizado'],a:0,e:'Hay que verificar eléctricamente el contacto auxiliar y que esté cableado correctamente en paralelo con S1.',w:'El sentido de giro y el ajuste térmico no corrigen un fallo de retención; nunca se mide resistencia con tensión aplicada.'},
-{level:'Avanzado',q:'¿Qué indica una diferencia importante entre las corrientes de las tres fases de un motor en régimen estable?',o:['Posible desequilibrio de tensión, conexiones o devanados','Funcionamiento necesariamente normal','Que el factor de potencia es exactamente uno','Que el motor está desconectado'],a:0,e:'Las corrientes desequilibradas pueden señalar desequilibrio de tensión, conexiones defectuosas o problemas en devanados/carga.',w:'En un motor trifásico equilibrado se esperan corrientes similares bajo condiciones equivalentes.'}
-];
-let quizDeck=[],quizIndex=0,quizCorrect=0,quizLocked=false,quizLevelStats={Básico:{correct:0,total:0},Intermedio:{correct:0,total:0},Avanzado:{correct:0,total:0}};
-const quizScore=$('quizScore'),quizQuestion=$('quizQuestion');
-const HISTORY_KEY='motorLabQuizHistory_v1';
-function shuffleQuiz(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function loadQuizHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]')}catch(e){return []}}
-function saveQuizHistory(history){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(-20)))}catch(e){quizScore.textContent='No fue posible guardar el historial en este navegador.'}}
-function renderQuizHistory(){
- const history=loadQuizHistory();
- const levels=['Básico','Intermedio','Avanzado'];
- levels.forEach(level=>{const records=history.map(h=>h.levels[level]).filter(Boolean);const best=records.reduce((m,r)=>Math.max(m,r.correct),0);const el=level==='Básico'?'bestBasic':level==='Intermedio'?'bestIntermediate':'bestAdvanced';$(el).textContent=records.length?best+'/10 ('+Math.round(best/10*100)+' %)':'—'});
- $('quizAttempts').textContent=history.length;
- $('quizHistoryList').textContent=history.length?history.slice().reverse().map((h,i)=>{const d=new Date(h.date);return (i+1)+'. '+d.toLocaleString('es-CO')+' · Total '+h.correct+'/30 ('+h.percent+' %) · B '+h.levels.Básico.correct+'/10 · I '+h.levels.Intermedio.correct+'/10 · A '+h.levels.Avanzado.correct+'/10'}).join('\n'):'Aún no hay evaluaciones registradas.';
-}
-function startQuiz(){quizDeck=shuffleQuiz(quizBank);quizIndex=0;quizCorrect=0;quizLocked=false;quizLevelStats={Básico:{correct:0,total:0},Intermedio:{correct:0,total:0},Avanzado:{correct:0,total:0}};$('quizStart').style.display='none';renderQuiz()}
-function renderQuiz(){const q=quizDeck[quizIndex];quizLocked=false;quizScore.textContent='Pregunta '+(quizIndex+1)+' de '+quizDeck.length+' · Nivel '+q.level+' · Aciertos: '+quizCorrect;quizQuestion.innerHTML='<div class="quiz-q"><p>'+(quizIndex+1)+'. '+q.q+'</p>'+q.o.map((option,i)=>'<label><input type="radio" name="quizAnswer" value="'+i+'"> '+String.fromCharCode(65+i)+'. '+option+'</label>').join('')+'<button class="btn reset" type="button" id="quizCheck">Comprobar</button><div class="feedback" id="quizFeedback"></div></div>';$('quizCheck').addEventListener('click',checkQuiz)}
-function checkQuiz(){if(quizLocked)return;const selected=document.querySelector('input[name="quizAnswer"]:checked');if(!selected){$('quizFeedback').textContent='Selecciona una respuesta antes de comprobar.';return}quizLocked=true;const q=quizDeck[quizIndex],correct=Number(selected.value)===q.a;if(correct)quizCorrect++;quizLevelStats[q.level].total++;if(correct)quizLevelStats[q.level].correct++;$('quizFeedback').textContent=correct?q.e:q.w;$('quizFeedback').className='feedback '+(correct?'correct':'incorrect');quizQuestion.querySelectorAll('input').forEach(x=>x.disabled=true);$('quizCheck').disabled=true;const next=document.createElement('button');next.className='btn';next.type='button';next.style.marginTop='10px';next.textContent=quizIndex===quizDeck.length-1?'Ver resultado':'Siguiente pregunta';next.addEventListener('click',()=>{quizIndex++;if(quizIndex<quizDeck.length)renderQuiz();else finishQuiz()});quizQuestion.appendChild(next)}
-function finishQuiz(){
- const levels={};Object.keys(quizLevelStats).forEach(k=>levels[k]={correct:quizLevelStats[k].correct,total:quizLevelStats[k].total});
- const attempt={date:new Date().toISOString(),correct:quizCorrect,percent:Math.round(quizCorrect/quizDeck.length*100),levels};
- const history=loadQuizHistory();history.push(attempt);saveQuizHistory(history);renderQuizHistory();
- quizQuestion.innerHTML='<div class="metric"><strong>Evaluación finalizada</strong><p>Resultado general: '+quizCorrect+' de '+quizDeck.length+' ('+attempt.percent+' %).</p><p>Básico: '+levels.Básico.correct+'/10 · Intermedio: '+levels.Intermedio.correct+'/10 · Avanzado: '+levels.Avanzado.correct+'/10.</p><p>Consulta el historial para comparar tus resultados anteriores.</p></div>';
- $('quizStart').style.display='inline-flex';$('quizStart').textContent='Repetir evaluación';quizScore.textContent='Evaluación completada · '+quizCorrect+'/'+quizDeck.length+' aciertos';
-}
-$('quizStart').addEventListener('click',startQuiz);
-$('clearQuizHistory').addEventListener('click',()=>{if(confirm('¿Borrar todos los resultados guardados en este navegador?')){localStorage.removeItem(HISTORY_KEY);renderQuizHistory()}});
-renderQuizHistory();
-
-
-/* Módulo 3 */
-
+// Etapa 1: selectores y puntas visuales conectadas a terminales del esquema.
+const meterTerminalNames={L1:'L1 · Entrada',L2:'L2 · Entrada',L3:'L3 · Entrada',QF1_T1:'QF1 · Salida T1',KM1_T1:'KM1 · Salida T1',RT1_T1:'RT1 · Salida T1',M_U1:'Motor · U1',A1:'Bobina · A1',A2:'Bobina · A2',RT1_95:'RT1 · 95',RT1_96:'RT1 · 96',KM1_13:'KM1 · 13',KM1_14:'KM1 · 14'};
+let activeMeterProbe='red';
+function meterSyncTerminals(){const black=$('meterBlack').value,red=$('meterRed').value;document.querySelectorAll('.meter-terminal').forEach(n=>{n.classList.toggle('black-selected',n.dataset.terminal===black);n.classList.toggle('red-selected',n.dataset.terminal===red)});$('meterConnectionStatus').textContent='Negra: '+meterTerminalNames[black]+' · Roja: '+meterTerminalNames[red]}
+function meterSetTerminal(probe,terminal){$(probe==='black'?'meterBlack':'meterRed').value=terminal;meterSyncTerminals();$('meterStatus').textContent='Punta '+(probe==='black'?'negra':'roja')+' conectada a '+meterTerminalNames[terminal]+'.'}
+$('meterBlack').addEventListener('change',meterSyncTerminals);$('meterRed').addEventListener('change',meterSyncTerminals);
+document.querySelectorAll('.probe').forEach(btn=>{btn.addEventListener('click',()=>{activeMeterProbe=btn.dataset.probe;$('meterConnectionStatus').textContent='Punta activa: '+(activeMeterProbe==='black'?'negra':'roja')+'. Toca un terminal.'});btn.addEventListener('dragstart',e=>{activeMeterProbe=btn.dataset.probe;e.dataTransfer.setData('text/plain',activeMeterProbe);e.dataTransfer.effectAllowed='move'})});
+document.querySelectorAll('.meter-terminal').forEach(n=>{n.addEventListener('click',()=>meterSetTerminal(activeMeterProbe,n.dataset.terminal));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();meterSetTerminal(activeMeterProbe,n.dataset.terminal)}});n.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';n.classList.add('drop-target')});n.addEventListener('dragleave',()=>n.classList.remove('drop-target'));n.addEventListener('drop',e=>{e.preventDefault();n.classList.remove('drop-target');meterSetTerminal(e.dataTransfer.getData('text/plain')||activeMeterProbe,n.dataset.terminal)})});
+$('meterMeasure').addEventListener('click',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Etapa 1 · conexión de puntas';$('meterStatus').textContent='Puntas conectadas. Las lecturas se implementarán en la siguiente etapa.'});
+$('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Etapa 1 · conexión de puntas';$('meterStatus').textContent='Función seleccionada: '+$('meterMode').selectedOptions[0].text+'.' });meterSyncTerminals();
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
 const diagnosticCases=[
 {level:'Básico',symptom:'El motor no arranca. Al pulsar Marcha, KM1 no se energiza.',measurements:['QF1: salida sin tensión en una fase.','S0 NC: continuidad correcta.','RT1 95-96: cerrado.','Bobina KM1: resistencia dentro de rango.'],options:['QF1 abierto o disparado','Pulsador S0 abierto','Bobina KM1 interrumpida'],answer:0,solution:'QF1 está abierto/disparado: no entrega alimentación al circuito. Verifica la causa de la apertura y la protección antes de reponerlo.'},
