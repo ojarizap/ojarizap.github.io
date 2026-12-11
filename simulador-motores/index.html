@@ -174,6 +174,23 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <section class="panel"><h2>Registro de eventos</h2><p class="sub">Historial de acciones de la simulación</p><div id="log" class="log" aria-live="polite">[Sistema] Laboratorio inicializado. Motor detenido.</div></section>
 </div>
 <section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar los tres contactos principales de KM1 del auxiliar NO 13-14 de retención.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
+<section class="panel" style="margin-top:18px" id="diagnosticLab">
+<h2>Práctica de diagnóstico de averías</h2>
+<p class="sub">Como en una práctica de mantenimiento: recibe un síntoma, revisa las mediciones y determina la causa antes de ver la solución.</p>
+<div class="status"><i class="dot run"></i><span id="diagLevel">Caso de diagnóstico · Nivel básico</span></div>
+<div class="metric" style="margin-bottom:12px"><span>Síntoma reportado por el operador</span><strong id="diagSymptom" style="font-size:16px">Pulsa «Nuevo caso» para comenzar.</strong></div>
+<div class="bottom" style="margin-top:0">
+ <div class="metric"><span>Mediciones y observaciones</span><div id="diagMeasurements" style="font-size:13px;line-height:1.8;margin-top:7px">—</div></div>
+ <div class="metric"><span>Tu diagnóstico</span><div id="diagOptions" style="font-size:13px;line-height:1.9;margin-top:7px">Aún no hay un caso activo.</div></div>
+</div>
+<div class="controls" style="margin-top:12px">
+ <button class="btn" type="button" id="diagNew">Nuevo caso</button>
+ <button class="btn reset" type="button" id="diagCheck" disabled>Comprobar diagnóstico</button>
+</div>
+<div class="feedback" id="diagFeedback" aria-live="polite">Selecciona un caso para iniciar la práctica.</div>
+<div class="status" id="diagScore" aria-live="polite">Casos resueltos: 0 · Aciertos: 0</div>
+<p class="note" style="margin-bottom:0"><strong>Seguridad:</strong> en una instalación real, desenergiza, aplica LOTO y verifica ausencia de tensión antes de intervenir. Las mediciones de este laboratorio son datos didácticos simulados.</p>
+</section>
 <section class="panel" style="margin-top:18px" id="quiz"><h2>Comprueba lo aprendido</h2><p class="sub">Responde sin mirar las soluciones. El objetivo es razonar, no memorizar.</p>
 <div class="quiz-q" data-answer="b"><p>1. ¿Qué función cumple el contacto auxiliar NO de KM1 en el circuito de mando?</p><label><input type="radio" name="q1" value="a"> A. Protege contra cortocircuitos.</label><label><input type="radio" name="q1" value="b"> B. Mantiene energizada la bobina después de soltar Marcha.</label><label><input type="radio" name="q1" value="c"> C. Mide la corriente del motor.</label><button class="btn reset" type="button" data-check="q1">Comprobar</button><div class="feedback" id="f-q1"></div></div>
 <div class="quiz-q" data-answer="c"><p>2. Para un motor de 4 polos alimentado a 60 Hz, ¿cuál es la velocidad síncrona?</p><label><input type="radio" name="q2" value="a"> A. 900 rpm</label><label><input type="radio" name="q2" value="b"> B. 1728 rpm</label><label><input type="radio" name="q2" value="c"> C. 1800 rpm</label><button class="btn reset" type="button" data-check="q2">Comprobar</button><div class="feedback" id="f-q2"></div></div>
@@ -236,6 +253,37 @@ $('fault').type='button';$('fault').addEventListener('click',()=>{
 });
 ['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
 update();
+// Banco de fallas didácticas: casos independientes del mando principal del simulador.
+const diagnosticCases=[
+{level:'Básico',symptom:'El motor no arranca. Al pulsar Marcha, KM1 no se energiza.',measurements:['QF1: salida sin tensión en una fase.','S0 NC: continuidad correcta.','RT1 95-96: cerrado.','Bobina KM1: resistencia dentro de rango.'],options:['QF1 abierto o disparado','Pulsador S0 abierto','Bobina KM1 interrumpida'],answer:0,solution:'QF1 está abierto/disparado: no entrega alimentación al circuito. Verifica la causa de la apertura y la protección antes de reponerlo.'},
+{level:'Básico',symptom:'El motor no arranca y la bobina KM1 no recibe tensión de mando.',measurements:['QF1: alimentación presente.','S0: contacto NC sin continuidad al pulsarlo en reposo.','RT1 95-96: cerrado.','Bobina KM1: continuidad correcta.'],options:['Contacto NC de S0 defectuoso','Relé térmico disparado','Motor con carga excesiva'],answer:0,solution:'El contacto NC de S0 está abierto en reposo. El circuito de mando queda interrumpido antes de llegar a la bobina.'},
+{level:'Intermedio',symptom:'El motor se detiene después de funcionar y el indicador RT1 señala disparo.',measurements:['QF1: permanece cerrado.','KM1: bobina desenergizada.','RT1 95-96: abierto.','Corriente medida antes del disparo: superior al ajuste del relé.'],options:['Disparo por sobrecarga de RT1','Fallo del contacto auxiliar 13-14','Fallo mecánico del pulsador Marcha'],answer:0,solution:'RT1 actuó por sobrecarga. Investiga la corriente, la carga mecánica y el ajuste del relé; no rearme sin identificar la causa.'},
+{level:'Intermedio',symptom:'El motor arranca mientras se mantiene pulsado Marcha, pero se detiene al soltarlo.',measurements:['QF1: correcto.','S0 NC y RT1 95-96: cerrados.','Bobina KM1: energizada mientras S1 está pulsado.','Auxiliar KM1 13-14: no cierra al energizarse KM1.'],options:['Contacto auxiliar 13-14 defectuoso','Contacto principal KM1 soldado','RT1 ajustado demasiado alto'],answer:0,solution:'El auxiliar NO 13-14 no realiza el enclavamiento. El motor solo permanece en marcha mientras S1 alimenta la bobina.'},
+{level:'Avanzado',symptom:'La bobina KM1 recibe tensión correcta, pero el motor no recibe las tres fases.',measurements:['Tensión de mando A1-A2: nominal.','KM1: bobina energizada.','Dos contactos principales: continuidad cerrada.','Tercer polo principal: circuito abierto.'],options:['Un polo principal de KM1 está dañado','Contacto auxiliar 13-14 abierto','S0 NC abierto'],answer:0,solution:'Un contacto principal de KM1 no cierra. El contactor requiere inspección y sustitución/reparación según fabricante; no se debe puentear.'}
+];
+let diagCurrent=null,diagSolved=0,diagCorrect=0,diagLocked=false;
+function newDiagnosticCase(){
+ diagCurrent=diagnosticCases[Math.floor(Math.random()*diagnosticCases.length)];diagLocked=false;
+ $('diagLevel').textContent='Caso de diagnóstico · Nivel '+diagCurrent.level;
+ $('diagSymptom').textContent=diagCurrent.symptom;
+ $('diagMeasurements').innerHTML=diagCurrent.measurements.map(x=>'• '+x).join('<br>');
+ $('diagOptions').innerHTML=diagCurrent.options.map((x,i)=>'<label style="display:block"><input type="radio" name="diagAnswer" value="'+i+'"> '+x+'</label>').join('');
+ $('diagFeedback').textContent='Analiza los síntomas y selecciona una causa probable.';
+ $('diagFeedback').className='feedback';
+ $('diagCheck').disabled=false;
+}
+$('diagNew').addEventListener('click',newDiagnosticCase);
+$('diagCheck').addEventListener('click',()=>{
+ if(!diagCurrent||diagLocked)return;
+ const selected=document.querySelector('input[name="diagAnswer"]:checked');
+ if(!selected){$('diagFeedback').textContent='Selecciona una hipótesis antes de comprobar.';return}
+ diagLocked=true;diagSolved++;
+ const correct=Number(selected.value)===diagCurrent.answer;if(correct)diagCorrect++;
+ $('diagFeedback').textContent=(correct?'Correcto. ':'No es correcto. ') + diagCurrent.solution;
+ $('diagFeedback').className='feedback '+(correct?'correct':'incorrect');
+ $('diagScore').textContent='Casos resueltos: '+diagSolved+' · Aciertos: '+diagCorrect;
+ $('diagCheck').disabled=true;
+});
 // Evaluación guiada: selección, retroalimentación y avance secuencial.
 const quizData=[
 {answer:'b',explain:'Correcto. El auxiliar NO de KM1 queda en paralelo con Marcha y mantiene energizada la bobina cuando se suelta el pulsador.',why:'El contacto auxiliar no protege contra cortocircuitos ni mide corriente.'},
