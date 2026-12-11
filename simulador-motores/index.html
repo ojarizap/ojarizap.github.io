@@ -240,7 +240,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <div class="status" id="diagScore" aria-live="polite">Casos resueltos: 0 · Aciertos: 0</div>
 <p class="note" style="margin-bottom:0"><strong>Seguridad:</strong> en una instalación real, desenergiza, aplica LOTO y verifica ausencia de tensión antes de intervenir. Las mediciones de este laboratorio son datos didácticos simulados.</p>
 </section>
-<section class="panel" style="margin-top:18px" id="quiz"><h2>Comprueba lo aprendido</h2><p class="sub">Banco de 30 preguntas: 10 básicas, 10 intermedias y 10 avanzadas. Se presentan una por una en orden aleatorio.</p><div class="status" id="quizScore" aria-live="polite">Preparando evaluación…</div><div id="quizQuestion"></div><button class="btn" type="button" id="quizStart" style="margin-top:12px">Iniciar evaluación</button></section>
+<section class="panel" style="margin-top:18px" id="quiz"><h2>Comprueba lo aprendido</h2><p class="sub">Selecciona el nivel que deseas evaluar.</p><label for="quizLevelSelect" class="meter-label">Nivel de dificultad</label><select id="quizLevelSelect" class="meter-select"><option value="Básico">Básico</option><option value="Intermedio">Intermedio</option><option value="Avanzado">Avanzado</option></select><div class="status" id="quizScore" aria-live="polite">Selecciona un nivel e inicia la evaluación.</div><div id="quizQuestion"></div><button class="btn" type="button" id="quizStart" style="margin-top:12px">Iniciar evaluación</button></section>
 <section class="panel" style="margin-top:18px" id="quizHistory">
 <h2>Historial de resultados</h2>
 <p class="sub">Tus últimos resultados quedan guardados en este navegador. Puedes comparar tu progreso por nivel.</p>
@@ -448,16 +448,16 @@ function quizHistory(){try{return JSON.parse(localStorage.getItem('dolQuizHistor
 function quizRenderHistory(){
  const h=quizHistory();$('quizAttempts').textContent=h.length;
  ['Básico','Intermedio','Avanzado'].forEach((level,i)=>{const best=h.reduce((m,x)=>Math.max(m,x.levels?.[level]?.[1]||0),0);$('best'+['Basic','Intermediate','Advanced'][i]).textContent=best?best+'/10':'—'});
- $('quizHistoryList').textContent=h.length?h.slice(-8).reverse().map(x=>x.date+' · '+x.score+'/30 · '+x.levels.Básico[1]+'/10 básico · '+x.levels.Intermedio[1]+'/10 intermedio · '+x.levels.Avanzado[1]+'/10 avanzado').join('\\n'):'Aún no hay evaluaciones registradas.';
+ $('quizHistoryList').textContent=h.length?h.slice(-8).reverse().map(x=>x.date+' · '+x.level+' · '+x.score+'/10').join('\\n'):'Aún no hay evaluaciones registradas.';
 }
 function quizBegin(){
- quizDeck=quizShuffle(quizBank);quizIndex=0;quizScoreValue=0;quizAnswered=false;quizLevelScores={Básico:[0,0],Intermedio:[0,0],Avanzado:[0,0]};
- $('quizStart').hidden=true;$('quizScore').textContent='Evaluación iniciada · 30 preguntas · orden aleatorio';quizShow();
+ const selectedLevel=$('quizLevelSelect').value;quizDeck=quizShuffle(quizBank.filter(q=>q.l===selectedLevel));quizIndex=0;quizScoreValue=0;quizAnswered=false;quizLevelScores={Básico:[0,0],Intermedio:[0,0],Avanzado:[0,0]};
+ $('quizStart').hidden=true;$('quizScore').textContent='Evaluación '+selectedLevel+' · '+quizDeck.length+' preguntas · orden aleatorio';quizShow();
 }
 function quizShow(){
  if(quizIndex>=quizDeck.length){quizFinish();return}
  const q=quizDeck[quizIndex];quizAnswered=false;
- $('quizQuestion').innerHTML='<div class="metric"><span>Pregunta '+(quizIndex+1)+' de 30 · Nivel '+q.l+'</span><strong style="font-size:17px;display:block;margin:8px 0">'+q.q+'</strong>'+q.o.map((o,i)=>'<label style="display:block;margin:10px 0;color:#cbd5e1"><input type="radio" name="quizAnswer" value="'+i+'"> '+o+'</label>').join('')+'<button class="btn" type="button" id="quizCheck">Comprobar respuesta</button><div id="quizFeedback" class="feedback" aria-live="polite"></div></div>';
+ $('quizQuestion').innerHTML='<div class="metric"><span>Pregunta '+(quizIndex+1)+' de 10 · Nivel '+q.l+'</span><strong style="font-size:17px;display:block;margin:8px 0">'+q.q+'</strong>'+q.o.map((o,i)=>'<label style="display:block;margin:10px 0;color:#cbd5e1"><input type="radio" name="quizAnswer" value="'+i+'"> '+o+'</label>').join('')+'<button class="btn" type="button" id="quizCheck">Comprobar respuesta</button><div id="quizFeedback" class="feedback" aria-live="polite"></div></div>';
  $('quizCheck').addEventListener('click',quizCheckAnswer);
 }
 function quizCheckAnswer(){
@@ -467,14 +467,14 @@ function quizCheckAnswer(){
  quizLevelScores[q.l][0]++;if(ok){quizScoreValue++;quizLevelScores[q.l][1]++}
  $('quizFeedback').textContent=(ok?'Correcto. ':'Respuesta incorrecta. ')+q.e;
  $('quizFeedback').className='feedback '+(ok?'correct':'incorrect');
- $('quizCheck').textContent=quizIndex===29?'Ver resultados':'Siguiente pregunta';
+ $('quizCheck').textContent=quizIndex===quizDeck.length-1?'Ver resultados':'Siguiente pregunta';
  $('quizCheck').onclick=()=>{quizIndex++;quizShow()};
  $('quizScore').textContent='Progreso: '+(quizIndex+1)+'/30 · Aciertos: '+quizScoreValue;
 }
 function quizFinish(){
- $('quizQuestion').innerHTML='<div class="metric"><strong style="font-size:22px">Resultado: '+quizScoreValue+'/30</strong><p>Básico: '+quizLevelScores.Básico[1]+'/10 · Intermedio: '+quizLevelScores.Intermedio[1]+'/10 · Avanzado: '+quizLevelScores.Avanzado[1]+'/10</p><p>'+ (quizScoreValue>=24?'Dominio sólido del contenido.':quizScoreValue>=18?'Buen avance; revisa las explicaciones de las preguntas falladas.':'Conviene repasar los conceptos y volver a intentarlo.')+'</p></div>';
- $('quizScore').textContent='Evaluación completada · '+Math.round(quizScoreValue/30*100)+' %';
- const h=quizHistory();h.push({date:new Date().toLocaleDateString('es-CO'),score:quizScoreValue,levels:Object.fromEntries(Object.entries(quizLevelScores).map(([k,v])=>[k,v.slice()] ))});
+ $('quizQuestion').innerHTML='<div class="metric"><strong style="font-size:22px">Resultado: '+quizScoreValue+'/10</strong><p>Nivel: '+$('quizLevelSelect').value+'</p><p>'+ (quizScoreValue>=8?'Dominio sólido del nivel.':quizScoreValue>=6?'Buen avance; revisa las explicaciones de las preguntas falladas.':'Conviene repasar los conceptos y volver a intentarlo.')+'</p></div>';
+ $('quizScore').textContent='Evaluación completada · '+Math.round(quizScoreValue/10*100)+' %';
+ const h=quizHistory();h.push({date:new Date().toLocaleDateString('es-CO'),level:$('quizLevelSelect').value,score:quizScoreValue,levels:Object.fromEntries(Object.entries(quizLevelScores).map(([k,v])=>[k,v.slice()] ))});
  try{localStorage.setItem('dolQuizHistory',JSON.stringify(h.slice(-30)))}catch(e){}
  $('quizStart').hidden=false;$('quizStart').textContent='Repetir evaluación';quizRenderHistory();
 }
