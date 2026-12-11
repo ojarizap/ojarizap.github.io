@@ -106,6 +106,14 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
  #view-learn>.bottom{grid-template-columns:1fr}
 }
 
+
+.pilot-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.pilot-state{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;background:#18223d;border:1px solid rgba(148,163,184,.16);border-radius:10px}
+.pilot-state span{font-size:11px;color:#94a3b8;font-weight:650}
+.pilot-state strong{font-size:12px;letter-spacing:.04em}
+.pilot-off{color:#94a3b8}.pilot-on-green{color:#34d399}.pilot-on-red{color:#fb7185}.pilot-on-amber{color:#fbbf24}
+@media(max-width:520px){.pilot-strip{grid-template-columns:1fr}.pilot-state{padding:8px 10px}}
+
 </style>
 </head>
 <body>
@@ -227,10 +235,10 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 </svg></div>
 <div class="legend"><span><i class="key"></i>Desenergizado</span><span><i class="key active"></i>Estado activo</span><span><i class="key fault"></i>Disparo / falla</span></div>
 <div class="controls"><button class="btn reset" id="qfToggle">QF1 · Abrir alimentación</button><button class="btn" id="start">▶ Marcha</button><button class="btn stop" id="stop">■ Paro</button><button class="btn stop" id="emergency">✹ PARADA DE EMERGENCIA</button><button class="btn reset" id="emergencyReset" disabled>↺ Liberar / rearmar emergencia</button><button class="btn reset" id="reset">↺ Rearmar protección</button><button class="btn reset" id="fault">⚠ Simular sobrecarga</button></div>
-<div class="metrics" aria-label="Testigos luminosos">
-<div class="metric"><span>H1 · Motor en marcha</span><strong id="greenPilot" style="color:#64748b">● APAGADO</strong></div>
-<div class="metric"><span>H2 · Disparo térmico</span><strong id="redPilot" style="color:#64748b">● APAGADO</strong></div>
-<div class="metric" style="grid-column:1/-1"><span>H3 · Emergencia activada</span><strong id="amberPilot" style="color:#64748b">● APAGADO</strong></div>
+<div class="pilot-strip" aria-label="Estado de testigos">
+<div class="pilot-state"><span>H1 · Marcha</span><strong id="greenPilot" class="pilot-off">OFF</strong></div>
+<div class="pilot-state"><span>H2 · Térmico</span><strong id="redPilot" class="pilot-off">OFF</strong></div>
+<div class="pilot-state"><span>H3 · Emergencia</span><strong id="amberPilot" class="pilot-off">OFF</strong></div>
 </div>
 </section>
 <aside class="panel">
@@ -326,9 +334,9 @@ const amps=running?current():0;const rpm=running?Math.round(120*f/p*.96):0;
 $('rpm').textContent=rpm+' rpm';$('amps').textContent=amps.toFixed(1)+' A';$('km').textContent=running?'CERRADO':'ABIERTO';$('rt').textContent=tripped?'DISPARADO':'LISTA';
 $('statusDot').className='dot '+(tripped?'trip':running?'run':'');$('statusText').textContent=tripped?'Protección disparada · motor detenido':running?'Motor en marcha · KM1 energizado':'Motor detenido · KM1 abierto';
 $('start').disabled=running||tripped||emergencyLatched;$('stop').disabled=!running;$('reset').disabled=!tripped;$('emergency').disabled=emergencyLatched;$('emergencyReset').disabled=!emergencyLatched;
-$('greenPilot').textContent=running?'● ENCENDIDO':'● APAGADO';$('greenPilot').style.color=running?'#34d399':'#64748b';
-$('redPilot').textContent=tripped?'● ENCENDIDO':'● APAGADO';$('redPilot').style.color=tripped?'#fb7185':'#64748b';
-$('amberPilot').textContent=emergencyLatched?'● ENCENDIDO':'● APAGADO';$('amberPilot').style.color=emergencyLatched?'#fbbf24':'#64748b';
+$('greenPilot').textContent=running?'ON':'OFF';$('greenPilot').className=running?'pilot-on-green':'pilot-off';
+$('redPilot').textContent=tripped?'ON':'OFF';$('redPilot').className=tripped?'pilot-on-red':'pilot-off';
+$('amberPilot').textContent=emergencyLatched?'ON':'OFF';$('amberPilot').className=emergencyLatched?'pilot-on-amber':'pilot-off';
 const lampStates=[['lampGreen',running,'#34d399','#0b3b2c'],['lampRed',tripped,'#fb7185','#4b1724'],['lampAmber',emergencyLatched,'#fbbf24','#4a3510']];
 lampStates.forEach(([id,on,color,off])=>{const lamp=$(id);if(lamp){lamp.style.fill=on?color:off;lamp.style.stroke=on?color:'#64748b';lamp.style.strokeWidth=on?'2.5':'2';lamp.classList.toggle('on',on);lamp.style.filter=on?'drop-shadow(0 0 7px '+color+')':'none';}});
 $('diagram').classList.toggle('running',running);
