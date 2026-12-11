@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio profesional de Omar Ariza: electrónica, instrumentación, electrónica de potencia, automatización industrial e inteligencia artificial.">
+  <meta name="theme-color" content="#12345a">
+  <title>Omar Ariza | Tecnología e Ingeniería</title>
+  <style>
+    :root{--navy:#12345a;--blue:#1769aa;--sky:#eaf3fb;--ink:#172b3e;--muted:#5d7082;--line:#dce5ed;--white:#fff;--bg:#f7f9fc;--shadow:0 14px 38px rgba(18,52,90,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;color:var(--navy);letter-spacing:.02em;font-size:1.08rem}.brand span{display:block;font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    nav{display:flex;gap:22px;align-items:center;font-size:.9rem;color:#42576b}nav a:hover{color:var(--blue)}.menu{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:8px 12px;color:var(--navy);font-size:1.1rem}
+    .hero{padding:94px 0 82px;background:linear-gradient(115deg,#fff 0%,#f1f6fb 58%,#e7f1fa 100%);border-bottom:1px solid var(--line)}
+    .eyebrow{color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:56px}
+    h1{font-size:clamp(2.7rem,6vw,4.7rem);line-height:1.05;letter-spacing:-.055em;color:var(--navy);margin:16px 0 20px}.hero p{font-size:1.13rem;color:var(--muted);max-width:680px;margin:0 0 28px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:9px;font-weight:700;font-size:.93rem;border:1px solid var(--blue);background:var(--blue);color:white;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btn.secondary{background:white;color:var(--blue)}
+    .hero-card{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}.hero-card .symbol{width:58px;height:58px;border-radius:15px;background:var(--sky);display:grid;place-items:center;color:var(--blue);font-size:1.7rem;font-weight:800;margin-bottom:18px}.hero-card h2{margin:0 0 8px;color:var(--navy);font-size:1.15rem}.hero-card p{font-size:.94rem;margin:0}
+    section{padding:76px 0}.section-head{max-width:700px;margin-bottom:32px}.section-head h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.15;color:var(--navy);margin:8px 0 12px;letter-spacing:-.035em}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 5px 18px rgba(18,52,90,.035)}.card .icon{font-size:1.45rem;color:var(--blue)}.card h3{color:var(--navy);margin:12px 0 8px;font-size:1.08rem}.card p{color:var(--muted);font-size:.94rem;margin:0}
+    .about{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:54px;align-items:start}.about-panel{background:var(--navy);color:white;border-radius:16px;padding:28px}.about-panel strong{display:block;font-size:1.5rem;line-height:1.2;margin-bottom:12px}.about-panel p{color:#d5e4f1;margin:0}.about-copy p{color:var(--muted);margin-top:0}
+    .project{display:flex;flex-direction:column;min-height:235px}.project .tag{align-self:flex-start;background:var(--sky);color:var(--blue);padding:4px 9px;border-radius:30px;font-size:.73rem;font-weight:800}.project a{margin-top:auto;padding-top:18px;color:var(--blue);font-weight:750}.project a:hover{text-decoration:underline}
+    .connect{background:var(--sky)}.links{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.link-card{background:white;border:1px solid #d6e4f0;border-radius:13px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.link-card strong{color:var(--navy)}.link-card span{font-size:.84rem;color:var(--muted)}.link-card .arrow{color:var(--blue);font-size:1.2rem}
+    footer{background:#0d2946;color:#dce8f2;padding:28px 0;font-size:.88rem}.footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-row span{color:#a9bfd2}
+    @media(max-width:800px){.hero-grid,.about-grid{grid-template-columns:1fr;gap:28px}.cards{grid-template-columns:repeat(2,1fr)}.links{grid-template-columns:1fr 1fr}nav{display:none;position:absolute;top:72px;left:0;right:0;background:white;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open nav{display:flex}.menu{display:block}}
+    @media(max-width:540px){.container{width:min(100% - 30px,1120px)}.hero{padding:68px 0 58px}section{padding:58px 0}.cards,.links{grid-template-columns:1fr}.hero-card{padding:22px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" id="nav">
+      <a class="brand" href="#inicio">OMAR ARIZA<span>Tecnología e Ingeniería</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#sobre-mi">Sobre mí</a><a href="#especialidades">Especialidades</a><a href="#proyectos">Proyectos</a><a href="#recursos">Blog y redes</a>
+      </nav>
+      <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Portafolio profesional</div>
+          <h1>Tecnología e ingeniería para resolver desafíos reales.</h1>
+          <p>Soy Omar Ariza. Exploro y desarrollo soluciones en electrónica, instrumentación, electrónica de potencia, automatización industrial e inteligencia artificial. Este espacio reúne proyectos, aprendizajes y recursos técnicos.</p>
+          <div class="actions">
+            <a class="btn" href="#proyectos">Explorar proyectos</a>
+            <a class="btn secondary" href="#recursos">Conectar conmigo</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="symbol">OA</div>
+          <h2>Ingeniería aplicada</h2>
+          <p>Aprender, experimentar y compartir conocimiento técnico con enfoque práctico, criterio y mejora continua.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="about">
+      <div class="container about-grid">
+        <div class="about-panel">
+          <strong>Omar Ariza<br> Tecnología e Ingeniería</strong>
+          <p>Electrónica · Instrumentación · Automatización industrial · IA</p>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Sobre mí</div>
+          <div class="section-head"><h2>Conocimiento técnico que se convierte en práctica.</h2></div>
+          <p>Este portafolio es un punto de encuentro para documentar proyectos, compartir herramientas de aprendizaje y explorar tecnologías aplicadas a entornos industriales.</p>
+          <p>Mi interés se centra en comprender los sistemas, analizar sus componentes y desarrollar soluciones que integren electricidad, electrónica, control e innovación tecnológica.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="especialidades">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Áreas de interés</div>
+          <h2>Especialidades y líneas de desarrollo</h2>
+          <p>Campos que conectan el análisis electrónico con la operación y la automatización de procesos.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon">ϟ</div><h3>Electrónica de potencia</h3><p>Conversión de energía, fuentes, variadores, accionamientos y sistemas eléctricos.</p></article>
+          <article class="card"><div class="icon">⌁</div><h3>Instrumentación</h3><p>Sensores, transmisores, medición de variables y diagnóstico de señales industriales.</p></article>
+          <article class="card"><div class="icon">▦</div><h3>Automatización y PLC</h3><p>Lógica de control, PLC Siemens, interfaces HMI y comunicación industrial.</p></article>
+          <article class="card"><div class="icon">⌘</div><h3>Inteligencia artificial</h3><p>Exploración de IA aplicada al análisis, la productividad y las soluciones técnicas.</p></article>
+          <article class="card"><div class="icon">∿</div><h3>Electrónica y simulación</h3><p>Diseño, análisis de circuitos y herramientas interactivas para aprender haciendo.</p></article>
+          <article class="card"><div class="icon">⚙</div><h3>Mantenimiento industrial</h3><p>Diagnóstico, confiabilidad, mejora continua y documentación técnica.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Trabajo y aprendizaje</div>
+          <h2>Proyectos destacados</h2>
+          <p>Desarrollos y recursos técnicos que irán creciendo con el portafolio.</p>
+        </div>
+        <div class="cards">
+          <article class="card project">
+            <span class="tag">Proyecto interactivo</span>
+            <h3>Simulador de resistencias eléctricas</h3>
+            <p>Herramienta para interpretar el código de colores de resistencias de 4, 5 y 6 bandas, calcular su valor nominal, tolerancia y rango.</p>
+            <a href="https://ojarizap.github.io/simulador-resistencias/" target="_blank" rel="noopener noreferrer">Abrir simulador ↗</a>
+          </article>
+          <article class="card project">
+            <span class="tag">En desarrollo</span>
+            <h3>Prácticas de automatización</h3>
+            <p>Ejercicios y documentación sobre circuitos de potencia, mando y programación de PLC.</p>
+            <a href="https://github.com/ojarizap" target="_blank" rel="noopener noreferrer">Ver repositorios ↗</a>
+          </article>
+          <article class="card project">
+            <span class="tag">Próximamente</span>
+            <h3>Instrumentación e IA aplicada</h3>
+            <p>Espacio para nuevos proyectos, experimentos y herramientas orientadas a la industria.</p>
+            <a href="https://github.com/ojarizap" target="_blank" rel="noopener noreferrer">Explorar GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos" class="connect">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Contenido y comunidad</div>
+          <h2>Blog, redes y recursos</h2>
+          <p>Encuentra publicaciones, proyectos y contenido técnico. Los enlaces de LinkedIn y YouTube se añadirán cuando confirmemos las direcciones de tus perfiles.</p>
+        </div>
+        <div class="links">
+          <a class="link-card" href="https://omararizaincca.blogspot.com/" target="_blank" rel="noopener noreferrer"><div><strong>Blog técnico</strong><br><span>Artículos y material de estudio</span></div><b class="arrow">↗</b></a>
+          <a class="link-card" href="https://github.com/ojarizap" target="_blank" rel="noopener noreferrer"><div><strong>GitHub</strong><br><span>Código y proyectos</span></div><b class="arrow">↗</b></a>
+          <div class="link-card"><div><strong>LinkedIn</strong><br><span>Enlace por añadir</span></div><b class="arrow">＋</b></div>
+          <div class="link-card"><div><strong>YouTube</strong><br><span>Enlace por añadir</span></div><b class="arrow">＋</b></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row"><strong>Omar Ariza | Tecnología e Ingeniería</strong><span>Portafolio personal · Construido con GitHub Pages</span></div>
+  </footer>
+  <script>
+    const nav = document.getElementById('nav');
+    const menu = document.getElementById('menu');
+    menu.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? '✕' : '☰';
+    });
+    document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.textContent='☰';
+    }));
+  </script>
+</body>
+</html>
