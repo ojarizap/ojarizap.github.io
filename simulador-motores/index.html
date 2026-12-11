@@ -116,5 +116,34 @@ $('reset').addEventListener('click',()=>{if(!tripped)return;tripped=false;therma
 $('fault').addEventListener('click',()=>{if(!running){log('Para provocar la sobrecarga, arranque primero el motor.');return} $('load').value=Math.min(150,Math.max(125,+$('load').value));update();log('Carga elevada al '+$('load').value+' %. El modelo térmico comenzará a acumular calor si la corriente supera el ajuste.');});
 ['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
 update();
+// Evaluación guiada: selección, retroalimentación y avance secuencial.
+const quizData=[
+{answer:'b',explain:'Correcto. El auxiliar NO de KM1 queda en paralelo con Marcha y mantiene energizada la bobina cuando se suelta el pulsador.',why:'El contacto auxiliar no protege contra cortocircuitos ni mide corriente.'},
+{answer:'c',explain:'Correcto. Ns = 120 × 60 / 4 = 1800 rpm. La velocidad real del motor es menor por el deslizamiento.',why:'1728 rpm corresponde al ejemplo con 4 % de deslizamiento, no a la velocidad síncrona.'},
+{answer:'a',explain:'Correcto. Al abrir 95-96 se interrumpe el circuito de mando, la bobina KM1 se desenergiza y el motor se detiene.',why:'El relé térmico no invierte fases ni cambia la frecuencia.'}
+];
+let quizIndex=0,quizCorrect=0,quizLocked=false;
+const quizCards=[...document.querySelectorAll('.quiz-q')];
+const quizScore=$('quizScore');
+function renderQuiz(){quizCards.forEach((card,i)=>{card.style.display=i===quizIndex?'block':'none'});quizLocked=false}
+function checkQuizAnswer(value){
+if(quizLocked)return;quizLocked=true;
+const q=quizData[quizIndex],correct=value===q.answer;
+if(correct)quizCorrect++;
+const card=quizCards[quizIndex],feedback=card.querySelector('.feedback');
+feedback.textContent=correct?q.explain:'No es correcto. '+q.why;
+feedback.className='feedback '+(correct?'correct':'incorrect');
+card.querySelectorAll('input').forEach(input=>input.disabled=true);
+let next=card.querySelector('[data-next]');
+if(!next){next=document.createElement('button');next.type='button';next.className='btn';next.dataset.next='true';card.appendChild(next)}
+next.textContent=quizIndex===quizCards.length-1?'Ver resultado':'Siguiente pregunta';
+next.addEventListener('click',()=>{
+if(quizIndex<quizCards.length-1){quizIndex++;renderQuiz();quizScore.textContent='Pregunta '+(quizIndex+1)+' de '+quizCards.length+' · Aciertos: '+quizCorrect}
+else{quizCards.forEach(card=>card.style.display='none');quizScore.textContent='Evaluación terminada: '+quizCorrect+' de '+quizCards.length+' respuestas correctas.';const restart=document.createElement('button');restart.className='btn reset';restart.textContent='Repetir evaluación';restart.addEventListener('click',()=>{quizIndex=0;quizCorrect=0;quizCards.forEach(card=>{card.querySelectorAll('input').forEach(input=>{input.disabled=false;input.checked=false});card.querySelector('.feedback').textContent='';const n=card.querySelector('[data-next]');if(n)n.remove()});renderQuiz();quizScore.textContent='Evaluación reiniciada. ¡Inténtalo de nuevo!'});quizScore.appendChild(restart)}
+},{once:true});
+quizScore.textContent=(correct?'¡Correcto! ':'Respuesta incorrecta. ')+'Aciertos: '+quizCorrect+' · Pregunta '+(quizIndex+1)+' de '+quizCards.length;
+}
+quizCards.forEach((card,i)=>{card.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener('change',()=>{if(i===quizIndex)checkQuizAnswer(input.value)}));});
+renderQuiz();
 </script>
 </body></html>
