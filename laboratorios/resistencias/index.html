@@ -786,7 +786,11 @@
     .hidden {
       display: none !important;
     }
-  </style>
+  
+    .home-back{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(56,189,248,.4);border-radius:9px;background:rgba(56,189,248,.12);color:#7dd3fc;text-decoration:none;font-weight:700;font-size:13px;transition:.2s;white-space:nowrap}
+    .home-back:hover{background:rgba(56,189,248,.22);transform:translateY(-1px)}
+    .home-back:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
+</style>
 </head>
 <body>
   <div class="app-container">
@@ -810,6 +814,7 @@
         <button type="button" class="mode-btn" data-mode="learn">Aprendizaje</button>
         <button type="button" class="mode-btn" data-mode="quiz">Evaluación</button>
       </nav>
+      <a class="home-back" href="/" aria-label="Volver a la página principal">← Volver a la página principal</a>
     </header>
 
     <!-- MODO 1: SIMULADOR -->
