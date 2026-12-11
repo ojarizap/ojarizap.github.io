@@ -114,6 +114,39 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 .pilot-off{color:#94a3b8}.pilot-on-green{color:#34d399}.pilot-on-red{color:#fb7185}.pilot-on-amber{color:#fbbf24}
 @media(max-width:520px){.pilot-strip{grid-template-columns:1fr}.pilot-state{padding:8px 10px}}
 
+
+/* Presentación compacta para portátiles de 13–14 pulgadas */
+@media (min-width:901px) and (max-width:1450px) and (max-height:950px){
+ header{margin-top:10px;padding:10px 16px;border-radius:12px}
+ header h1{font-size:22px;margin:2px 0}
+ header p{font-size:12px;margin:2px 0}
+ .home-back{margin-top:7px;padding:6px 10px;font-size:11px}
+ main{margin:10px auto;padding:0 12px 24px}
+ .mode-nav{margin-bottom:10px;padding:5px;gap:5px}
+ .mode-btn{padding:8px 10px;font-size:12px}
+ #view-simulator .grid{grid-template-columns:minmax(0,2.2fr) minmax(255px,.72fr);gap:10px}
+ #view-simulator .panel{padding:11px}
+ #view-simulator .panel h2{font-size:15px}
+ #view-simulator .sub{font-size:11px;margin-bottom:8px}
+ #view-simulator .diagram{padding:6px}
+ #view-simulator .diagram svg{max-height:330px}
+ #view-simulator .legend{margin-top:6px;font-size:10px;gap:8px}
+ #view-simulator .controls{margin-top:8px;gap:6px}
+ #view-simulator .controls .btn{padding:7px 8px;font-size:11px}
+ #view-simulator .status{padding:8px;margin:7px 0 9px;font-size:12px}
+ #view-simulator .field{margin:6px 0;gap:4px}
+ #view-simulator .field label,#view-simulator .field output{font-size:11px}
+ #view-simulator .field input,#view-simulator .field select{margin-top:0}
+ #view-simulator .metrics{gap:5px;margin-top:7px}
+ #view-simulator .metric{padding:6px}
+ #view-simulator .metric span{font-size:10px}
+ #view-simulator .metric strong{font-size:15px}
+ #view-simulator .pilot-strip{gap:5px;margin-top:7px}
+ #view-simulator .pilot-state{padding:6px 8px}
+ #view-simulator .pilot-state span,#view-simulator .pilot-state strong{font-size:10px}
+ #view-simulator aside.panel>p{font-size:10px;line-height:1.35;margin-top:7px}
+}
+
 </style>
 </head>
 <body>
