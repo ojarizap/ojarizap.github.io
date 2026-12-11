@@ -408,5 +408,79 @@ $('diagCheck').addEventListener('click',()=>{
  $('diagCheck').disabled=true;
 });
 
+
+// Evaluación interactiva DOL: banco de 30 preguntas, una por una y orden aleatorio.
+const quizBank=[
+{l:'Básico',q:'¿Cuál es la función principal de QF1 en el circuito de potencia?',o:['Proteger y seccionar la alimentación','Mantener energizada la bobina','Medir la temperatura del motor'],a:0,e:'QF1 es el dispositivo de protección y seccionamiento de la alimentación.'},
+{l:'Básico',q:'¿Qué identifica KM1?',o:['El relé térmico','El contactor principal','El motor'],a:1,e:'KM1 identifica el contactor que conecta y desconecta el motor.'},
+{l:'Básico',q:'¿Qué tipo de contacto utiliza normalmente el pulsador de paro S0?',o:['Normalmente abierto','Normalmente cerrado','Conmutado temporizado'],a:1,e:'S0 es NC: permite el paso en reposo y abre al pulsarlo.'},
+{l:'Básico',q:'¿Qué ocurre al pulsar S1 Marcha?',o:['Se energiza la bobina KM1','Se dispara RT1','Se abre QF1'],a:0,e:'S1 cierra momentáneamente el circuito de mando y energiza KM1.'},
+{l:'Básico',q:'¿Cuál es la función de RT1?',o:['Invertir el giro','Proteger frente a sobrecarga','Reducir la tensión de línea'],a:1,e:'RT1 protege el motor ante sobrecargas sostenidas, según su ajuste y curva.'},
+{l:'Básico',q:'¿Qué bornes corresponden al contacto NC del relé térmico?',o:['13-14','95-96','97-98'],a:1,e:'95-96 es el contacto auxiliar normalmente cerrado de disparo.'},
+{l:'Básico',q:'¿Qué bornes corresponden al contacto NO de señalización de disparo de RT1?',o:['97-98','95-96','A1-A2'],a:0,e:'97-98 es normalmente abierto y cierra cuando el relé térmico dispara.'},
+{l:'Básico',q:'¿Qué representa A1-A2?',o:['Los bornes de la bobina KM1','La entrada de potencia L1-L2','El contacto principal del motor'],a:0,e:'A1 y A2 son los terminales de la bobina del contactor.'},
+{l:'Básico',q:'¿Qué significa que el motor sea trifásico?',o:['Que utiliza tres fases','Que tiene tres velocidades','Que requiere tres contactores'],a:0,e:'Un motor trifásico se alimenta con un sistema de tres fases.'},
+{l:'Básico',q:'¿Qué indica el testigo verde H1 en este laboratorio?',o:['Disparo térmico','Motor en marcha','Emergencia activada'],a:1,e:'H1 verde indica que KM1 está energizado y el motor está en marcha en el modelo.'},
+{l:'Intermedio',q:'¿Para qué sirve el contacto auxiliar KM1 13-14?',o:['Enclavamiento eléctrico','Protección contra cortocircuito','Medición de corriente'],a:0,e:'13-14 es un contacto NO auxiliar que mantiene la bobina energizada tras soltar S1.'},
+{l:'Intermedio',q:'¿Cómo se conecta S1 respecto a KM1 13-14 en un mando clásico de tres hilos?',o:['En serie','En paralelo','En serie con A2'],a:1,e:'S1 y el auxiliar 13-14 se conectan en paralelo para realizar el enclavamiento.'},
+{l:'Intermedio',q:'¿Qué sucede cuando RT1 dispara?',o:['Abre 95-96 y desenergiza KM1','Cierra 95-96 y acelera el motor','Abre solamente el circuito de señalización'],a:0,e:'Al disparar, 95-96 abre el mando y la bobina KM1 cae.'},
+{l:'Intermedio',q:'¿Qué debe ocurrir después de liberar una parada de emergencia enclavada?',o:['El motor arranca automáticamente','El motor permanece detenido hasta una orden de marcha','Se puentea RT1'],a:1,e:'La liberación y rearme no deben provocar rearranque automático.'},
+{l:'Intermedio',q:'¿Qué indica un contacto KM1 13-14 abierto con la bobina energizada?',o:['Posible fallo del auxiliar o mecanismo','Cortocircuito entre fases confirmado','RT1 necesariamente disparado'],a:0,e:'Si el auxiliar no cierra, puede fallar el enclavamiento aunque la bobina se energice.'},
+{l:'Intermedio',q:'¿Qué ocurre al abrir QF1 en este modelo?',o:['Se interrumpe la alimentación trifásica y cae KM1','Solo se apaga H1','El motor invierte el giro'],a:0,e:'QF1 abierto interrumpe las tres fases y detiene el motor.'},
+{l:'Intermedio',q:'¿Qué condición debe cumplirse antes de medir resistencia o continuidad?',o:['Motor en marcha','Circuito aislado y ausencia de tensión verificada','QF1 cerrado'],a:1,e:'La medición de resistencia exige circuito desenergizado, aislado y verificado.'},
+{l:'Intermedio',q:'¿Qué representa la velocidad síncrona de un motor de inducción?',o:['120·f/P','60·P/f','f·P/120'],a:0,e:'La velocidad síncrona en rpm es Ns = 120 f / P.'},
+{l:'Intermedio',q:'En un motor de 4 polos a 60 Hz, ¿cuál es la velocidad síncrona?',o:['900 rpm','1200 rpm','1800 rpm'],a:2,e:'Ns = 120 × 60 / 4 = 1800 rpm.'},
+{l:'Intermedio',q:'¿Qué diferencia existe entre 95-96 y 97-98 de RT1?',o:['95-96 NC abre al disparar; 97-98 NO cierra al disparar','Ambos son NC','95-96 mide corriente y 97-98 tensión'],a:0,e:'95-96 interrumpe el mando; 97-98 puede activar señalización de disparo.'},
+{l:'Avanzado',q:'Un motor arranca solo mientras se mantiene S1. ¿Qué revisarías primero?',o:['El auxiliar KM1 13-14 y su cableado','El color de las fases','El testigo H2'],a:0,e:'La pérdida de enclavamiento apunta al auxiliar 13-14 o a sus conexiones.'},
+{l:'Avanzado',q:'La bobina KM1 está energizada, pero una fase no llega al motor. ¿Qué revisar?',o:['Los tres polos principales de KM1 y conexiones de potencia','Solo el contacto 13-14','El pulsador S1'],a:0,e:'Un polo principal defectuoso puede provocar pérdida de fase aguas abajo.'},
+{l:'Avanzado',q:'¿Por qué no debe puentearse 95-96 para evitar disparos?',o:['Porque anula una función de protección','Porque aumenta el factor de potencia','Porque invierte dos fases'],a:0,e:'Puenteando 95-96 se elimina la interrupción de mando por sobrecarga.'},
+{l:'Avanzado',q:'¿Qué dispositivo se recomienda para implementar una parada de emergencia real?',o:['Solo un pulsador conectado a una entrada estándar','Arquitectura de seguridad adecuada a la evaluación de riesgos','Un piloto rojo'],a:1,e:'La función requiere componentes y arquitectura de seguridad apropiados al riesgo.'},
+{l:'Avanzado',q:'¿Qué ocurre si se intercambian dos fases de alimentación de un motor trifásico?',o:['Se invierte el sentido de giro','Se duplica la frecuencia','Se anula la corriente'],a:0,e:'Intercambiar dos fases invierte la secuencia de fases y el sentido de giro.'},
+{l:'Avanzado',q:'¿Qué magnitud determina principalmente la velocidad síncrona?',o:['Frecuencia y número de polos','Corriente nominal y ajuste térmico','Resistencia del devanado únicamente'],a:0,e:'Ns depende de la frecuencia de alimentación y del número de polos.'},
+{l:'Avanzado',q:'¿Por qué un relé térmico no sustituye a la protección contra cortocircuito?',o:['Porque su función y capacidad de interrupción son diferentes','Porque solo funciona en corriente continua','Porque no tiene contactos auxiliares'],a:0,e:'El relé térmico protege frente a sobrecarga; la protección de cortocircuito corresponde al dispositivo adecuado.'},
+{l:'Avanzado',q:'En el arranque directo, ¿qué tensión recibe inicialmente el motor?',o:['La tensión de línea aplicada directamente a sus bornes','La mitad de la tensión de línea siempre','Una tensión regulada por RT1'],a:0,e:'En DOL el motor se conecta directamente a la red, por lo que recibe la tensión de alimentación.'},
+{l:'Avanzado',q:'¿Qué significa que un motor tenga un deslizamiento del 4%?',o:['Su velocidad es aproximadamente 4% menor que la síncrona','Su corriente es 4% de la nominal','Tiene cuatro polos'],a:0,e:'El deslizamiento expresa la diferencia relativa entre velocidad síncrona y velocidad del rotor.'},
+{l:'Avanzado',q:'¿Qué debe hacerse antes de intervenir físicamente un circuito industrial?',o:['Aplicar procedimiento LOTO y verificar ausencia de tensión','Pulsar Marcha para probar','Confiar solo en el indicador luminoso'],a:0,e:'Se debe aislar, bloquear/etiquetar y verificar ausencia de tensión con instrumento adecuado.'}
+];
+let quizDeck=[],quizIndex=0,quizScoreValue=0,quizAnswered=false,quizLevelScores={Básico:[0,0],Intermedio:[0,0],Avanzado:[0,0]};
+function quizShuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function quizHistory(){try{return JSON.parse(localStorage.getItem('dolQuizHistory')||'[]')}catch(e){return []}}
+function quizRenderHistory(){
+ const h=quizHistory();$('quizAttempts').textContent=h.length;
+ ['Básico','Intermedio','Avanzado'].forEach((level,i)=>{const best=h.reduce((m,x)=>Math.max(m,x.levels?.[level]?.[1]||0),0);$('best'+['Basic','Intermediate','Advanced'][i]).textContent=best?best+'/10':'—'});
+ $('quizHistoryList').textContent=h.length?h.slice(-8).reverse().map(x=>x.date+' · '+x.score+'/30 · '+x.levels.Básico[1]+'/10 básico · '+x.levels.Intermedio[1]+'/10 intermedio · '+x.levels.Avanzado[1]+'/10 avanzado').join('\\n'):'Aún no hay evaluaciones registradas.';
+}
+function quizBegin(){
+ quizDeck=quizShuffle(quizBank);quizIndex=0;quizScoreValue=0;quizAnswered=false;quizLevelScores={Básico:[0,0],Intermedio:[0,0],Avanzado:[0,0]};
+ $('quizStart').hidden=true;$('quizScore').textContent='Evaluación iniciada · 30 preguntas · orden aleatorio';quizShow();
+}
+function quizShow(){
+ if(quizIndex>=quizDeck.length){quizFinish();return}
+ const q=quizDeck[quizIndex];quizAnswered=false;
+ $('quizQuestion').innerHTML='<div class="metric"><span>Pregunta '+(quizIndex+1)+' de 30 · Nivel '+q.l+'</span><strong style="font-size:17px;display:block;margin:8px 0">'+q.q+'</strong>'+q.o.map((o,i)=>'<label style="display:block;margin:10px 0;color:#cbd5e1"><input type="radio" name="quizAnswer" value="'+i+'"> '+o+'</label>').join('')+'<button class="btn" type="button" id="quizCheck">Comprobar respuesta</button><div id="quizFeedback" class="feedback" aria-live="polite"></div></div>';
+ $('quizCheck').addEventListener('click',quizCheckAnswer);
+}
+function quizCheckAnswer(){
+ if(quizAnswered)return;const sel=document.querySelector('input[name="quizAnswer"]:checked');
+ if(!sel){$('quizFeedback').textContent='Selecciona una respuesta antes de continuar.';return}
+ quizAnswered=true;const q=quizDeck[quizIndex],ok=Number(sel.value)===q.a;
+ quizLevelScores[q.l][0]++;if(ok){quizScoreValue++;quizLevelScores[q.l][1]++}
+ $('quizFeedback').textContent=(ok?'Correcto. ':'Respuesta incorrecta. ')+q.e;
+ $('quizFeedback').className='feedback '+(ok?'correct':'incorrect');
+ $('quizCheck').textContent=quizIndex===29?'Ver resultados':'Siguiente pregunta';
+ $('quizCheck').onclick=()=>{quizIndex++;quizShow()};
+ $('quizScore').textContent='Progreso: '+(quizIndex+1)+'/30 · Aciertos: '+quizScoreValue;
+}
+function quizFinish(){
+ $('quizQuestion').innerHTML='<div class="metric"><strong style="font-size:22px">Resultado: '+quizScoreValue+'/30</strong><p>Básico: '+quizLevelScores.Básico[1]+'/10 · Intermedio: '+quizLevelScores.Intermedio[1]+'/10 · Avanzado: '+quizLevelScores.Avanzado[1]+'/10</p><p>'+ (quizScoreValue>=24?'Dominio sólido del contenido.':quizScoreValue>=18?'Buen avance; revisa las explicaciones de las preguntas falladas.':'Conviene repasar los conceptos y volver a intentarlo.')+'</p></div>';
+ $('quizScore').textContent='Evaluación completada · '+Math.round(quizScoreValue/30*100)+' %';
+ const h=quizHistory();h.push({date:new Date().toLocaleDateString('es-CO'),score:quizScoreValue,levels:Object.fromEntries(Object.entries(quizLevelScores).map(([k,v])=>[k,v.slice()] ))});
+ try{localStorage.setItem('dolQuizHistory',JSON.stringify(h.slice(-30)))}catch(e){}
+ $('quizStart').hidden=false;$('quizStart').textContent='Repetir evaluación';quizRenderHistory();
+}
+$('quizStart').addEventListener('click',quizBegin);
+$('clearQuizHistory').addEventListener('click',()=>{try{localStorage.removeItem('dolQuizHistory')}catch(e){}quizRenderHistory()});
+quizRenderHistory();
+
 </script>
 </body></html>
