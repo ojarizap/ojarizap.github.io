@@ -79,23 +79,30 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 .mode-btn:hover{background:rgba(56,189,248,.09);color:#e2e8f0}
 .mode-btn.active{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;box-shadow:0 5px 16px rgba(56,189,248,.18)}
 .mode-view.hidden{display:none!important}
-#view-simulator .grid{grid-template-columns:minmax(0,1fr);gap:18px}
-#view-simulator .diagram{padding:18px;min-height:420px}
-#view-simulator .diagram svg{width:100%;min-width:0;max-width:1500px;height:auto;margin:0 auto}
-#view-simulator .panel{margin-bottom:0}
-#view-simulator aside.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
-#view-simulator aside.panel h2,#view-simulator aside.panel>.sub,#view-simulator aside.panel>.status,#view-simulator aside.panel>.metrics:last-of-type,#view-simulator aside.panel>p{grid-column:1/-1}
-#view-simulator .field{align-self:start}
-#view-simulator .controls{max-width:900px}
+#view-simulator .grid{grid-template-columns:minmax(0,1.4fr) minmax(300px,.9fr);gap:14px;align-items:start}
+#view-simulator .diagram{padding:10px;min-height:0}
+#view-simulator .diagram svg{display:block;width:100%;height:auto;max-height:410px;min-width:0;margin:0 auto}
+#view-simulator .panel{margin-bottom:0;padding:16px}
+#view-simulator aside.panel{display:block}
+#view-simulator .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#view-simulator .controls .btn{padding:9px 10px;font-size:12px}
+#view-simulator .metrics{gap:7px;margin-top:10px}
+#view-simulator .metric{padding:8px}
+#view-simulator .metric strong{font-size:17px}
+#view-simulator .field{margin:9px 0}
+#view-simulator .field input,#view-simulator .field select{margin-top:2px}
 #view-learn>.bottom{grid-template-columns:1fr 1fr}
 #view-learn>.panel{margin-top:18px}
+@media(max-width:900px){
+ #view-simulator .grid{grid-template-columns:1fr}
+ #view-simulator .diagram svg{max-height:none}
+}
 @media(max-width:820px){
  .mode-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .mode-btn{flex:auto;padding:11px 8px}
- #view-simulator aside.panel{grid-template-columns:1fr}
- #view-simulator aside.panel>*{grid-column:1}
+ #view-simulator aside.panel{display:block}
  #view-simulator .diagram{padding:8px;min-height:0;overflow-x:auto}
- #view-simulator .diagram svg{min-width:760px;width:760px}
+ #view-simulator .diagram svg{min-width:650px;width:100%;max-height:none}
  #view-learn>.bottom{grid-template-columns:1fr}
 }
 
