@@ -119,35 +119,34 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <text x="220" y="380" class="small">3~ · U/V/W</text>
 <text x="24" y="425" class="small">L1-L2-L3 → QF1 → KM1 → RT1 → motor</text>
 
-<g class="wire">
- <path d="M430 65 V345 M710 65 V345"/>
- <path d="M430 65 H710"/>
- <path d="M430 105 V125 M430 155 V185"/>
- <path d="M430 185 H710 V315"/>
- <path d="M430 185 V220 M430 260 V285 H710"/>
+<g class="wire" id="controlWiring">
+ <path d="M430 65 V345 M735 65 V345"/>
+ <path d="M430 260 H465 M495 260 H520 M550 260 H575 M650 260 H670 M720 260 H735"/>
+ <path d="M430 65 H735"/>
+ <path d="M575 260 V220 H595 M625 220 H650 V260"/>
+ <path d="M575 260 V300 H595 M625 300 H650 V260"/>
+ <path d="M430 260 H430"/>
 </g>
 <g class="device">
- <rect x="406" y="125" width="48" height="30" rx="4"/>
- <rect x="406" y="185" width="48" height="40" rx="4"/>
- <rect x="406" y="285" width="48" height="30" rx="4"/>
- <rect x="665" y="315" width="90" height="48" rx="6"/>
+ <rect x="670" y="240" width="50" height="40" rx="6"/>
 </g>
-<g id="stopContact" class="wire"><path d="M430 125 V133 M430 133 l12 12 M430 147 V155"/></g>
-<g id="rtContact" class="wire"><path d="M430 185 V193 M430 193 l12 12 M430 217 V225"/></g>
-<g id="startContact" class="wire"><path d="M470 185 V193 M470 193 l12 12 M470 217 V225"/></g>
-<g id="sealContact" class="wire"><path d="M470 285 V293 M470 293 l12 12 M470 317 V325"/></g>
-<path class="wire" d="M430 225 H470 M470 225 H520 V285 H470 M520 285 H560"/>
-<path class="wire" d="M560 225 V285 M560 225 H710"/>
+<g id="stopContact" class="wire"><path d="M465 260 H472 M472 260 l16 -12 M495 260 H502"/></g>
+<g id="rtContact" class="wire"><path d="M520 260 H527 M527 260 l16 -12 M550 260 H557"/></g>
+<g id="startContact" class="wire"><path d="M595 220 H602 M602 220 l16 -12 M625 220 H632"/></g>
+<g id="sealContact" class="wire"><path d="M595 300 H602 M602 300 l16 -12 M625 300 H632"/></g>
 <g class="dtext">
- <text x="470" y="116" text-anchor="middle">S0</text><text x="470" y="145" text-anchor="middle" class="small">PARO NC</text>
- <text x="480" y="178" text-anchor="middle">RT1</text><text x="480" y="240" text-anchor="middle" class="small">95-96 NC</text>
- <text x="470" y="255" text-anchor="middle">S1 · MARCHA NO</text>
- <text x="515" y="278" text-anchor="middle" class="small">KM1 · 13-14 NO</text>
- <text x="710" y="307" text-anchor="middle">A1</text><text x="710" y="345" text-anchor="middle" class="dtext" font-weight="bold">Bobina KM1</text>
- <text x="710" y="385" text-anchor="middle" class="small">A2 → retorno</text>
+ <text x="480" y="220" text-anchor="middle" font-weight="bold">S0</text>
+ <text x="480" y="235" text-anchor="middle" class="small">PARO NC</text>
+ <text x="535" y="220" text-anchor="middle" font-weight="bold">RT1</text>
+ <text x="535" y="235" text-anchor="middle" class="small">95-96 NC</text>
+ <text x="610" y="190" text-anchor="middle" font-weight="bold">S1 · MARCHA NO</text>
+ <text x="610" y="330" text-anchor="middle" class="small">KM1 · 13-14 NO</text>
+ <text x="695" y="225" text-anchor="middle" font-weight="bold">A1</text>
+ <text x="695" y="300" text-anchor="middle" font-weight="bold">Bobina KM1</text>
+ <text x="735" y="365" text-anchor="end" class="small">A2 → retorno</text>
+ <text x="410" y="425" class="small">S0 y RT1 en serie; S1 y KM1 13-14 en paralelo; bobina KM1 al final del mando.</text>
 </g>
-<circle id="coilLamp" class="lamp" cx="710" cy="339" r="9"/>
-<text x="410" y="425" class="small">S0 NC + RT1 95-96 NC en serie; S1 NO en paralelo con KM1 13-14 NO.</text>
+<circle id="coilLamp" class="lamp" cx="695" cy="260" r="7"/>
 </svg></div>
 <div class="legend"><span><i class="key"></i>Desenergizado</span><span><i class="key active"></i>Estado activo</span><span><i class="key fault"></i>Disparo / falla</span></div>
 <div class="controls"><button class="btn" id="start">▶ Marcha</button><button class="btn stop" id="stop">■ Paro</button><button class="btn reset" id="reset">↺ Rearmar protección</button><button class="btn reset" id="fault">⚠ Simular sobrecarga</button></div>
@@ -224,11 +223,11 @@ update=function(){originalUpdate();const pct=Math.round(thermal);$('thermalOut')
 // Representación mecánica: KM1 cierra sus tres polos y el auxiliar 13-14 al energizarse.
 const mainGroup=document.querySelector('#mainContacts');
 const main=document.querySelectorAll('#mainContacts path');
-main.forEach((path,i)=>{const x=[80,180,280][i];path.setAttribute('d',running?('M'+x+' 173 V181 M'+x+' 181 V197 M'+x+' 197 V205'):('M'+x+' 173 V181 M'+x+' 181 l12 12 M'+x+' 197 V205'));path.setAttribute('stroke',running?'#13845b':'#526d82');path.setAttribute('stroke-width',running?'5':'2.5');path.setAttribute('stroke-linecap','round')});
+main.forEach((path,i)=>{const x=[80,180,280][i];path.setAttribute('d',running?('M'+x+' 173 V205'):('M'+x+' 173 V181 M'+x+' 181 l12 12 M'+x+' 197 V205'));path.setAttribute('stroke',running?'#13845b':'#526d82');path.setAttribute('stroke-width',running?'5':'2.5');path.setAttribute('stroke-linecap','round')});
 if(mainGroup){mainGroup.dataset.state=running?'closed':'open'}
 const kmDiagramState=document.querySelector('#kmDiagramState');if(kmDiagramState){kmDiagramState.textContent=running?'KM1: CONTACTOS CERRADOS':'KM1: CONTACTOS ABIERTOS';kmDiagramState.setAttribute('fill',running?'#13845b':'#627789')}
-const seal=document.querySelector('#sealContact path');if(seal){seal.setAttribute('d',running?'M470 285 V325':'M470 285 V293 M470 293 l12 12 M470 317 V325');seal.setAttribute('stroke',running?'#13845b':'#526d82');seal.setAttribute('stroke-width',running?'4':'2.5')}
-const startContact=document.querySelector('#startContact path');if(startContact){startContact.setAttribute('stroke','#526d82')}
+const seal=document.querySelector('#sealContact path');if(seal){seal.setAttribute('d',running?'M595 300 H625':'M595 300 H602 M602 300 l16 -12 M625 300 H632');seal.setAttribute('stroke',running?'#13845b':'#526d82');seal.setAttribute('stroke-width',running?'4':'2.5')}
+const startContact=document.querySelector('#startContact path');if(startContact){startContact.setAttribute('d',running?'M595 220 H625':'M595 220 H602 M602 220 l16 -12 M625 220 H632');startContact.setAttribute('stroke',running?'#13845b':'#526d82');startContact.setAttribute('stroke-width',running?'4':'2.5')}
 const stopContact=document.querySelector('#stopContact path');if(stopContact){stopContact.setAttribute('stroke',tripped?'#c43d3d':'#13845b')}
 const rtContact=document.querySelector('#rtContact path');if(rtContact){rtContact.setAttribute('stroke',tripped?'#c43d3d':'#13845b')}
 };
