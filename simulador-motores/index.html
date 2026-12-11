@@ -191,14 +191,14 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 </div>
 <section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar los tres contactos principales de KM1 del auxiliar NO 13-14 de retención.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
 <section class="panel" style="margin-top:18px" id="multimeterLab">
-<h2>Multímetro digital virtual</h2><p class="sub">Etapa 1: conexión de las puntas mediante selectores o directamente sobre los terminales del esquema. Las mediciones se implementarán en la siguiente etapa.</p>
+<h2>Multímetro digital virtual</h2><p class="sub">Etapa 2: mide tensión entre dos terminales y continuidad/resistencia con el circuito desenergizado. Modelo educativo simplificado.</p>
 <div class="bottom" style="margin-top:0">
  <div class="metric"><span>Selector de función</span><select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select>
  <label class="meter-label">Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
  <label class="meter-label">Punta roja · V / Ω<select id="meterRed" class="meter-select"><option value="L2">L2 · Entrada</option><option value="L1">L1 · Entrada</option><option value="L3">L3 · Entrada</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
  <div class="meter-probes"><button type="button" class="probe probe-black" draggable="true" data-probe="black">Punta negra · arrastrar</button><button type="button" class="probe probe-red" draggable="true" data-probe="red">Punta roja · arrastrar</button></div>
  <p class="sub" style="margin:10px 0 0">También puedes seleccionar una punta y tocar un terminal del esquema.</p><div id="meterConnectionStatus" class="feedback" aria-live="polite">Negra: L1 · Roja: L2</div><button class="btn" type="button" id="meterMeasure" style="margin-top:12px">Medir</button></div>
- <div class="metric"><span>Display del instrumento</span><strong id="meterDisplay" style="display:block;font-size:30px;margin:14px 0;color:#38bdf8">---.-</strong><span id="meterUnit">Etapa 1 · conexión de puntas</span><div id="meterStatus" class="feedback" style="margin-top:12px">Conecta las puntas a dos terminales.</div></div>
+ <div class="metric"><span>Display del instrumento</span><strong id="meterDisplay" style="display:block;font-size:30px;margin:14px 0;color:#38bdf8">---.-</strong><span id="meterUnit">Preparado para medir</span><div id="meterStatus" class="feedback" style="margin-top:12px">Conecta las puntas a dos terminales.</div></div>
 </div><div class="note" style="margin-top:12px"><strong>Alcance:</strong> esta etapa implementa la conexión visual y por selectores. No presenta todavía lecturas eléctricas calculadas.</div></section>
 <section class="panel" style="margin-top:18px" id="diagnosticLab">
 <h2>Práctica de diagnóstico de averías</h2>
@@ -300,8 +300,41 @@ function meterSetTerminal(probe,terminal){$(probe==='black'?'meterBlack':'meterR
 $('meterBlack').addEventListener('change',meterSyncTerminals);$('meterRed').addEventListener('change',meterSyncTerminals);
 document.querySelectorAll('.probe').forEach(btn=>{btn.addEventListener('click',()=>{activeMeterProbe=btn.dataset.probe;$('meterConnectionStatus').textContent='Punta activa: '+(activeMeterProbe==='black'?'negra':'roja')+'. Toca un terminal.'});btn.addEventListener('dragstart',e=>{activeMeterProbe=btn.dataset.probe;e.dataTransfer.setData('text/plain',activeMeterProbe);e.dataTransfer.effectAllowed='move'})});
 document.querySelectorAll('.meter-terminal').forEach(n=>{n.addEventListener('click',()=>meterSetTerminal(activeMeterProbe,n.dataset.terminal));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();meterSetTerminal(activeMeterProbe,n.dataset.terminal)}});n.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';n.classList.add('drop-target')});n.addEventListener('dragleave',()=>n.classList.remove('drop-target'));n.addEventListener('drop',e=>{e.preventDefault();n.classList.remove('drop-target');meterSetTerminal(e.dataTransfer.getData('text/plain')||activeMeterProbe,n.dataset.terminal)})});
-$('meterMeasure').addEventListener('click',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Etapa 1 · conexión de puntas';$('meterStatus').textContent='Puntas conectadas. Las lecturas se implementarán en la siguiente etapa.'});
-$('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Etapa 1 · conexión de puntas';$('meterStatus').textContent='Función seleccionada: '+$('meterMode').selectedOptions[0].text+'.' });meterSyncTerminals();
+// Etapa 2: modelo de medición entre dos terminales seleccionados.
+const meterPhaseAngles={L1:0,L2:-120,L3:120};
+function meterPhasor(phase){const v=+$('voltage').value/Math.sqrt(3),a=meterPhaseAngles[phase]*Math.PI/180;return {re:v*Math.cos(a),im:v*Math.sin(a)}}
+function meterTerminalPotential(id){
+ const phase=id==='L1'||id==='QF1_T1'?'L1':id==='L2'?'L2':id==='L3'?'L3':null;
+ if(phase)return meterPhasor(phase);
+ if(id==='KM1_T1'||id==='RT1_T1'||id==='M_U1')return running&&!tripped?meterPhasor('L1'):{re:0,im:0};
+ if(id==='A1')return running?{re:+$('voltage').value/Math.sqrt(3),im:0}:{re:0,im:0};
+ return {re:0,im:0};
+}
+function meterVoltage(a,b){const p=meterTerminalPotential(a),q=meterTerminalPotential(b);return Math.hypot(p.re-q.re,p.im-q.im)}
+function meterResistance(a,b){
+ const pair=[a,b].sort().join('|');
+ if(pair==='RT1_95|RT1_96')return tripped?Infinity:0.2;
+ if(pair==='KM1_13|KM1_14')return running?0.2:Infinity;
+ if(pair==='A1|A2')return running?Infinity:420;
+ if(a===b)return 0;
+ return Infinity;
+}
+function meterMeasure(){
+ const mode=$('meterMode').value,black=$('meterBlack').value,red=$('meterRed').value;
+ if(black===red){$('meterDisplay').textContent='0.00';$('meterUnit').textContent=mode==='vac'?'V AC':'Ω';$('meterStatus').textContent='Ambas puntas están en el mismo terminal: lectura diferencial nula.';return}
+ if(mode==='current'){$('meterDisplay').textContent='---';$('meterUnit').textContent='A AC';$('meterStatus').textContent='La pinza amperimétrica se implementará en una etapa posterior; la corriente no se mide entre dos puntas.';return}
+ if(mode==='vac'){
+  const value=meterVoltage(black,red);$('meterDisplay').textContent=value.toFixed(1);$('meterUnit').textContent='V AC RMS';
+  $('meterStatus').textContent='Diferencia de potencial calculada entre '+meterTerminalNames[black]+' y '+meterTerminalNames[red]+'. Modelo fasorial educativo y simplificado.';
+  return;
+ }
+ if(running){$('meterDisplay').textContent='OL';$('meterUnit').textContent='Ω';$('meterStatus').textContent='Medición bloqueada: el circuito está energizado. Detén y aísla el circuito antes de medir resistencia o continuidad.';return}
+ const resistance=meterResistance(black,red);$('meterDisplay').textContent=Number.isFinite(resistance)?resistance.toFixed(2):'OL';$('meterUnit').textContent='Ω';
+ $('meterStatus').textContent=Number.isFinite(resistance)?'Trayecto cerrado en el modelo: resistencia didáctica.':'No existe un trayecto cerrado modelado entre estos terminales.';
+}
+$('meterMeasure').addEventListener('click',meterMeasure);
+$('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona terminales y pulsa Medir';$('meterStatus').textContent='Función seleccionada: '+$('meterMode').selectedOptions[0].text+'.';});
+meterSyncTerminals();
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
 const diagnosticCases=[
 {level:'Básico',symptom:'El motor no arranca. Al pulsar Marcha, KM1 no se energiza.',measurements:['QF1: salida sin tensión en una fase.','S0 NC: continuidad correcta.','RT1 95-96: cerrado.','Bobina KM1: resistencia dentro de rango.'],options:['QF1 abierto o disparado','Pulsador S0 abierto','Bobina KM1 interrumpida'],answer:0,solution:'QF1 está abierto/disparado: no entrega alimentación al circuito. Verifica la causa de la apertura y la protección antes de reponerlo.'},
