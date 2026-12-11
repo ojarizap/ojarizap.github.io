@@ -76,26 +76,72 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <section class="panel">
 <h2>Esquema eléctrico interactivo</h2><p class="sub">Izquierda: circuito de potencia · Derecha: circuito de mando simplificado</p>
 <div class="diagram" id="diagram">
-<svg viewBox="0 0 760 440" role="img" aria-label="Diagrama de potencia y mando de un arranque directo trifásico">
-<text x="18" y="22" class="dtext" font-weight="bold">CIRCUITO DE POTENCIA</text>
-<text x="440" y="22" class="dtext" font-weight="bold">CIRCUITO DE MANDO</text>
-<g class="wire"><path d="M55 55 V95 M105 55 V95 M155 55 V95"/><path d="M55 55 H55 M105 55 H105 M155 55 H155"/><path d="M55 145 V185 M105 145 V185 M155 145 V185"/><path d="M55 235 V275 M105 235 V275 M155 235 V275"/><path d="M55 325 V350 H155 V325"/></g>
-<g class="dtext"><text x="44" y="46">L1</text><text x="94" y="46">L2</text><text x="144" y="46">L3</text><text x="20" y="117">QF1</text><text x="20" y="207">KM1</text><text x="20" y="297">RT1</text></g>
-<g class="device"><rect x="42" y="95" width="126" height="50" rx="5"/><rect x="42" y="185" width="126" height="50" rx="5"/><rect x="42" y="275" width="126" height="50" rx="5"/></g>
-<g id="breaker"><path class="wire" d="M55 105 l20 25 M105 105 l20 25 M155 105 l-0 0"/></g>
-<g id="mainContacts"><path class="wire" d="M55 195 l18 0 M105 195 l18 0 M155 195 l0 0"/><path class="wire" d="M55 195 l18 0 M105 195 l18 0 M155 195 l0 0"/></g>
-<g class="dtext"><text x="83" y="124">Interruptor</text><text x="83" y="214">Contactor</text><text x="83" y="304">Relé térmico</text></g>
-<g class="wire"><path d="M55 325 V350 M105 325 V350 M155 325 V350"/><path d="M55 350 H105 V375 H155 V350"/></g>
-<g class="motor"><circle cx="105" cy="395" r="29"/><g class="rotor"><path d="M105 374 V416 M84 395 H126" stroke="#1769aa" stroke-width="3"/></g></g><text x="105" y="399" text-anchor="middle" class="dtext" font-weight="bold">M</text><text x="145" y="400" class="small">3~</text>
-<g id="powerGlow" opacity="0"><path d="M55 55 V350 M105 55 V350 M155 55 V350" class="live"/></g>
-<g class="wire"><path d="M440 75 H700 V365 H440 V75"/><path d="M440 75 V112 M440 150 V195 M440 235 V275 M440 315 V365"/></g>
-<g class="device"><rect x="416" y="112" width="48" height="38" rx="4"/><rect x="416" y="195" width="48" height="40" rx="4"/><rect x="416" y="275" width="48" height="40" rx="4"/><rect x="570" y="195" width="54" height="40" rx="4"/></g>
-<g id="stopContact"><path class="wire" d="M440 112 V122 M440 122 l0 18"/></g>
-<g id="startContact"><path class="wire" d="M440 195 V205 M440 205 l0 20"/></g>
-<g id="sealContact"><path class="wire" d="M570 195 V205 M570 205 l0 20"/></g>
-<g class="dtext"><text x="440" y="105" text-anchor="middle">S0</text><text x="440" y="135" text-anchor="middle">PARO NC</text><text x="440" y="188" text-anchor="middle">S1</text><text x="440" y="219" text-anchor="middle">MARCHA NO</text><text x="597" y="188" text-anchor="middle">KM1</text><text x="597" y="219" text-anchor="middle">Retención</text><text x="440" y="268" text-anchor="middle">RT1</text><text x="440" y="300" text-anchor="middle">95-96 NC</text><text x="680" y="390" text-anchor="end">A1 / A2 · Bobina KM1</text></g>
-<circle id="coilLamp" class="lamp" cx="700" cy="365" r="9"/><text x="700" y="345" text-anchor="middle" class="small">KM1</text>
-<text x="18" y="435" class="small">Representación funcional simplificada; no usar como plano de montaje.</text>
+<svg viewBox="0 0 760 440" role="img" aria-label="Esquema funcional de arranque directo trifásico: circuito de potencia y circuito de mando">
+<text x="22" y="24" class="dtext" font-weight="bold">CIRCUITO DE POTENCIA</text>
+<text x="410" y="24" class="dtext" font-weight="bold">CIRCUITO DE MANDO</text>
+<text x="70" y="48" class="small">L1</text><text x="170" y="48" class="small">L2</text><text x="270" y="48" class="small">L3</text>
+<g class="wire">
+ <path d="M80 55 V90 M180 55 V90 M280 55 V90"/>
+ <path d="M80 130 V165 M180 130 V165 M280 130 V165"/>
+ <path d="M80 205 V240 M180 205 V240 M280 205 V240"/>
+ <path d="M80 280 V330 M180 280 V330 M280 280 V330"/>
+</g>
+<g class="device">
+ <rect x="48" y="90" width="264" height="40" rx="6"/>
+ <rect x="48" y="165" width="264" height="40" rx="6"/>
+ <rect x="48" y="240" width="264" height="40" rx="6"/>
+</g>
+<g class="dtext">
+ <text x="180" y="105" text-anchor="middle" font-weight="bold">QF1 · Protección 3P</text>
+ <text x="180" y="180" text-anchor="middle" font-weight="bold">KM1 · Contactor 3P</text>
+ <text x="180" y="255" text-anchor="middle" font-weight="bold">RT1 · Relé térmico</text>
+</g>
+<g id="breaker" class="wire">
+ <path d="M80 98 V107 M80 107 l0 13 M180 98 V107 M180 107 l0 13 M280 98 V107 M280 107 l0 13"/>
+</g>
+<g id="mainContacts" class="wire">
+ <path d="M80 173 V181 M80 181 l12 12 M80 197 V205"/>
+ <path d="M180 173 V181 M180 181 l12 12 M180 197 V205"/>
+ <path d="M280 173 V181 M280 181 l12 12 M280 197 V205"/>
+</g>
+<g id="thermalElements" class="wire">
+ <path d="M80 248 V272 M180 248 V272 M280 248 V272"/>
+</g>
+<g class="wire"><path d="M80 330 H280"/></g>
+<g class="motor"><circle cx="180" cy="375" r="31"/><path d="M180 353 V397 M158 375 H202" stroke="#38bdf8" stroke-width="3"/></g>
+<text x="180" y="380" text-anchor="middle" class="dtext" font-weight="bold">M</text>
+<text x="220" y="380" class="small">3~ · U/V/W</text>
+<text x="24" y="425" class="small">L1-L2-L3 → QF1 → KM1 → RT1 → motor</text>
+
+<g class="wire">
+ <path d="M430 65 V345 M710 65 V345"/>
+ <path d="M430 65 H710"/>
+ <path d="M430 105 V125 M430 155 V185"/>
+ <path d="M430 185 H710 V315"/>
+ <path d="M430 185 V220 M430 260 V285 H710"/>
+</g>
+<g class="device">
+ <rect x="406" y="125" width="48" height="30" rx="4"/>
+ <rect x="406" y="185" width="48" height="40" rx="4"/>
+ <rect x="406" y="285" width="48" height="30" rx="4"/>
+ <rect x="665" y="315" width="90" height="48" rx="6"/>
+</g>
+<g id="stopContact" class="wire"><path d="M430 125 V133 M430 133 l12 12 M430 147 V155"/></g>
+<g id="rtContact" class="wire"><path d="M430 185 V193 M430 193 l12 12 M430 217 V225"/></g>
+<g id="startContact" class="wire"><path d="M470 185 V193 M470 193 l12 12 M470 217 V225"/></g>
+<g id="sealContact" class="wire"><path d="M470 285 V293 M470 293 l12 12 M470 317 V325"/></g>
+<path class="wire" d="M430 225 H470 M470 225 H520 V285 H470 M520 285 H560"/>
+<path class="wire" d="M560 225 V285 M560 225 H710"/>
+<g class="dtext">
+ <text x="470" y="116" text-anchor="middle">S0</text><text x="470" y="145" text-anchor="middle" class="small">PARO NC</text>
+ <text x="480" y="178" text-anchor="middle">RT1</text><text x="480" y="240" text-anchor="middle" class="small">95-96 NC</text>
+ <text x="470" y="255" text-anchor="middle">S1 · MARCHA NO</text>
+ <text x="515" y="278" text-anchor="middle" class="small">KM1 · 13-14 NO</text>
+ <text x="710" y="307" text-anchor="middle">A1</text><text x="710" y="345" text-anchor="middle" class="dtext" font-weight="bold">Bobina KM1</text>
+ <text x="710" y="385" text-anchor="middle" class="small">A2 → retorno</text>
+</g>
+<circle id="coilLamp" class="lamp" cx="710" cy="339" r="9"/>
+<text x="410" y="425" class="small">S0 NC + RT1 95-96 NC en serie; S1 NO en paralelo con KM1 13-14 NO.</text>
 </svg></div>
 <div class="legend"><span><i class="key"></i>Desenergizado</span><span><i class="key active"></i>Estado activo</span><span><i class="key fault"></i>Disparo / falla</span></div>
 <div class="controls"><button class="btn" id="start">▶ Marcha</button><button class="btn stop" id="stop">■ Paro</button><button class="btn reset" id="reset">↺ Rearmar protección</button><button class="btn reset" id="fault">⚠ Simular sobrecarga</button></div>
@@ -118,10 +164,10 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 </aside>
 </div>
 <div class="bottom">
-<section class="panel"><h2>Secuencia de funcionamiento</h2><ol class="steps"><li>QF1 habilita la alimentación del circuito.</li><li>Al pulsar Marcha, se energiza la bobina KM1 si el contacto de paro y el térmico están cerrados.</li><li>Los contactos principales cierran y alimentan el motor.</li><li>El contacto auxiliar KM1 realiza la retención después de soltar Marcha.</li><li>Paro o disparo térmico abre el circuito de mando y detiene el motor.</li></ol></section>
+<section class="panel"><h2>Secuencia de funcionamiento</h2><ol class="steps"><li>QF1 habilita la alimentación del circuito.</li><li>Al pulsar Marcha, se energiza la bobina KM1 si el contacto de paro y el térmico están cerrados.</li><li>Los tres contactos principales de KM1 cierran y alimentan el motor a través de RT1.</li><li>El auxiliar NO 13-14 de KM1, en paralelo con S1, realiza la retención después de soltar Marcha.</li><li>Paro S0 o disparo térmico (apertura de 95-96) interrumpe el mando, desenergiza KM1 y detiene el motor.</li></ol></section>
 <section class="panel"><h2>Registro de eventos</h2><p class="sub">Historial de acciones de la simulación</p><div id="log" class="log" aria-live="polite">[Sistema] Laboratorio inicializado. Motor detenido.</div></section>
 </div>
-<section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar el contacto auxiliar de retención del contacto principal.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
+<section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar los tres contactos principales de KM1 del auxiliar NO 13-14 de retención.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
 <section class="panel" style="margin-top:18px" id="quiz"><h2>Comprueba lo aprendido</h2><p class="sub">Responde sin mirar las soluciones. El objetivo es razonar, no memorizar.</p>
 <div class="quiz-q" data-answer="b"><p>1. ¿Qué función cumple el contacto auxiliar NO de KM1 en el circuito de mando?</p><label><input type="radio" name="q1" value="a"> A. Protege contra cortocircuitos.</label><label><input type="radio" name="q1" value="b"> B. Mantiene energizada la bobina después de soltar Marcha.</label><label><input type="radio" name="q1" value="c"> C. Mide la corriente del motor.</label><button class="btn reset" type="button" data-check="q1">Comprobar</button><div class="feedback" id="f-q1"></div></div>
 <div class="quiz-q" data-answer="c"><p>2. Para un motor de 4 polos alimentado a 60 Hz, ¿cuál es la velocidad síncrona?</p><label><input type="radio" name="q2" value="a"> A. 900 rpm</label><label><input type="radio" name="q2" value="b"> B. 1728 rpm</label><label><input type="radio" name="q2" value="c"> C. 1800 rpm</label><button class="btn reset" type="button" data-check="q2">Comprobar</button><div class="feedback" id="f-q2"></div></div>
