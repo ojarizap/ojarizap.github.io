@@ -255,7 +255,7 @@ $('diagram').classList.toggle('running',running);
 $('coilLamp').classList.toggle('on',running);
 $('coilLamp').setAttribute('fill',tripped?'#f7dada':running?'#35c98b':'#e4ebf1');
 }
-function start(){if(tripped){log('Marcha bloqueada: rearme RT1 requerido.');return}if(running)return;running=true;lastThermal=Date.now();log('Pulsador S1: KM1 energizado; contactos principales cerrados; motor en marcha.');update();startThermalModel()}
+function start(){if(tripped){log('Marcha bloqueada: rearme RT1 requerido.');return}if(running)return;$('meterIsolated').checked=false;running=true;lastThermal=Date.now();log('Pulsador S1: KM1 energizado; contactos principales cerrados; motor en marcha.');update();startThermalModel()}
 function trip(){running=false;tripped=true;thermal=100;demoOverload=false;stopThermalModel();log('DISPARO RT1: sobrecarga detectada; abre 95-96, cae KM1 y el motor se detiene.');update()}
 function startThermalModel(){stopThermalModel();thermalTimer=setInterval(()=>{if(!running){if(!tripped){thermal=Math.max(0,thermal-1.8*.1);update()}return}const ratio=current()/Math.max(0.1,+$('overload').value);const dt=.1; if(ratio>1){const rate=Math.pow(ratio*ratio-1,0.7)*3.2*(demoOverload?18:1);thermal=Math.min(100,thermal+rate*dt)}else{thermal=Math.max(0,thermal-1.8*dt)}if(thermal>=100){trip();return}update()},100)}
 function stopThermalModel(){if(thermalTimer){clearInterval(thermalTimer);thermalTimer=null}}
@@ -329,7 +329,7 @@ function meterMeasure(){
   $('meterStatus').textContent='Diferencia de potencial calculada entre '+meterTerminalNames[black]+' y '+meterTerminalNames[red]+'. Modelo fasorial educativo y simplificado.';
   return;
  }
- if(!$('meterIsolated').checked){$('meterDisplay').textContent='---';$('meterUnit').textContent='Ω';$('meterStatus').textContent='Medición bloqueada: confirma primero apertura de QF1, aislamiento y verificación de ausencia de tensión.';return}
+ if(running||!$('meterIsolated').checked){$('meterDisplay').textContent='---';$('meterUnit').textContent='Ω';$('meterStatus').textContent=running?'Medición bloqueada: el motor está en marcha. Detén la simulación antes de medir resistencia o continuidad.':'Medición bloqueada: confirma apertura de QF1, aislamiento y verificación de ausencia de tensión.';return}
  const resistance=meterResistance(black,red);$('meterDisplay').textContent=Number.isFinite(resistance)?resistance.toFixed(2):'OL';$('meterUnit').textContent='Ω';
  $('meterStatus').textContent=Number.isFinite(resistance)?'Trayecto cerrado en el modelo: resistencia didáctica.':'No existe un trayecto cerrado modelado entre estos terminales.';
 }
