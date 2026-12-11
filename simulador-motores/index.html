@@ -173,6 +173,38 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <section class="panel"><h2>Registro de eventos</h2><p class="sub">Historial de acciones de la simulación</p><div id="log" class="log" aria-live="polite">[Sistema] Laboratorio inicializado. Motor detenido.</div></section>
 </div>
 <section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar los tres contactos principales de KM1 del auxiliar NO 13-14 de retención.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
+<section class="panel" style="margin-top:18px" id="multimeterLab">
+<h2>Multímetro digital virtual</h2>
+<p class="sub">Selecciona la función y los puntos de prueba. El instrumento entrega lecturas didácticas coherentes con el estado del circuito.</p>
+<div class="bottom" style="margin-top:0">
+ <div class="metric">
+  <span>Instrumento · selector de función</span>
+  <select id="meterMode" style="width:100%;margin-top:8px;background:#0b1020;color:#f1f5f9;padding:10px;border:1px solid #475569;border-radius:8px">
+   <option value="vac">V~ · Tensión AC</option>
+   <option value="continuity">Continuidad / Ω</option>
+   <option value="current">A~ · Corriente (pinza)</option>
+  </select>
+  <label style="display:block;margin-top:12px">Punto de prueba
+   <select id="meterPoint" style="width:100%;margin-top:6px;background:#0b1020;color:#f1f5f9;padding:10px;border:1px solid #475569;border-radius:8px">
+    <option value="supply">Alimentación L1-L2</option>
+    <option value="km">Salida de KM1 hacia RT1</option>
+    <option value="coil">Bobina KM1 · A1-A2</option>
+    <option value="rt">Contacto RT1 · 95-96</option>
+    <option value="seal">Auxiliar KM1 · 13-14</option>
+    <option value="motor">Corriente de una fase del motor</option>
+   </select>
+  </label>
+  <button class="btn" type="button" id="meterMeasure" style="margin-top:12px">Medir</button>
+ </div>
+ <div class="metric">
+  <span>Display del instrumento</span>
+  <strong id="meterDisplay" style="display:block;font-size:30px;margin:14px 0;color:#38bdf8">---.-</strong>
+  <span id="meterUnit">Selecciona una función y pulsa Medir</span>
+  <div id="meterStatus" class="feedback" style="margin-top:12px">Multímetro apagado / sin medición.</div>
+ </div>
+</div>
+<div class="note" style="margin-top:12px"><strong>Uso didáctico:</strong> las lecturas son simuladas, no provienen de un circuito físico. Para continuidad o resistencia real, desenergiza, aplica LOTO y verifica ausencia de tensión. Para medir corriente con pinza, abraza un solo conductor.</div>
+</section>
 <section class="panel" style="margin-top:18px" id="diagnosticLab">
 <h2>Práctica de diagnóstico de averías</h2>
 <p class="sub">Como en una práctica de mantenimiento: recibe un síntoma, revisa las mediciones y determina la causa antes de ver la solución.</p>
@@ -259,6 +291,26 @@ $('fault').type='button';$('fault').addEventListener('click',()=>{
 });
 ['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
 update();
+// Multímetro virtual: lecturas simuladas a partir de estados lógicos del circuito DOL.
+const meterPoints={
+ supply:{name:'Alimentación L1-L2',vac:()=>+$('voltage').value,continuity:()=>({value:'OL',unit:'',status:'Tensión presente: no medir continuidad en este punto energizado.'})},
+ km:{name:'Salida de KM1 hacia RT1',vac:()=>running?+$('voltage').value:0,continuity:()=>({value:running?'0.3':'OL',unit:'Ω',status:running?'Polos principales cerrados (valor de contacto didáctico).':'KM1 abierto: no hay continuidad hacia RT1.'})},
+ coil:{name:'Bobina KM1 A1-A2',vac:()=>running?+$('voltage').value:0,continuity:()=>({value:'420',unit:'Ω',status:'Resistencia didáctica de bobina; valor ilustrativo, no universal.'})},
+ rt:{name:'Contacto RT1 95-96',vac:()=>tripped?+$('voltage').value:0,continuity:()=>({value:tripped?'OL':'0.2',unit:'Ω',status:tripped?'RT1 disparado: contacto NC abierto.':'RT1 en estado normal: contacto NC cerrado.'})},
+ seal:{name:'Auxiliar KM1 13-14',vac:()=>running?+$('voltage').value:0,continuity:()=>({value:running?'0.2':'OL',unit:'Ω',status:running?'Auxiliar NO cerrado por KM1 energizado.':'Auxiliar NO abierto con KM1 desenergizado.'})},
+ motor:{name:'Corriente de una fase del motor',current:()=>running?current():0}
+};
+function meterMeasure(){
+ const mode=$('meterMode').value,point=$('meterPoint').value,p=meterPoints[point];
+ if(mode==='current'&&point!=='motor'){$('meterDisplay').textContent='---';$('meterUnit').textContent='A';$('meterStatus').textContent='Selecciona «Corriente de una fase del motor» para usar la pinza amperimétrica.';return}
+ if(mode!=='current'&&point==='motor'){$('meterDisplay').textContent='---';$('meterUnit').textContent='';$('meterStatus').textContent='La corriente se mide con la función A~ y pinza alrededor de un solo conductor.';return}
+ if(mode==='vac'){$('meterDisplay').textContent=p.vac().toFixed(1);$('meterUnit').textContent='V AC · '+p.name;$('meterStatus').textContent=p.vac()>0?'Tensión detectada en el punto de prueba.':'0 V en este punto: circuito de potencia/mando sin alimentación por el estado simulado.';return}
+ if(mode==='current'){$('meterDisplay').textContent=p.current().toFixed(2);$('meterUnit').textContent='A AC · '+p.name;$('meterStatus').textContent=running?'Motor en marcha: corriente estimada por el modelo.':'Motor detenido: corriente de carga 0 A.';return}
+ const result=p.continuity();$('meterDisplay').textContent=result.value;$('meterUnit').textContent=result.unit+' · '+p.name;$('meterStatus').textContent=result.status;
+}
+$('meterMeasure').addEventListener('click',meterMeasure);
+$('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona el punto y pulsa Medir';$('meterStatus').textContent='Función seleccionada: '+$('meterMode').selectedOptions[0].text});
+$('meterPoint').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Pulsa Medir para obtener la lectura';});
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
 const diagnosticCases=[
 {level:'Básico',symptom:'El motor no arranca. Al pulsar Marcha, KM1 no se energiza.',measurements:['QF1: salida sin tensión en una fase.','S0 NC: continuidad correcta.','RT1 95-96: cerrado.','Bobina KM1: resistencia dentro de rango.'],options:['QF1 abierto o disparado','Pulsador S0 abierto','Bobina KM1 interrumpida'],answer:0,solution:'QF1 está abierto/disparado: no entrega alimentación al circuito. Verifica la causa de la apertura y la protección antes de reponerlo.'},
