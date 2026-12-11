@@ -203,10 +203,13 @@ function startThermalModel(){stopThermalModel();thermalTimer=setInterval(()=>{if
 function stopThermalModel(){if(thermalTimer){clearInterval(thermalTimer);thermalTimer=null}}
 const originalUpdate=update;
 update=function(){originalUpdate();const pct=Math.round(thermal);$('thermalOut').textContent=pct+' %';$('thermalBar').style.width=pct+'%';$('thermalBar').style.background=tripped?'#c43d3d':pct>70?'#b87912':'#13845b';
-const main=document.querySelector('#mainContacts .wire');if(main){main.setAttribute('stroke',running?'#13845b':'#526d82');main.setAttribute('stroke-width',running?'4':'2.5')}
-const seal=document.querySelector('#sealContact .wire');if(seal){seal.setAttribute('stroke',running?'#13845b':'#526d82');seal.setAttribute('stroke-width',running?'4':'2.5')}
-const startContact=document.querySelector('#startContact .wire');if(startContact){startContact.setAttribute('stroke','#526d82')}
-const stopContact=document.querySelector('#stopContact .wire');if(stopContact){stopContact.setAttribute('stroke',tripped?'#c43d3d':'#13845b')}
+// Representación mecánica: KM1 cierra sus tres polos y el auxiliar 13-14 al energizarse.
+const main=document.querySelectorAll('#mainContacts path');
+main.forEach((path,i)=>{const x=[80,180,280][i];path.setAttribute('d',running?('M'+x+' 173 V205'):('M'+x+' 173 V181 M'+x+' 181 l12 12 M'+x+' 197 V205'));path.setAttribute('stroke',running?'#13845b':'#526d82');path.setAttribute('stroke-width',running?'4':'2.5')});
+const seal=document.querySelector('#sealContact path');if(seal){seal.setAttribute('d',running?'M470 285 V325':'M470 285 V293 M470 293 l12 12 M470 317 V325');seal.setAttribute('stroke',running?'#13845b':'#526d82');seal.setAttribute('stroke-width',running?'4':'2.5')}
+const startContact=document.querySelector('#startContact path');if(startContact){startContact.setAttribute('stroke','#526d82')}
+const stopContact=document.querySelector('#stopContact path');if(stopContact){stopContact.setAttribute('stroke',tripped?'#c43d3d':'#13845b')}
+const rtContact=document.querySelector('#rtContact path');if(rtContact){rtContact.setAttribute('stroke',tripped?'#c43d3d':'#13845b')}
 };
 $('start').addEventListener('click',start);
 $('stop').addEventListener('click',()=>{if(!running)return;running=false;log('Pulsador S0: circuito de mando abierto; motor detenido.');update()});
