@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<!-- Desarrollado por Omar Ariza | Simulador interactivo de resistencias eléctricas | 2026 -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Interactivo de Resistencias Eléctricas</title>
+  <style>
+    :root {
+      --bg-app: #0b1020;
+      --bg-panel: #121a30;
+      --bg-card: #18223d;
+      --bg-card-hover: #1e2b4d;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --shadow-lg: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 15% 10%, #172554 0%, var(--bg-app) 45%, #070b16 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Encabezado */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(18, 26, 48, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: grid;
+      place-items: center;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .brand-author {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--accent-blue);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-author strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .app-footer {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    .app-footer strong {
+      color: var(--text-primary);
+    }
+
+    /* Selector de modo */
+    .mode-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-app);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+    }
+
+    /* Cuadrícula principal */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: rgba(18, 26, 48, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Control segmentado de bandas */
+    .band-count-group {
+      display: inline-flex;
+      background: var(--bg-app);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .band-count-btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .band-count-btn.active {
+      background: var(--bg-card-hover);
+      color: var(--accent-blue);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Escenario de la resistencia */
+    .resistor-stage {
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08), rgba(11, 16, 32, 0.92) 72%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px 14px 18px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .resistor-stage-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .resistor-svg {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .resistor-band {
+      cursor: pointer;
+      transition: filter 0.16s ease, transform 0.16s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .resistor-band:hover {
+      filter: brightness(1.16) drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+    }
+
+    .resistor-band.selected {
+      filter: brightness(1.12) drop-shadow(0 0 8px rgba(56, 189, 248, 0.85));
+      stroke: #ffffff;
+      stroke-width: 2.2;
+    }
+
+    /* Paleta rápida de banda seleccionada */
+    .active-band-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .active-band-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .active-band-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .active-band-role {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--bg-app);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .color-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .color-swatch:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: #ffffff;
+    }
+
+    .color-swatch.active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px #0b1020, 0 0 0 4px #38bdf8;
+      transform: scale(1.06);
+    }
+
+    /* Selectores individuales */
+    .selectors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .band-control-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .band-control-card.selected {
+      border-color: var(--accent-blue);
+      background: var(--bg-card-hover);
+    }
+
+    .band-control-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .band-color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    select.band-select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.band-select:focus {
+      border-color: var(--accent-blue);
+    }
+
+    /* Resultados y lecturas */
+    .primary-value-box {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(79, 70, 229, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .primary-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-blue);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .primary-value {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .formula-readout {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      word-break: break-word;
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .units-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .unit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .unit-name {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .unit-val {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .bounds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .bounds-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bound-card {
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .bound-label {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+
+    .bound-val {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .bound-min { color: var(--accent-amber); }
+    .bound-tol { color: var(--accent-indigo); }
+    .bound-max { color: var(--accent-emerald); }
+
+    /* Gráfica interactiva de tolerancia */
+    .chart-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 195px;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+    }
+
+    /* Tabla de referencia */
+    .reference-section {
+      margin-top: 20px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    table.color-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 680px;
+    }
+
+    table.color-table th,
+    table.color-table td {
+      padding: 10px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.color-table th {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    table.color-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .color-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .mini-chip {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    /* Modo Aprendizaje */
+    .learn-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .learn-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .learn-card h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--accent-blue);
+    }
+
+    .learn-card p,
+    .learn-card li {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .learn-card ul {
+      padding-left: 18px;
+    }
+
+    .example-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .preset-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-blue);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+      color: #ffffff;
+    }
+
+    /* Modo Evaluación */
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .score-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .stat-badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .quiz-prompt {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quiz-option-btn {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: var(--bg-card-hover);
+    }
+
+    .quiz-option-btn.correct {
+      border-color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.16);
+      color: #a7f3d0;
+    }
+
+    .quiz-option-btn.incorrect {
+      border-color: var(--accent-rose);
+      background: rgba(251, 113, 133, 0.16);
+      color: #fecdd3;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #d1fae5;
+    }
+
+    .quiz-feedback.err {
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #ffe4e6;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Encabezado Superior -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h3l2-5 3 10 4-10 3 10 2-5h3" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Simulador de Resistencias Eléctricas</h1>
+          <p class="brand-subtitle">Código de colores IEC 60062 · 4, 5 y 6 bandas · Análisis de tolerancia</p>
+          <p class="brand-author">Desarrollado por <strong>Omar Ariza</strong></p>
+        </div>
+      </div>
+
+      <nav class="mode-nav" aria-label="Modos de la aplicación">
+        <button type="button" class="mode-btn active" data-mode="simulator">Simulador</button>
+        <button type="button" class="mode-btn" data-mode="learn">Aprendizaje</button>
+        <button type="button" class="mode-btn" data-mode="quiz">Evaluación</button>
+      </nav>
+    </header>
+
+    <!-- MODO 1: SIMULADOR -->
+    <main id="view-simulator">
+      <div class="workspace-grid">
+        <!-- Columna Izquierda: Resistencia Visual + Selectores de Banda -->
+        <section class="panel" aria-label="Construcción visual de la resistencia">
+          <div class="panel-header">
+            <h2 class="panel-title">Resistencia Axial Interactiva</h2>
+            <div class="band-count-group" role="group" aria-label="Cantidad de bandas">
+              <button type="button" class="band-count-btn" data-bands="4">4 Bandas</button>
+              <button type="button" class="band-count-btn active" data-bands="5">5 Bandas</button>
+              <button type="button" class="band-count-btn" data-bands="6">6 Bandas</button>
+            </div>
+          </div>
+
+          <div class="resistor-stage">
+            <svg id="resistor-svg" class="resistor-svg" viewBox="0 0 640 190" role="img" aria-label="Resistencia eléctrica de carbón/película metálica con bandas de colores">
+              <defs>
+                <!-- Degradado de terminales axiales -->
+                <linearGradient id="wireGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#64748b" />
+                  <stop offset="30%" stop-color="#e2e8f0" />
+                  <stop offset="55%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+
+                <!-- Degradado base del cuerpo cerámico -->
+                <linearGradient id="bodyBaseGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#b8986b" />
+                  <stop offset="22%" stop-color="#f2dfb9" />
+                  <stop offset="55%" stop-color="#dfc396" />
+                  <stop offset="85%" stop-color="#9e7d52" />
+                  <stop offset="100%" stop-color="#6e5332" />
+                </linearGradient>
+
+                <!-- Brillo especular sobre el cuerpo -->
+                <linearGradient id="bodyGlossGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+                  <stop offset="35%" stop-color="#ffffff" stop-opacity="0.08" />
+                  <stop offset="70%" stop-color="#000000" stop-opacity="0.05" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0.32" />
+                </linearGradient>
+
+                <!-- Sombra proyectada -->
+                <filter id="bodyShadow" x="-10%" y="-15%" width="120%" height="145%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#020617" flood-opacity="0.65" />
+                </filter>
+              </defs>
+
+              <!-- Sombra ambiental inferior -->
+              <ellipse cx="320" cy="156" rx="185" ry="12" fill="rgba(2, 6, 23, 0.55)" />
+
+              <!-- Terminales izquierdo y derecho -->
+              <rect x="20" y="88" width="145" height="12" rx="4" fill="url(#wireGrad)" />
+              <rect x="475" y="88" width="145" height="12" rx="4" fill="url(#wireGrad)" />
+
+              <!-- Cuerpo principal de la resistencia -->
+              <g filter="url(#bodyShadow)">
+                <rect x="155" y="46" width="330" height="96" rx="34" fill="url(#bodyBaseGrad)" />
+                <!-- Capa de bandas interactivas -->
+                <g id="svg-bands-layer"></g>
+                <!-- Reflejo especular -->
+                <rect x="155" y="46" width="330" height="96" rx="34" fill="url(#bodyGlossGrad)" pointer-events="none" />
+                <rect x="155" y="46" width="330" height="96" rx="34" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" pointer-events="none" />
+              </g>
+
+              <!-- Etiquetas indicadoras de bandas -->
+              <g id="svg-labels-layer"></g>
+            </svg>
+            <div class="resistor-stage-hint">
+              Haz clic directamente sobre cualquier banda en la resistencia o usa los selectores de abajo para cambiar su color.
+            </div>
+          </div>
+
+          <!-- Paleta rápida de la banda seleccionada -->
+          <div class="active-band-bar" id="active-band-bar">
+            <div class="active-band-top">
+              <span class="active-band-label" id="active-band-title">Banda 1 seleccionada</span>
+              <span class="active-band-role" id="active-band-role">1ª Cifra significativa</span>
+            </div>
+            <div class="swatch-grid" id="swatch-grid" role="group" aria-label="Paleta rápida de colores para la banda seleccionada"></div>
+          </div>
+
+          <!-- Selectores individuales por banda -->
+          <div class="selectors-grid" id="band-selectors-grid"></div>
+        </section>
+
+        <!-- Columna Derecha: Lecturas Eléctricas + Gráfica Interactiva -->
+        <aside class="panel" aria-label="Cálculos eléctricos y gráfica de tolerancia">
+          <div class="panel-header">
+            <h2 class="panel-title">Cálculos y Tolerancia</h2>
+            <button type="button" class="btn-secondary" id="btn-random-resistor">Aleatoria</button>
+          </div>
+
+          <div class="primary-value-box">
+            <div class="primary-label">Valor Nominal Calculado</div>
+            <div class="primary-value" id="nominal-display">10 kΩ ±1%</div>
+            <div class="formula-readout" id="formula-display">(100) × 100 Ω = 10.000 Ω · ±1%</div>
+          </div>
+
+          <div class="units-grid">
+            <div class="unit-card">
+              <div class="unit-name">Ohmios (Ω)</div>
+              <div class="unit-val" id="val-ohms">10.000 Ω</div>
+            </div>
+            <div class="unit-card">
+              <div class="unit-name">Kiloohmios (kΩ)</div>
+              <div class="unit-val" id="val-kohms">10 kΩ</div>
+            </div>
+            <div class="unit-card">
+              <div class="unit-name">Megaohmios (MΩ)</div>
+              <div class="unit-val" id="val-mohms">0,01 MΩ</div>
+            </div>
+          </div>
+
+          <div class="bounds-grid">
+            <div class="bound-card">
+              <div class="bound-label">Mínimo Real</div>
+              <div class="bound-val bound-min" id="val-min">9.9 kΩ</div>
+            </div>
+            <div class="bound-card">
+              <div class="bound-label">Tolerancia / TCR</div>
+              <div class="bound-val bound-tol" id="val-tol">±100 Ω (±1%)</div>
+            </div>
+            <div class="bound-card">
+              <div class="bound-label">Máximo Real</div>
+              <div class="bound-val bound-max" id="val-max">10.1 kΩ</div>
+            </div>
+          </div>
+
+          <!-- Gráfica SVG interactiva del rango de tolerancia -->
+          <div class="chart-box">
+            <div class="chart-header">
+              <span>Gráfica Interactiva de Rango de Tolerancia</span>
+              <span id="chart-span-badge" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-emerald);">Rango: 9.9 kΩ – 10.1 kΩ</span>
+            </div>
+            <svg id="tolerance-chart" class="chart-svg" viewBox="0 0 460 195" role="img" aria-label="Gráfica interactiva del valor mínimo, nominal y máximo de la resistencia">
+            </svg>
+            <div class="chart-tooltip" id="chart-tooltip">
+              Pasa el cursor o haz clic sobre las barras o marcadores del rango para inspeccionar valores exactos.
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Tabla de referencia del código de colores -->
+      <section class="panel reference-section" aria-label="Tabla de referencia del código de colores">
+        <div class="panel-header">
+          <h2 class="panel-title">Tabla de Referencia del Código de Colores (IEC 60062)</h2>
+          <span style="font-size: 0.82rem; color: var(--text-secondary);">Cifras · Multiplicador · Tolerancia · Coeficiente térmico (TCR)</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="color-table">
+            <thead>
+              <tr>
+                <th>Color</th>
+                <th>1ª, 2ª y 3ª Banda<br/>(Cifras)</th>
+                <th>Multiplicador<br/>(Factor)</th>
+                <th>Tolerancia<br/>(4 y 5 bandas)</th>
+                <th>Coef. Térmico<br/>(6ª banda · ppm/K)</th>
+              </tr>
+            </thead>
+            <tbody id="color-reference-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODO 2: APRENDIZAJE -->
+    <section id="view-learn" class="panel hidden" aria-label="Modo de aprendizaje">
+      <div class="panel-header">
+        <h2 class="panel-title">Guía de Aprendizaje: Lectura de Resistencias</h2>
+        <button type="button" class="btn-primary" id="btn-go-sim-from-learn">Probar en el Simulador</button>
+      </div>
+
+      <div class="learn-layout">
+        <article class="learn-card">
+          <h3>1. Estructura según el Número de Bandas</h3>
+          <p>Las resistencias axiales agrupan sus bandas para indicar su valor nominal, precisión y estabilidad térmica:</p>
+          <ul>
+            <li><strong>4 bandas (estándar):</strong> 2 cifras significativas + multiplicador + tolerancia.</li>
+            <li><strong>5 bandas (precisión):</strong> 3 cifras significativas + multiplicador + tolerancia.</li>
+            <li><strong>6 bandas (alta estabilidad):</strong> 3 cifras significativas + multiplicador + tolerancia + coeficiente de temperatura (ppm/K).</li>
+          </ul>
+          <div class="example-presets">
+            <button type="button" class="preset-btn" data-preset="4-220">Ej. 4 bandas: 220 Ω ±5%</button>
+            <button type="button" class="preset-btn" data-preset="5-47k">Ej. 5 bandas: 47 kΩ ±1%</button>
+            <button type="button" class="preset-btn" data-preset="6-10k">Ej. 6 bandas: 10 kΩ ±0.1% · 25 ppm/K</button>
+          </div>
+        </article>
+
+        <article class="learn-card">
+          <h3>2. Cálculo del Valor Nominal y Escalas</h3>
+          <p>Para obtener el valor en ohmios (Ω):</p>
+          <ul>
+            <li>Concatena los dígitos significativos: en 4 bandas, <em>D<sub>1</sub>D<sub>2</sub></em>; en 5 o 6 bandas, <em>D<sub>1</sub>D<sub>2</sub>D<sub>3</sub></em>.</li>
+            <li>Multiplica por el factor indicado en la banda multiplicadora (por ejemplo, rojo = ×100, naranja = ×1 kΩ, dorado = ×0.1, plateado = ×0.01).</li>
+            <li><strong>Conversiones:</strong> 1 kΩ = 1,000 Ω y 1 MΩ = 1,000,000 Ω.</li>
+          </ul>
+        </article>
+
+        <article class="learn-card">
+          <h3>3. Tolerancia, Rango Real y TCR</h3>
+          <p>Ninguna resistencia física tiene un valor exacto invariable debido a variaciones de fabricación y temperatura:</p>
+          <ul>
+            <li><strong>Margen de tolerancia:</strong> ΔR = R<sub>nominal</sub> × (Tolerancia % / 100).</li>
+            <li><strong>Rango real:</strong> R<sub>mín</sub> = R<sub>nominal</sub> − ΔR y R<sub>máx</sub> = R<sub>nominal</sub> + ΔR.</li>
+            <li><strong>6ª banda (TCR):</strong> Indica cuánto varía la resistencia por cada °C (o K) de cambio respecto a 20 °C o 25 °C.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODO 3: EVALUACIÓN -->
+    <section id="view-quiz" class="panel hidden" aria-label="Modo de evaluación">
+      <div class="panel-header">
+        <h2 class="panel-title">Evaluación Interactiva de Código de Colores</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn-secondary" id="btn-reset-quiz">Reiniciar Puntuación</button>
+          <button type="button" class="btn-primary" id="btn-next-question">Siguiente Pregunta</button>
+        </div>
+      </div>
+
+      <div class="quiz-top-bar">
+        <div class="score-stats">
+          <span class="stat-badge" id="quiz-score">Puntos: 0</span>
+          <span class="stat-badge" id="quiz-streak">Racha: 0</span>
+          <span class="stat-badge" id="quiz-accuracy">Aciertos: 0 / 0</span>
+        </div>
+        <span style="font-size: 0.82rem; color: var(--text-secondary);">Preguntas aleatorias de 4, 5 y 6 bandas</span>
+      </div>
+
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-prompt" id="quiz-prompt">Cargando pregunta...</div>
+        <div id="quiz-visual-container"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" role="status"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="app-footer">
+    Simulador educativo de electrónica · Desarrollado por <strong>Omar Ariza</strong> · 2026
+  </footer>
+
+  <script>
+    /**
+     * Definición oficial del código de colores IEC 60062 para resistencias
+     */
+    const COLOR_DEFS = [
+      { id: "black",  name: "Negro",     hex: "#18181b", textDark: false, digit: 0,    mult: 1,          tol: null,  tcr: 250 },
+      { id: "brown",  name: "Marrón",    hex: "#7c3f1d", textDark: false, digit: 1,    mult: 10,         tol: 1,     tcr: 100 },
+      { id: "red",    name: "Rojo",      hex: "#dc2626", textDark: false, digit: 2,    mult: 100,        tol: 2,     tcr: 50  },
+      { id: "orange", name: "Naranja",   hex: "#ea580c", textDark: false, digit: 3,    mult: 1000,       tol: null,  tcr: 15  },
+      { id: "yellow", name: "Amarillo",  hex: "#eab308", textDark: true,  digit: 4,    mult: 10000,      tol: null,  tcr: 25  },
+      { id: "green",  name: "Verde",     hex: "#16a34a", textDark: false, digit: 5,    mult: 100000,     tol: 0.5,   tcr: 20  },
+      { id: "blue",   name: "Azul",      hex: "#2563eb", textDark: false, digit: 6,    mult: 1000000,    tol: 0.25,  tcr: 10  },
+      { id: "violet", name: "Violeta",   hex: "#7c3aed", textDark: false, digit: 7,    mult: 10000000,   tol: 0.1,   tcr: 5   },
+      { id: "grey",   name: "Gris",      hex: "#6b7280", textDark: false, digit: 8,    mult: 100000000,  tol: 0.05,  tcr: 1   },
+      { id: "white",  name: "Blanco",    hex: "#f8fafc", textDark: true,  digit: 9,    mult: 1000000000, tol: null,  tcr: null},
+      { id: "gold",   name: "Dorado",    hex: "#d4af37", textDark: true,  digit: null, mult: 0.1,        tol: 5,     tcr: null},
+      { id: "silver", name: "Plateado",  hex: "#cbd5e1", textDark: true,  digit: null, mult: 0.01,       tol: 10,    tcr: null}
+    ];
+
+    const COLOR_MAP = Object.fromEntries(COLOR_DEFS.map(c => [c.id, c]));
+
+    /**
+     * Roles de cada banda según configuración de 4, 5 o 6 bandas
+     */
+    const BAND_CONFIGS = {
+      4: [
+        { role: "digit", label: "Banda 1", desc: "1ª Cifra significativa" },
+        { role: "digit", label: "Banda 2", desc: "2ª Cifra significativa" },
+        { role: "mult",  label: "Banda 3", desc: "Multiplicador" },
+        { role: "tol",   label: "Banda 4", desc: "Tolerancia (%)" }
+      ],
+      5: [
+        { role: "digit", label: "Banda 1", desc: "1ª Cifra significativa" },
+        { role: "digit", label: "Banda 2", desc: "2ª Cifra significativa" },
+        { role: "digit", label: "Banda 3", desc: "3ª Cifra significativa" },
+        { role: "mult",  label: "Banda 4", desc: "Multiplicador" },
+        { role: "tol",   label: "Banda 5", desc: "Tolerancia (%)" }
+      ],
+      6: [
+        { role: "digit", label: "Banda 1", desc: "1ª Cifra significativa" },
+        { role: "digit", label: "Banda 2", desc: "2ª Cifra significativa" },
+        { role: "digit", label: "Banda 3", desc: "3ª Cifra significativa" },
+        { role: "mult",  label: "Banda 4", desc: "Multiplicador" },
+        { role: "tol",   label: "Banda 5", desc: "Tolerancia (%)" },
+        { role: "tcr",   label: "Banda 6", desc: "Coef. térmico (ppm/K)" }
+      ]
+    };
+
+    const PRESETS = {
+      "4-220": {
+        bandCount: 4,
+        colors: ["red", "red", "brown", "gold"]
+      },
+      "5-47k": {
+        bandCount: 5,
+        colors: ["yellow", "violet", "black", "red", "brown"]
+      },
+      "6-10k": {
+        bandCount: 6,
+        colors: ["brown", "black", "black", "red", "violet", "yellow"]
+      }
+    };
+
+    const state = {
+      bandCount: 5,
+      selectedBandIndex: 0,
+      bands: {
+        4: ["red", "red", "brown", "gold"],
+        5: ["brown", "black", "black", "red", "brown"],
+        6: ["brown", "black", "black", "red", "violet", "red"]
+      },
+      quiz: {
+        score: 0,
+        streak: 0,
+        correctCount: 0,
+        totalAnswered: 0,
+        currentQuestion: null,
+        answered: false
+      }
+    };
+
+    /**
+     * Formatea valores de resistencia con prefijos SI (Ω, kΩ, MΩ)
+     */
+    function formatOhms(ohms) {
+      if (!Number.isFinite(ohms) || ohms < 0) return "0 Ω";
+      const rounded = Number(ohms.toPrecision(6));
+      if (rounded >= 1e6) {
+        return `${trimZeros((rounded / 1e6).toFixed(3))} MΩ`;
+      }
+      if (rounded >= 1e3) {
+        return `${trimZeros((rounded / 1e3).toFixed(3))} kΩ`;
+      }
+      return `${trimZeros(rounded.toFixed(3))} Ω`;
+    }
+
+    function trimZeros(str) {
+      return str.replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, "");
+    }
+
+    function formatExactNumber(num) {
+      if (!Number.isFinite(num)) return "0";
+      const clean = Number(num.toPrecision(7));
+      return clean.toLocaleString("es-ES", { maximumFractionDigits: 4 });
+    }
+
+    function getAllowedColorsForRole(role) {
+      if (role === "digit") return COLOR_DEFS.filter(c => c.digit !== null);
+      if (role === "mult")  return COLOR_DEFS.filter(c => c.mult !== null);
+      if (role === "tol")   return COLOR_DEFS.filter(c => c.tol !== null);
+      if (role === "tcr")   return COLOR_DEFS.filter(c => c.tcr !== null);
+      return COLOR_DEFS;
+    }
+
+    function formatOptionBadge(color, role) {
+      if (role === "digit") return `${color.name} (${color.digit})`;
+      if (role === "mult") {
+        const multLabel = color.mult >= 1e6
+          ? `×${color.mult / 1e6}M`
+          : color.mult >= 1e3
+          ? `×${color.mult / 1e3}k`
+          : `×${color.mult}`;
+        return `${color.name} (${multLabel})`;
+      }
+      if (role === "tol") return `${color.name} (±${color.tol}%)`;
+      if (role === "tcr") return `${color.name} (${color.tcr} ppm/K)`;
+      return color.name;
+    }
+
+    /**
+     * Calcula valor nominal, tolerancia y límites mínimo/máximo
+     */
+    function calculateResistor(bandCount, bandIds) {
+      const roles = BAND_CONFIGS[bandCount];
+      const getColor = idx => COLOR_MAP[bandIds[idx]];
+
+      let digitsConcat = "";
+      let multVal = 1;
+      let tolPct = 5;
+      let tcrVal = null;
+
+      roles.forEach((cfg, idx) => {
+        const c = getColor(idx);
+        if (cfg.role === "digit") {
+          digitsConcat += String(c.digit);
+        } else if (cfg.role === "mult") {
+          multVal = c.mult;
+        } else if (cfg.role === "tol") {
+          tolPct = c.tol;
+        } else if (cfg.role === "tcr") {
+          tcrVal = c.tcr;
+        }
+      });
+
+      const baseDigits = parseInt(digitsConcat, 10) || 0;
+      const nominalOhms = Number((baseDigits * multVal).toPrecision(8));
+      const deltaOhms = nominalOhms * (tolPct / 100);
+      const minOhms = Math.max(0, nominalOhms - deltaOhms);
+      const maxOhms = nominalOhms + deltaOhms;
+
+      return {
+        baseDigits,
+        multVal,
+        tolPct,
+        tcrVal,
+        nominalOhms,
+        deltaOhms,
+        minOhms,
+        maxOhms,
+        kohms: nominalOhms / 1e3,
+        mohms: nominalOhms / 1e6
+      };
+    }
+
+    /**
+     * Renderiza la resistencia SVG realista con bandas interactivas
+     */
+    function renderResistorSVG() {
+      const bandsLayer = document.getElementById("svg-bands-layer");
+      const labelsLayer = document.getElementById("svg-labels-layer");
+      bandsLayer.innerHTML = "";
+      labelsLayer.innerHTML = "";
+
+      const count = state.bandCount;
+      const bandIds = state.bands[count];
+      const roles = BAND_CONFIGS[count];
+
+      const positionsByCount = {
+        4: [195, 245, 298, 415],
+        5: [190, 232, 274, 318, 418],
+        6: [186, 224, 262, 300, 342, 420]
+      };
+
+      const xs = positionsByCount[count];
+      const bandWidth = count === 6 ? 18 : 20;
+
+      bandIds.forEach((colorId, idx) => {
+        const color = COLOR_MAP[colorId];
+        const x = xs[idx] - bandWidth / 2;
+        const isSelected = state.selectedBandIndex === idx;
+
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", x);
+        rect.setAttribute("y", 47);
+        rect.setAttribute("width", bandWidth);
+        rect.setAttribute("height", 94);
+        rect.setAttribute("rx", 3);
+        rect.setAttribute("fill", color.hex);
+        rect.setAttribute("class", `resistor-band ${isSelected ? "selected" : ""}`);
+        rect.setAttribute("data-band-index", idx);
+        rect.setAttribute("tabindex", "0");
+        rect.setAttribute("role", "button");
+        rect.setAttribute("aria-label", `${roles[idx].label}: ${color.name} (${roles[idx].desc})`);
+
+        rect.addEventListener("click", () => {
+          state.selectedBandIndex = idx;
+          updateAllUI();
+        });
+
+        rect.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            state.selectedBandIndex = idx;
+            updateAllUI();
+          }
+        });
+
+        bandsLayer.appendChild(rect);
+
+        // Etiqueta superior / inferior indicadora
+        const isTop = idx % 2 === 0;
+        const cx = xs[idx];
+        const lineY1 = isTop ? 43 : 145;
+        const lineY2 = isTop ? 26 : 168;
+        const textY = isTop ? 18 : 182;
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", cx);
+        line.setAttribute("y1", lineY1);
+        line.setAttribute("x2", cx);
+        line.setAttribute("y2", lineY2);
+        line.setAttribute("stroke", isSelected ? "#38bdf8" : "rgba(148, 163, 184, 0.55)");
+        line.setAttribute("stroke-width", isSelected ? "2" : "1.2");
+        labelsLayer.appendChild(line);
+
+        const shortTag =
+          roles[idx].role === "digit" ? `C${idx + 1}` :
+          roles[idx].role === "mult"  ? "×M" :
+          roles[idx].role === "tol"   ? "TOL" : "TCR";
+
+        const labelText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        labelText.setAttribute("x", cx);
+        labelText.setAttribute("y", textY);
+        labelText.setAttribute("text-anchor", "middle");
+        labelText.setAttribute("fill", isSelected ? "#38bdf8" : "#cbd5e1");
+        labelText.setAttribute("font-size", "11");
+        labelText.setAttribute("font-weight", isSelected ? "700" : "600");
+        labelText.setAttribute("font-family", "var(--font-mono)");
+        labelText.textContent = shortTag;
+        labelsLayer.appendChild(labelText);
+      });
+    }
+
+    /**
+     * Renderiza la paleta rápida de colores para la banda activa y los selectores individuales
+     */
+    function renderBandControls() {
+      const count = state.bandCount;
+      const roles = BAND_CONFIGS[count];
+      if (state.selectedBandIndex >= count) {
+        state.selectedBandIndex = 0;
+      }
+
+      const activeIdx = state.selectedBandIndex;
+      const activeRoleCfg = roles[activeIdx];
+      const activeColorId = state.bands[count][activeIdx];
+      const allowedActiveColors = getAllowedColorsForRole(activeRoleCfg.role);
+
+      document.getElementById("active-band-title").textContent =
+        `${activeRoleCfg.label} seleccionada (${COLOR_MAP[activeColorId].name})`;
+      document.getElementById("active-band-role").textContent = activeRoleCfg.desc;
+
+      const swatchGrid = document.getElementById("swatch-grid");
+      swatchGrid.innerHTML = "";
+
+      allowedActiveColors.forEach(color => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `color-swatch ${color.id === activeColorId ? "active" : ""}`;
+        btn.style.backgroundColor = color.hex;
+        btn.style.color = color.textDark ? "#0f172a" : "#ffffff";
+        btn.title = formatOptionBadge(color, activeRoleCfg.role);
+        btn.setAttribute("aria-label", formatOptionBadge(color, activeRoleCfg.role));
+
+        if (activeRoleCfg.role === "digit") btn.textContent = color.digit;
+        else if (activeRoleCfg.role === "tol") btn.textContent = `${color.tol}%`;
+
+        btn.addEventListener("click", () => {
+          state.bands[count][activeIdx] = color.id;
+          updateAllUI();
+        });
+        swatchGrid.appendChild(btn);
+      });
+
+      const selectorsGrid = document.getElementById("band-selectors-grid");
+      selectorsGrid.innerHTML = "";
+
+      roles.forEach((cfg, idx) => {
+        const currentColorId = state.bands[count][idx];
+        const currentColor = COLOR_MAP[currentColorId];
+        const options = getAllowedColorsForRole(cfg.role);
+
+        const card = document.createElement("div");
+        card.className = `band-control-card ${idx === activeIdx ? "selected" : ""}`;
+
+        const header = document.createElement("div");
+        header.className = "band-control-header";
+        header.innerHTML = `
+          <span>${cfg.label} · ${cfg.role === "digit" ? "Cifra" : cfg.role === "mult" ? "Mult." : cfg.role === "tol" ? "Tol." : "TCR"}</span>
+          <span class="band-color-dot" style="background:${currentColor.hex}"></span>
+        `;
+
+        const select = document.createElement("select");
+        select.className = "band-select";
+        select.setAttribute("aria-label", `${cfg.label} - ${cfg.desc}`);
+
+        options.forEach(optColor => {
+          const optionEl = document.createElement("option");
+          optionEl.value = optColor.id;
+          optionEl.textContent = formatOptionBadge(optColor, cfg.role);
+          if (optColor.id === currentColorId) optionEl.selected = true;
+          select.appendChild(optionEl);
+        });
+
+        select.addEventListener("focus", () => {
+          state.selectedBandIndex = idx;
+          renderResistorSVG();
+          renderBandControls();
+        });
+
+        select.addEventListener("change", e => {
+          state.selectedBandIndex = idx;
+          state.bands[count][idx] = e.target.value;
+          updateAllUI();
+        });
+
+        card.appendChild(header);
+        card.appendChild(select);
+        selectorsGrid.appendChild(card);
+      });
+    }
+
+    /**
+     * Actualiza lecturas numéricas en Ω, kΩ, MΩ, tolerancia y límites
+     */
+    function renderReadouts(calc) {
+      const tcrSuffix = calc.tcrVal !== null ? ` · ${calc.tcrVal} ppm/K` : "";
+      document.getElementById("nominal-display").textContent =
+        `${formatOhms(calc.nominalOhms)} ±${calc.tolPct}%${tcrSuffix}`;
+
+      document.getElementById("formula-display").textContent =
+        `(${calc.baseDigits}) × ${formatExactNumber(calc.multVal)} Ω = ${formatExactNumber(calc.nominalOhms)} Ω · ±${calc.tolPct}%`;
+
+      document.getElementById("val-ohms").textContent = `${formatExactNumber(calc.nominalOhms)} Ω`;
+      document.getElementById("val-kohms").textContent = `${formatExactNumber(calc.kohms)} kΩ`;
+      document.getElementById("val-mohms").textContent = `${formatExactNumber(calc.mohms)} MΩ`;
+
+      document.getElementById("val-min").textContent = formatOhms(calc.minOhms);
+      document.getElementById("val-tol").textContent = `±${formatOhms(calc.deltaOhms)} (±${calc.tolPct}%)`;
+      document.getElementById("val-max").textContent = formatOhms(calc.maxOhms);
+    }
+
+    /**
+     * Dibuja y hace interactiva la gráfica SVG del rango de tolerancia
+     */
+    function renderToleranceChart(calc) {
+      const svg = document.getElementById("tolerance-chart");
+      const tooltip = document.getElementById("chart-tooltip");
+      const spanBadge = document.getElementById("chart-span-badge");
+
+      spanBadge.textContent = `Rango: ${formatOhms(calc.minOhms)} – ${formatOhms(calc.maxOhms)}`;
+
+      const width = 460;
+      const padLeft = 24;
+      const padRight = 24;
+      const trackWidth = width - padLeft - padRight;
+      const trackY = 82;
+
+      const spanFactor = Math.max(calc.tolPct * 1.45, 12);
+      const axisMinPct = -spanFactor;
+      const axisMaxPct = spanFactor;
+
+      const pctToX = pct => {
+        const clamped = Math.max(axisMinPct, Math.min(axisMaxPct, pct));
+        return padLeft + ((clamped - axisMinPct) / (axisMaxPct - axisMinPct)) * trackWidth;
+      };
+
+      const xMin = pctToX(-calc.tolPct);
+      const xNom = pctToX(0);
+      const xMax = pctToX(calc.tolPct);
+      const bandSpanWidth = Math.max(8, xMax - xMin);
+
+      svg.innerHTML = `
+        <line x1="${padLeft}" y1="${trackY}" x2="${width - padRight}" y2="${trackY}" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+
+        <rect
+          x="${xMin}"
+          y="${trackY - 22}"
+          width="${bandSpanWidth}"
+          height="44"
+          rx="8"
+          fill="rgba(52, 211, 153, 0.22)"
+          stroke="#34d399"
+          stroke-width="2"
+          style="cursor: pointer;"
+          data-inspect="band"
+        />
+
+        <g style="cursor: pointer;" data-inspect="min">
+          <line x1="${xMin}" y1="${trackY - 30}" x2="${xMin}" y2="${trackY + 30}" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="${xMin}" cy="${trackY}" r="7" fill="#fbbf24" stroke="#0b1020" stroke-width="2" />
+          <text x="${xMin}" y="${trackY + 48}" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700" font-family="var(--font-mono)">Mín</text>
+          <text x="${xMin}" y="${trackY + 63}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-family="var(--font-mono)">${formatOhms(calc.minOhms)}</text>
+        </g>
+
+        <g style="cursor: pointer;" data-inspect="nom">
+          <line x1="${xNom}" y1="${trackY - 36}" x2="${xNom}" y2="${trackY + 36}" stroke="#38bdf8" stroke-width="2.5" />
+          <circle cx="${xNom}" cy="${trackY}" r="8" fill="#38bdf8" stroke="#0b1020" stroke-width="2" />
+          <text x="${xNom}" y="${trackY - 43}" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700" font-family="var(--font-mono)">Nominal: ${formatOhms(calc.nominalOhms)}</text>
+        </g>
+
+        <g style="cursor: pointer;" data-inspect="max">
+          <line x1="${xMax}" y1="${trackY - 30}" x2="${xMax}" y2="${trackY + 30}" stroke="#34d399" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="${xMax}" cy="${trackY}" r="7" fill="#34d399" stroke="#0b1020" stroke-width="2" />
+          <text x="${xMax}" y="${trackY + 48}" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="var(--font-mono)">Máx</text>
+          <text x="${xMax}" y="${trackY + 63}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-family="var(--font-mono)">${formatOhms(calc.maxOhms)}</text>
+        </g>
+
+        <text x="${xNom}" y="${trackY + 92}" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="var(--font-mono)">
+          Ancho de banda total: ${formatOhms(calc.maxOhms - calc.minOhms)} (±${calc.tolPct}%)
+        </text>
+      `;
+
+      const messages = {
+        min: `Límite inferior (${-calc.tolPct}%): ${formatExactNumber(calc.minOhms)} Ω (${formatOhms(calc.minOhms)})`,
+        nom: `Valor nominal (0%): ${formatExactNumber(calc.nominalOhms)} Ω (${formatOhms(calc.nominalOhms)})`,
+        max: `Límite superior (+${calc.tolPct}%): ${formatExactNumber(calc.maxOhms)} Ω (${formatOhms(calc.maxOhms)})`,
+        band: `Zona válida entre ${formatOhms(calc.minOhms)} y ${formatOhms(calc.maxOhms)} (variación total de ${formatOhms(calc.deltaOhms * 2)})`
+      };
+
+      svg.querySelectorAll("[data-inspect]").forEach(el => {
+        const key = el.getAttribute("data-inspect");
+        el.addEventListener("mouseenter", () => {
+          tooltip.textContent = messages[key];
+        });
+        el.addEventListener("click", () => {
+          tooltip.textContent = messages[key];
+        });
+      });
+    }
+
+    /**
+     * Puebla la tabla de referencia completa del código de colores
+     */
+    function renderColorReferenceTable() {
+      const tbody = document.getElementById("color-reference-tbody");
+      tbody.innerHTML = "";
+
+      COLOR_DEFS.forEach(c => {
+        const tr = document.createElement("tr");
+        const digitText = c.digit !== null ? c.digit : "—";
+        const multText = c.mult >= 1e6
+          ? `×${c.mult / 1e6} MΩ`
+          : c.mult >= 1e3
+          ? `×${c.mult / 1e3} kΩ`
+          : `×${c.mult} Ω`;
+        const tolText = c.tol !== null ? `±${c.tol}%` : "—";
+        const tcrText = c.tcr !== null ? `${c.tcr} ppm/K` : "—";
+
+        tr.innerHTML = `
+          <td>
+            <span class="color-pill" style="background: rgba(15, 23, 42, 0.7);">
+              <span class="mini-chip" style="background:${c.hex}"></span>
+              <span>${c.name}</span>
+            </span>
+          </td>
+          <td style="font-family: var(--font-mono); font-weight: 700;">${digitText}</td>
+          <td style="font-family: var(--font-mono);">${multText}</td>
+          <td style="font-family: var(--font-mono); color: var(--accent-emerald);">${tolText}</td>
+          <td style="font-family: var(--font-mono); color: var(--accent-blue);">${tcrText}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateAllUI() {
+      document.querySelectorAll(".band-count-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.bands) === state.bandCount);
+      });
+
+      renderResistorSVG();
+      renderBandControls();
+      const calc = calculateResistor(state.bandCount, state.bands[state.bandCount]);
+      renderReadouts(calc);
+      renderToleranceChart(calc);
+    }
+
+    /**
+     * Utilidades de aleatoriedad y Modo Evaluación (Quiz)
+     */
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateQuizQuestion() {
+      const bandCount = pickRandom([4, 5, 6]);
+      const roles = BAND_CONFIGS[bandCount];
+
+      const bandIds = roles.map((cfg, idx) => {
+        if (cfg.role === "digit" && idx === 0) {
+          // Evitar 0 en la primera cifra significativa para resistencias estándar
+          const nonZeroDigits = COLOR_DEFS.filter(c => c.digit !== null && c.digit > 0);
+          return pickRandom(nonZeroDigits).id;
+        }
+        if (cfg.role === "mult") {
+          const pool = COLOR_DEFS.filter(c => c.mult >= 1 && c.mult <= 1000000);
+          return pickRandom(pool).id;
+        }
+        return pickRandom(getAllowedColorsForRole(cfg.role)).id;
+      });
+
+      const calc = calculateResistor(bandCount, bandIds);
+      const questionType = pickRandom(["nominal", "tolerance", "bounds"]);
+
+      let promptText = "";
+      let correctAnswer = "";
+      let explanation = "";
+      const distractors = new Set();
+
+      if (questionType === "nominal") {
+        promptText = `Observa esta resistencia de ${bandCount} bandas (${bandIds.map(id => COLOR_MAP[id].name).join(" · ")}). ¿Cuál es su valor nominal y tolerancia?`;
+        correctAnswer = `${formatOhms(calc.nominalOhms)} ±${calc.tolPct}%`;
+        explanation = `Cifras: ${calc.baseDigits} × ${formatExactNumber(calc.multVal)} = ${formatOhms(calc.nominalOhms)} con tolerancia de ±${calc.tolPct}%.`;
+
+        const factors = [0.1, 10, 0.01, 100];
+        factors.forEach(f => {
+          const alt = calc.nominalOhms * f;
+          if (alt > 0 && alt !== calc.nominalOhms) {
+            distractors.add(`${formatOhms(alt)} ±${calc.tolPct}%`);
+          }
+        });
+      } else if (questionType === "tolerance") {
+        promptText = `Para esta resistencia de ${bandCount} bandas (${bandIds.map(id => COLOR_MAP[id].name).join(" · ")}), ¿cuánto vale la tolerancia absoluta (±ΔR) en ohmios?`;
+        correctAnswer = `±${formatOhms(calc.deltaOhms)}`;
+        explanation = `Valor nominal: ${formatOhms(calc.nominalOhms)}. El ±${calc.tolPct}% equivale a ±${formatOhms(calc.deltaOhms)}.`;
+
+        [0.5, 2, 0.1, 5, 10].forEach(pct => {
+          const altDelta = calc.nominalOhms * (pct / 100);
+          if (altDelta !== calc.deltaOhms) {
+            distractors.add(`±${formatOhms(altDelta)}`);
+          }
+        });
+      } else {
+        promptText = `Calcula el rango real (Mínimo – Máximo) de esta resistencia de ${formatOhms(calc.nominalOhms)} ±${calc.tolPct}%:`;
+        correctAnswer = `${formatOhms(calc.minOhms)} – ${formatOhms(calc.maxOhms)}`;
+        explanation = `ΔR = ${formatOhms(calc.deltaOhms)}. Rango real: ${formatOhms(calc.nominalOhms)} − ${formatOhms(calc.deltaOhms)} hasta ${formatOhms(calc.nominalOhms)} + ${formatOhms(calc.deltaOhms)}.`;
+
+        const altPcts = [1, 2, 5, 10].filter(p => p !== calc.tolPct);
+        altPcts.forEach(p => {
+          const d = calc.nominalOhms * (p / 100);
+          distractors.add(`${formatOhms(Math.max(0, calc.nominalOhms - d))} – ${formatOhms(calc.nominalOhms + d)}`);
+        });
+      }
+
+      while (distractors.size < 3) {
+        distractors.add(`${formatOhms(calc.nominalOhms * (Math.random() * 4 + 0.2))} ±5%`);
+      }
+
+      const options = shuffleArray([correctAnswer, ...Array.from(distractors).slice(0, 3)]);
+
+      state.quiz.currentQuestion = {
+        bandCount,
+        bandIds,
+        promptText,
+        correctAnswer,
+        explanation,
+        options
+      };
+      state.quiz.answered = false;
+
+      renderQuizQuestion();
+    }
+
+    function buildMiniResistorSVG(bandCount, bandIds) {
+      const positions = {
+        4: [120, 152, 186, 260],
+        5: [116, 143, 170, 198, 262],
+        6: [114, 138, 162, 186, 212, 264]
+      }[bandCount];
+
+      const rects = bandIds.map((id, i) => {
+        const c = COLOR_MAP[id];
+        return `<rect x="${positions[i] - 7}" y="22" width="14" height="56" rx="2" fill="${c.hex}" stroke="rgba(0,0,0,0.35)" stroke-width="1" />`;
+      }).join("");
+
+      return `
+        <svg viewBox="0 0 400 100" style="width:100%;max-width:380px;height:auto;display:block;margin:8px auto;">
+          <rect x="20" y="46" width="360" height="8" rx="3" fill="#94a3b8" />
+          <rect x="95" y="21" width="210" height="58" rx="22" fill="#e6cfa8" stroke="#8c6d46" stroke-width="2" />
+          ${rects}
+        </svg>
+      `;
+    }
+
+    function renderQuizQuestion() {
+      const q = state.quiz.currentQuestion;
+      if (!q) return;
+
+      document.getElementById("quiz-score").textContent = `Puntos: ${state.quiz.score}`;
+      document.getElementById("quiz-streak").textContent = `Racha: ${state.quiz.streak}`;
+      document.getElementById("quiz-accuracy").textContent =
+        `Aciertos: ${state.quiz.correctCount} / ${state.quiz.totalAnswered}`;
+
+      document.getElementById("quiz-prompt").textContent = q.promptText;
+      document.getElementById("quiz-visual-container").innerHTML =
+        buildMiniResistorSVG(q.bandCount, q.bandIds);
+
+      const feedback = document.getElementById("quiz-feedback");
+      feedback.className = "quiz-feedback";
+      feedback.textContent = "";
+
+      const optionsContainer = document.getElementById("quiz-options");
+      optionsContainer.innerHTML = "";
+
+      q.options.forEach(optText => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option-btn";
+        btn.textContent = optText;
+
+        btn.addEventListener("click", () => {
+          if (state.quiz.answered) return;
+          state.quiz.answered = true;
+          state.quiz.totalAnswered += 1;
+
+          const isCorrect = optText === q.correctAnswer;
+          if (isCorrect) {
+            state.quiz.score += 10 + state.quiz.streak * 2;
+            state.quiz.streak += 1;
+            state.quiz.correctCount += 1;
+            btn.classList.add("correct");
+            feedback.className = "quiz-feedback show ok";
+            feedback.textContent = `¡Correcto! ${q.explanation}`;
+          } else {
+            state.quiz.streak = 0;
+            btn.classList.add("incorrect");
+            Array.from(optionsContainer.children).forEach(child => {
+              if (child.textContent === q.correctAnswer) {
+                child.classList.add("correct");
+              }
+            });
+            feedback.className = "quiz-feedback show err";
+            feedback.textContent = `Respuesta correcta: ${q.correctAnswer}. ${q.explanation}`;
+          }
+
+          Array.from(optionsContainer.children).forEach(child => {
+            child.disabled = true;
+          });
+
+          document.getElementById("quiz-score").textContent = `Puntos: ${state.quiz.score}`;
+          document.getElementById("quiz-streak").textContent = `Racha: ${state.quiz.streak}`;
+          document.getElementById("quiz-accuracy").textContent =
+            `Aciertos: ${state.quiz.correctCount} / ${state.quiz.totalAnswered}`;
+        });
+
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    /**
+     * Navegación entre modos y eventos globales
+     */
+    function switchMode(modeName) {
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === modeName);
+      });
+
+      document.getElementById("view-simulator").classList.toggle("hidden", modeName !== "simulator");
+      document.getElementById("view-learn").classList.toggle("hidden", modeName !== "learn");
+      document.getElementById("view-quiz").classList.toggle("hidden", modeName !== "quiz");
+
+      if (modeName === "quiz" && !state.quiz.currentQuestion) {
+        generateQuizQuestion();
+      }
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+    });
+
+    document.querySelectorAll(".band-count-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.bandCount = Number(btn.dataset.bands);
+        state.selectedBandIndex = 0;
+        updateAllUI();
+      });
+    });
+
+    document.getElementById("btn-random-resistor").addEventListener("click", () => {
+      const count = state.bandCount;
+      const roles = BAND_CONFIGS[count];
+      state.bands[count] = roles.map((cfg, idx) => {
+        if (cfg.role === "digit" && idx === 0) {
+          const nonZeroDigits = COLOR_DEFS.filter(c => c.digit !== null && c.digit > 0);
+          return pickRandom(nonZeroDigits).id;
+        }
+        if (cfg.role === "mult") {
+          const realisticMults = COLOR_DEFS.filter(c => c.mult >= 0.1 && c.mult <= 1000000);
+          return pickRandom(realisticMults).id;
+        }
+        return pickRandom(getAllowedColorsForRole(cfg.role)).id;
+      });
+      state.selectedBandIndex = 0;
+      updateAllUI();
+    });
+
+    // Botones del modo Aprendizaje
+    document.getElementById("btn-go-sim-from-learn").addEventListener("click", () => {
+      switchMode("simulator");
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const preset = PRESETS[btn.dataset.preset];
+        if (!preset) return;
+        state.bandCount = preset.bandCount;
+        state.bands[preset.bandCount] = [...preset.colors];
+        state.selectedBandIndex = 0;
+        switchMode("simulator");
+        updateAllUI();
+      });
+    });
+
+    // Botones del modo Evaluación
+    document.getElementById("btn-next-question").addEventListener("click", () => {
+      generateQuizQuestion();
+    });
+
+    document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+      state.quiz.score = 0;
+      state.quiz.streak = 0;
+      state.quiz.correctCount = 0;
+      state.quiz.totalAnswered = 0;
+      generateQuizQuestion();
+    });
+
+    // Inicialización al cargar la aplicación
+    renderColorReferenceTable();
+    updateAllUI();
+  </script>
+</body>
+</html>
