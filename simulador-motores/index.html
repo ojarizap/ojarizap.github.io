@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Laboratorio virtual de arranque directo de motores trifásicos. Simulación educativa de potencia, mando y protecciones.">
+<title>Laboratorio de motores trifásicos | Omar Ariza</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--cyan:#dff3ff;--ink:#183247;--muted:#627789;--line:#d9e3ec;--bg:#f3f7fb;--green:#13845b;--red:#c43d3d;--amber:#b87912}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:28px max(20px,calc((100% - 1180px)/2))}
+header .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}h1{margin:5px 0;font-size:clamp(25px,4vw,36px)}header p{margin:5px 0 0;color:#d9ecfa}
+main{max-width:1180px;margin:22px auto;padding:0 18px 40px}.intro{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:18px}.intro p{margin:0;color:var(--muted);max-width:760px}.tag{white-space:nowrap;border:1px solid #b7d9ef;background:#e8f5fd;color:#14547e;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.85fr);gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 5px 18px #17324a0a}.panel h2{font-size:18px;margin:0 0 5px;color:var(--navy)}.sub{font-size:13px;color:var(--muted);margin:0 0 15px}
+.diagram{background:#fbfdff;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto}.diagram svg{width:100%;min-width:560px;height:auto;display:block}.wire{stroke:#526d82;stroke-width:2.5;fill:none}.live{stroke:var(--green);stroke-width:3}.device{fill:white;stroke:#49677f;stroke-width:2}.closed{stroke:var(--green);stroke-width:4}.open{stroke:var(--red);stroke-width:2.5}.dtext{font:12px system-ui;fill:#183247}.small{font:10px system-ui;fill:#627789}.lamp{fill:#e4ebf1;stroke:#526d82;stroke-width:2}.lamp.on{fill:#35c98b;stroke:#13845b}.motor{fill:#e9f3fa;stroke:#1769aa;stroke-width:2}.rotor{transform-origin:500px 360px}.running .rotor{animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.btn{border:0;border-radius:9px;padding:11px 13px;font-weight:700;cursor:pointer;background:var(--blue);color:white}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.stop{background:#a83232}.btn.reset{background:#e9eff4;color:#29465d}.btn:hover:not(:disabled){filter:brightness(.94)}.status{display:flex;align-items:center;gap:9px;border-radius:9px;padding:11px 12px;background:#f0f4f7;margin:10px 0 14px;font-weight:700}.dot{height:11px;width:11px;border-radius:50%;background:#9aaab7}.dot.run{background:#16a36b;box-shadow:0 0 0 4px #16a36b20}.dot.trip{background:#d34a4a;box-shadow:0 0 0 4px #d34a4a20}
+.field{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:13px 0}.field label{font-size:13px;font-weight:650}.field output{font-size:13px;color:var(--blue);font-weight:800}.field input,.field select{grid-column:1/-1;width:100%;accent-color:var(--blue)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.metric{background:#f4f8fb;border:1px solid #e2ebf2;border-radius:9px;padding:10px}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:20px;color:var(--navy)}.legend{display:flex;flex-wrap:wrap;gap:13px;margin-top:10px;color:var(--muted);font-size:12px}.key{display:inline-block;width:17px;height:3px;vertical-align:middle;margin-right:5px;background:#526d82}.key.active{background:var(--green)}.key.fault{background:var(--red)}
+.note{margin-top:18px;padding:13px 15px;border-left:4px solid var(--amber);background:#fff8e9;border-radius:7px;color:#684c1d;font-size:13px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.steps{padding-left:20px;margin:8px 0 0}.steps li{margin:6px 0}.log{font:12px/1.6 ui-monospace,monospace;background:#102a43;color:#d7e9f5;border-radius:9px;padding:12px;min-height:110px;max-height:160px;overflow:auto}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#edf3f7;font-size:11px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:820px){.grid,.bottom{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.controls{grid-template-columns:1fr 1fr}} 
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Omar Ariza · Tecnología e Ingeniería</div><h1>Laboratorio virtual de motores trifásicos</h1><p>Módulo 01 · Arranque directo (DOL) · Potencia, mando y protección</p></header>
+<main>
+<div class="intro"><p>Explora el funcionamiento de un arranque directo. Acciona los pulsadores, modifica la carga y observa cómo responden el contactor, el relé térmico y el motor.</p><span class="tag">SIMULACIÓN EDUCATIVA · V1.0</span></div>
+<div class="grid">
+<section class="panel">
+<h2>Esquema eléctrico interactivo</h2><p class="sub">Izquierda: circuito de potencia · Derecha: circuito de mando simplificado</p>
+<div class="diagram" id="diagram">
+<svg viewBox="0 0 760 440" role="img" aria-label="Diagrama de potencia y mando de un arranque directo trifásico">
+<text x="18" y="22" class="dtext" font-weight="bold">CIRCUITO DE POTENCIA</text>
+<text x="440" y="22" class="dtext" font-weight="bold">CIRCUITO DE MANDO</text>
+<g class="wire"><path d="M55 55 V95 M105 55 V95 M155 55 V95"/><path d="M55 55 H55 M105 55 H105 M155 55 H155"/><path d="M55 145 V185 M105 145 V185 M155 145 V185"/><path d="M55 235 V275 M105 235 V275 M155 235 V275"/><path d="M55 325 V350 H155 V325"/></g>
+<g class="dtext"><text x="44" y="46">L1</text><text x="94" y="46">L2</text><text x="144" y="46">L3</text><text x="20" y="117">QF1</text><text x="20" y="207">KM1</text><text x="20" y="297">RT1</text></g>
+<g class="device"><rect x="42" y="95" width="126" height="50" rx="5"/><rect x="42" y="185" width="126" height="50" rx="5"/><rect x="42" y="275" width="126" height="50" rx="5"/></g>
+<g id="breaker"><path class="wire" d="M55 105 l20 25 M105 105 l20 25 M155 105 l-0 0"/></g>
+<g id="mainContacts"><path class="wire" d="M55 195 l18 0 M105 195 l18 0 M155 195 l0 0"/><path class="wire" d="M55 195 l18 0 M105 195 l18 0 M155 195 l0 0"/></g>
+<g class="dtext"><text x="83" y="124">Interruptor</text><text x="83" y="214">Contactor</text><text x="83" y="304">Relé térmico</text></g>
+<g class="wire"><path d="M55 325 V350 M105 325 V350 M155 325 V350"/><path d="M55 350 H105 V375 H155 V350"/></g>
+<g class="motor"><circle cx="105" cy="395" r="29"/><g class="rotor"><path d="M105 374 V416 M84 395 H126" stroke="#1769aa" stroke-width="3"/></g></g><text x="105" y="399" text-anchor="middle" class="dtext" font-weight="bold">M</text><text x="145" y="400" class="small">3~</text>
+<g id="powerGlow" opacity="0"><path d="M55 55 V350 M105 55 V350 M155 55 V350" class="live"/></g>
+<g class="wire"><path d="M440 75 H700 V365 H440 V75"/><path d="M440 75 V112 M440 150 V195 M440 235 V275 M440 315 V365"/></g>
+<g class="device"><rect x="416" y="112" width="48" height="38" rx="4"/><rect x="416" y="195" width="48" height="40" rx="4"/><rect x="416" y="275" width="48" height="40" rx="4"/><rect x="570" y="195" width="54" height="40" rx="4"/></g>
+<g id="stopContact"><path class="wire" d="M440 112 V122 M440 122 l0 18"/></g>
+<g id="startContact"><path class="wire" d="M440 195 V205 M440 205 l0 20"/></g>
+<g id="sealContact"><path class="wire" d="M570 195 V205 M570 205 l0 20"/></g>
+<g class="dtext"><text x="440" y="105" text-anchor="middle">S0</text><text x="440" y="135" text-anchor="middle">PARO NC</text><text x="440" y="188" text-anchor="middle">S1</text><text x="440" y="219" text-anchor="middle">MARCHA NO</text><text x="597" y="188" text-anchor="middle">KM1</text><text x="597" y="219" text-anchor="middle">Retención</text><text x="440" y="268" text-anchor="middle">RT1</text><text x="440" y="300" text-anchor="middle">95-96 NC</text><text x="680" y="390" text-anchor="end">A1 / A2 · Bobina KM1</text></g>
+<circle id="coilLamp" class="lamp" cx="700" cy="365" r="9"/><text x="700" y="345" text-anchor="middle" class="small">KM1</text>
+<text x="18" y="435" class="small">Representación funcional simplificada; no usar como plano de montaje.</text>
+</svg></div>
+<div class="legend"><span><i class="key"></i>Desenergizado</span><span><i class="key active"></i>Estado activo</span><span><i class="key fault"></i>Disparo / falla</span></div>
+<div class="controls"><button class="btn" id="start">▶ Marcha</button><button class="btn stop" id="stop">■ Paro</button><button class="btn reset" id="reset">↺ Rearmar protección</button><button class="btn reset" id="fault">⚠ Simular sobrecarga</button></div>
+</section>
+<aside class="panel">
+<h2>Panel de operación</h2><p class="sub">Parámetros ajustables del motor y la protección</p>
+<div class="status"><i id="statusDot" class="dot"></i><span id="statusText">Motor detenido · KM1 abierto</span></div>
+<div class="field"><label for="voltage">Tensión de línea</label><output id="voltageOut">400 V</output><input id="voltage" type="range" min="208" max="480" step="1" value="400"></div>
+<div class="field"><label for="frequency">Frecuencia</label><output id="frequencyOut">60 Hz</output><input id="frequency" type="range" min="50" max="60" step="1" value="60"></div>
+<div class="field"><label for="poles">Número de polos</label><output id="polesOut">4 polos</output><select id="poles"><option value="2">2 polos</option><option value="4" selected>4 polos</option><option value="6">6 polos</option><option value="8">8 polos</option></select></div>
+<div class="field"><label for="rated">Corriente nominal del motor</label><output id="ratedOut">8.0 A</output><input id="rated" type="range" min="1" max="40" step=".5" value="8"></div>
+<div class="field"><label for="load">Carga mecánica estimada</label><output id="loadOut">75 %</output><input id="load" type="range" min="0" max="150" step="5" value="75"></div>
+<div class="field"><label for="overload">Ajuste del relé térmico</label><output id="overloadOut">8.0 A</output><input id="overload" type="range" min="1" max="40" step=".5" value="8"></div>
+<div class="metrics">
+<div class="metric"><span>Velocidad estimada</span><strong id="rpm">0 rpm</strong></div><div class="metric"><span>Corriente estimada</span><strong id="amps">0.0 A</strong></div>
+<div class="metric"><span>Contactor KM1</span><strong id="km">ABIERTO</strong></div><div class="metric"><span>Protección RT1</span><strong id="rt">LISTA</strong></div>
+</div>
+<p class="sub" style="margin:13px 0 0">La velocidad usa un deslizamiento fijo aproximado del 4 %. La corriente es un modelo didáctico simplificado, no un cálculo de fabricante.</p>
+</aside>
+</div>
+<div class="bottom">
+<section class="panel"><h2>Secuencia de funcionamiento</h2><ol class="steps"><li>QF1 habilita la alimentación del circuito.</li><li>Al pulsar Marcha, se energiza la bobina KM1 si el contacto de paro y el térmico están cerrados.</li><li>Los contactos principales cierran y alimentan el motor.</li><li>El contacto auxiliar KM1 realiza la retención después de soltar Marcha.</li><li>Paro o disparo térmico abre el circuito de mando y detiene el motor.</li></ol></section>
+<section class="panel"><h2>Registro de eventos</h2><p class="sub">Historial de acciones de la simulación</p><div id="log" class="log" aria-live="polite">[Sistema] Laboratorio inicializado. Motor detenido.</div></section>
+</div>
+<div class="note"><strong>Alcance y seguridad:</strong> simulador conceptual para formación. El esquema está simplificado y no sustituye planos, coordinación de protecciones, cálculo de conductores, normativa aplicable ni procedimientos LOTO. No representa una instalación real ni debe utilizarse para cablear equipos.</div>
+</main><footer>Omar Ariza · Tecnología e Ingeniería · Laboratorio virtual educativo</footer>
+<script>
+const $=id=>document.getElementById(id);
+let running=false,tripped=false,events=[];
+function log(msg){const t=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',second:'2-digit'});events.unshift('['+t+'] '+msg);$('log').textContent=events.slice(0,12).join('\n')}
+function current(){const load=+$('load').value;const rated=+$('rated').value;return rated*(.25+.75*load/100)}
+function update(){
+const v=+$('voltage').value,f=+$('frequency').value,p=+$('poles').value,load=+$('load').value,rated=+$('rated').value,limit=+$('overload').value;
+$('voltageOut').textContent=v+' V';$('frequencyOut').textContent=f+' Hz';$('polesOut').textContent=p+' polos';$('ratedOut').textContent=rated.toFixed(1)+' A';$('loadOut').textContent=load+' %';$('overloadOut').textContent=limit.toFixed(1)+' A';
+const amps=running?current():0;const rpm=running?Math.round(120*f/p*.96):0;
+$('rpm').textContent=rpm+' rpm';$('amps').textContent=amps.toFixed(1)+' A';$('km').textContent=running?'CERRADO':'ABIERTO';$('rt').textContent=tripped?'DISPARADO':'LISTA';
+$('statusDot').className='dot '+(tripped?'trip':running?'run':'');$('statusText').textContent=tripped?'Protección disparada · motor detenido':running?'Motor en marcha · KM1 energizado':'Motor detenido · KM1 abierto';
+$('start').disabled=running||tripped;$('stop').disabled=!running;$('reset').disabled=!tripped;
+$('diagram').classList.toggle('running',running);
+$('powerGlow').setAttribute('opacity',running?'1':'0');
+$('coilLamp').classList.toggle('on',running);
+$('coilLamp').setAttribute('fill',tripped?'#f7dada':running?'#35c98b':'#e4ebf1');
+}
+function start(){if(tripped){log('Marcha bloqueada: rearme RT1 requerido.');return}if(running)return;running=true;log('Pulsador S1: KM1 energizado; contactos principales cerrados; motor en marcha.');if(current()>+$('overload').value){trip()}else update()}
+function trip(){running=false;tripped=true;log('Disparo de RT1: corriente estimada supera el ajuste; KM1 desenergizado.');update()}
+$('start').addEventListener('click',start);
+$('stop').addEventListener('click',()=>{if(!running)return;running=false;log('Pulsador S0: circuito de mando abierto; motor detenido.');update()});
+$('reset').addEventListener('click',()=>{if(!tripped)return;tripped=false;log('RT1 rearmado manualmente. Verifique la causa antes de volver a arrancar.');update()});
+$('fault').addEventListener('click',()=>{if(!running){log('Para provocar la sobrecarga, arranque primero el motor.');return} $('load').value=Math.min(150,Math.max(125,+$('load').value));update();if(current()>+$('overload').value)trip();else log('Carga incrementada; corriente aún dentro del ajuste.');});
+['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{if(running&&current()>+$('overload').value)trip();else update()}));
+update();
+</script>
+</body></html>
