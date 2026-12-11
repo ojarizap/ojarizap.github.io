@@ -72,6 +72,33 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 #start:focus-visible{outline:2px solid #86efac;outline-offset:3px}
 
 .meter-label{display:block;margin-top:12px;font-size:12px;color:#cbd5e1;font-weight:700}.meter-select{display:block;width:100%;margin-top:6px;background:#0b1020;color:#f1f5f9;padding:9px;border:1px solid rgba(148,163,184,.32);border-radius:7px}.meter-probes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.probe{border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 10px;color:#fff;font-weight:700;cursor:grab}.probe:active{cursor:grabbing}.probe-black{background:#111827}.probe-red{background:#be123c}.meter-terminal{cursor:pointer;stroke:#fff;stroke-width:2;fill:#64748b}.meter-terminal:hover,.meter-terminal:focus{stroke:#fbbf24;stroke-width:4;outline:none}.meter-terminal.black-selected{fill:#111827;stroke:#94a3b8;stroke-width:4}.meter-terminal.red-selected{fill:#e11d48;stroke:#fecdd3;stroke-width:4}.meter-terminal.drop-target{stroke:#fbbf24;stroke-width:5}
+
+/* Navegación modular del laboratorio */
+.mode-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px;padding:8px;background:rgba(18,26,48,.9);border:1px solid rgba(148,163,184,.16);border-radius:14px}
+.mode-btn{flex:1 1 130px;border:1px solid transparent;border-radius:9px;padding:12px 16px;background:transparent;color:#94a3b8;font-weight:750;cursor:pointer;transition:.2s}
+.mode-btn:hover{background:rgba(56,189,248,.09);color:#e2e8f0}
+.mode-btn.active{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;box-shadow:0 5px 16px rgba(56,189,248,.18)}
+.mode-view.hidden{display:none!important}
+#view-simulator .grid{grid-template-columns:minmax(0,1fr);gap:18px}
+#view-simulator .diagram{padding:18px;min-height:420px}
+#view-simulator .diagram svg{width:100%;min-width:0;max-width:1500px;height:auto;margin:0 auto}
+#view-simulator .panel{margin-bottom:0}
+#view-simulator aside.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+#view-simulator aside.panel h2,#view-simulator aside.panel>.sub,#view-simulator aside.panel>.status,#view-simulator aside.panel>.metrics:last-of-type,#view-simulator aside.panel>p{grid-column:1/-1}
+#view-simulator .field{align-self:start}
+#view-simulator .controls{max-width:900px}
+#view-learn>.bottom{grid-template-columns:1fr 1fr}
+#view-learn>.panel{margin-top:18px}
+@media(max-width:820px){
+ .mode-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mode-btn{flex:auto;padding:11px 8px}
+ #view-simulator aside.panel{grid-template-columns:1fr}
+ #view-simulator aside.panel>*{grid-column:1}
+ #view-simulator .diagram{padding:8px;min-height:0;overflow-x:auto}
+ #view-simulator .diagram svg{min-width:760px;width:760px}
+ #view-learn>.bottom{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -79,6 +106,15 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <a class="home-back" href="/" aria-label="Volver a la página principal">← Volver a la página principal</a></header>
 <main>
 <div class="intro"><p>Explora el funcionamiento de un arranque directo. Acciona los pulsadores, modifica la carga y observa cómo responden el contactor, el relé térmico y el motor.</p><span class="tag">SIMULACIÓN EDUCATIVA · V2.0</span></div>
+
+<nav class="mode-nav" aria-label="Módulos del laboratorio">
+<button type="button" class="mode-btn active" data-mode="simulator">Simulador</button>
+<button type="button" class="mode-btn" data-mode="meter">Multímetro</button>
+<button type="button" class="mode-btn" data-mode="diagnosis">Diagnóstico</button>
+<button type="button" class="mode-btn" data-mode="learn">Aprendizaje</button>
+<button type="button" class="mode-btn" data-mode="quiz">Evaluación</button>
+</nav>
+<section id="view-simulator" class="mode-view">
 <div class="grid">
 <section class="panel">
 <h2>Esquema eléctrico interactivo</h2><p class="sub">Izquierda: circuito de potencia · Derecha: circuito de mando simplificado</p>
@@ -207,12 +243,11 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <p class="sub" style="margin:13px 0 0">La velocidad usa un deslizamiento fijo aproximado del 4 %. La corriente es un modelo didáctico simplificado, no un cálculo de fabricante. El disparo térmico de esta versión usa una aproximación educativa de acumulación de calor.</p>
 </aside>
 </div>
-<div class="bottom">
-<section class="panel"><h2>Secuencia de funcionamiento</h2><ol class="steps"><li>QF1 habilita la alimentación del circuito.</li><li>Al pulsar Marcha, se energiza la bobina KM1 si el contacto de paro y el térmico están cerrados.</li><li>Los tres contactos principales de KM1 cierran y alimentan el motor a través de RT1.</li><li>El auxiliar NO 13-14 de KM1, en paralelo con S1, realiza la retención después de soltar Marcha.</li><li>Paro S0 o disparo térmico (apertura de 95-96) interrumpe el mando, desenergiza KM1 y detiene el motor.</li></ol></section>
+
 <section class="panel"><h2>Registro de eventos</h2><p class="sub">Historial de acciones de la simulación</p><div id="log" class="log" aria-live="polite">[Sistema] Laboratorio inicializado. Motor detenido.</div></section>
-</div>
-<section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar los tres contactos principales de KM1 del auxiliar NO 13-14 de retención.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
-<section class="panel" style="margin-top:18px" id="multimeterLab">
+
+</section>
+<section id="view-meter" class="mode-view hidden"><section class="panel" style="margin-top:18px" id="multimeterLab">
 <h2>Multímetro digital virtual</h2><p class="sub">Etapa 2: mide tensión entre dos terminales y continuidad/resistencia con el circuito desenergizado. Modelo educativo simplificado.</p>
 <div class="bottom" style="margin-top:0">
  <div class="metric"><span>Selector de función</span><select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select>
@@ -223,7 +258,8 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
  <p class="sub" style="margin:10px 0 0">También puedes seleccionar una punta y tocar un terminal del esquema.</p><div id="meterConnectionStatus" class="feedback" aria-live="polite">Negra: L1 · Roja: L2</div><button class="btn" type="button" id="meterMeasure" style="margin-top:12px">Medir</button></div>
  <div class="metric"><span>Display del instrumento</span><strong id="meterDisplay" style="display:block;font-size:30px;margin:14px 0;color:#38bdf8">---.-</strong><span id="meterUnit">Preparado para medir</span><div id="meterStatus" class="feedback" style="margin-top:12px">Conecta las puntas a dos terminales.</div></div>
 </div><div class="note" style="margin-top:12px"><strong>Alcance:</strong> esta etapa implementa la conexión visual y por selectores. No presenta todavía lecturas eléctricas calculadas.</div></section>
-<section class="panel" style="margin-top:18px" id="diagnosticLab">
+</section>
+<section id="view-diagnosis" class="mode-view hidden"><section class="panel" style="margin-top:18px" id="diagnosticLab">
 <h2>Práctica de diagnóstico de averías</h2>
 <p class="sub">Como en una práctica de mantenimiento: recibe un síntoma, revisa las mediciones y determina la causa antes de ver la solución.</p>
 <div class="status"><i class="dot run"></i><span id="diagLevel">Caso de diagnóstico · Nivel básico</span></div>
@@ -240,7 +276,15 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <div class="status" id="diagScore" aria-live="polite">Casos resueltos: 0 · Aciertos: 0</div>
 <p class="note" style="margin-bottom:0"><strong>Seguridad:</strong> en una instalación real, desenergiza, aplica LOTO y verifica ausencia de tensión antes de intervenir. Las mediciones de este laboratorio son datos didácticos simulados.</p>
 </section>
-<section class="panel" style="margin-top:18px" id="quiz"><h2>Comprueba lo aprendido</h2><p class="sub">Selecciona el nivel que deseas evaluar.</p><label for="quizLevelSelect" class="meter-label">Nivel de dificultad</label><select id="quizLevelSelect" class="meter-select"><option value="Básico">Básico</option><option value="Intermedio">Intermedio</option><option value="Avanzado">Avanzado</option></select><div class="status" id="quizScore" aria-live="polite">Selecciona un nivel e inicia la evaluación.</div><div id="quizQuestion"></div><button class="btn" type="button" id="quizStart" style="margin-top:12px">Iniciar evaluación</button></section>
+</section>
+<section id="view-learn" class="mode-view hidden">
+<div class="bottom" style="margin-top:0"><section class="panel"><h2>Secuencia de funcionamiento</h2><ol class="steps"><li>QF1 habilita la alimentación del circuito.</li><li>Al pulsar Marcha, se energiza la bobina KM1 si el contacto de paro y el térmico están cerrados.</li><li>Los tres contactos principales de KM1 cierran y alimentan el motor a través de RT1.</li><li>El auxiliar NO 13-14 de KM1, en paralelo con S1, realiza la retención después de soltar Marcha.</li><li>Paro S0 o disparo térmico (apertura de 95-96) interrumpe el mando, desenergiza KM1 y detiene el motor.</li></ol></section>
+<section class="panel"><h2>Registro de eventos</h2><p class="sub">Historial de acciones de la simulación</p><div id="log" class="log" aria-live="polite">[Sistema] Laboratorio inicializado. Motor detenido.</div></section>
+</section>
+<section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar los tres contactos principales de KM1 del auxiliar NO 13-14 de retención.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
+
+</section>
+<section id="view-quiz" class="mode-view hidden"><section class="panel" style="margin-top:18px" id="quiz"><h2>Comprueba lo aprendido</h2><p class="sub">Selecciona el nivel que deseas evaluar.</p><label for="quizLevelSelect" class="meter-label">Nivel de dificultad</label><select id="quizLevelSelect" class="meter-select"><option value="Básico">Básico</option><option value="Intermedio">Intermedio</option><option value="Avanzado">Avanzado</option></select><div class="status" id="quizScore" aria-live="polite">Selecciona un nivel e inicia la evaluación.</div><div id="quizQuestion"></div><button class="btn" type="button" id="quizStart" style="margin-top:12px">Iniciar evaluación</button></section>
 <section class="panel" style="margin-top:18px" id="quizHistory">
 <h2>Historial de resultados</h2>
 <p class="sub">Tus últimos resultados quedan guardados en este navegador. Puedes comparar tu progreso por nivel.</p>
@@ -253,7 +297,9 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <div id="quizHistoryList" class="log" style="margin-top:12px">Aún no hay evaluaciones registradas.</div>
 <button class="btn reset" type="button" id="clearQuizHistory" style="margin-top:10px">Borrar historial de este navegador</button>
 </section>
-<div class="note"><strong>Alcance y seguridad:</strong> simulador conceptual para formación. El esquema está simplificado y no sustituye planos, coordinación de protecciones, cálculo de conductores, normativa aplicable ni procedimientos LOTO. No representa una instalación real ni debe utilizarse para cablear equipos.</div>
+</section>
+<div class="note"><strong>Alcance y seguridad:<div class="note"><strong>Alcance y seguridad:</strong> simulador conceptual para formación. El esquema está simplificado y no sustituye planos, coordinación de protecciones, cálculo de conductores, normativa aplicable ni procedimientos LOTO. No representa una instalación real ni debe utilizarse para cablear equipos.</div>
+</div>
 </main><footer>Omar Ariza · Tecnología e Ingeniería · Laboratorio virtual educativo</footer>
 
 
@@ -481,6 +527,24 @@ function quizFinish(){
 $('quizStart').addEventListener('click',quizBegin);
 $('clearQuizHistory').addEventListener('click',()=>{try{localStorage.removeItem('dolQuizHistory')}catch(e){}quizRenderHistory()});
 quizRenderHistory();
+
+
+  // Navegación modular: cada herramienta ocupa su propia vista.
+  const moduleViews={simulator:'view-simulator',meter:'view-meter',diagnosis:'view-diagnosis',learn:'view-learn',quiz:'view-quiz'};
+  function switchModule(name){
+    Object.entries(moduleViews).forEach(([key,id])=>{
+      document.getElementById(id).classList.toggle('hidden',key!==name);
+    });
+    document.querySelectorAll('.mode-btn').forEach(btn=>{
+      const active=btn.dataset.mode===name;
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-pressed',String(active));
+    });
+  }
+  document.querySelectorAll('.mode-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>switchModule(btn.dataset.mode));
+  });
+  switchModule('simulator');
 
 </script>
 </body></html>
