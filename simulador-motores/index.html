@@ -437,7 +437,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
     </div>
     <label id="meterIsolationLabel" class="meter-label" style="display:none;gap:8px;align-items:flex-start"><input id="meterIsolated" type="checkbox" style="margin-top:3px"> Para medir Ω/continuidad: confirma QF1 abierto, circuito aislado y ausencia de tensión verificada (condición didáctica).</label>
     <div id="meterConnectionStatus" class="feedback" aria-live="polite">Negra: L1 · Roja: L2</div>
-    <button class="btn meter-measure-btn" type="button" id="meterMeasure">⏵ Realizar medición</button>
+    <div id="meterAutoStatus" class="feedback meter-auto-status" role="status" aria-live="polite">● Medición automática activa · actualización continua</div><button class="btn meter-measure-btn" type="button" id="meterMeasure" style="display:none" aria-hidden="true" tabindex="-1">Medición automática</button>
    </div>
    <div class="meter-instrument-wrap">
     <div class="meter-instrument" id="meterInstrument">
@@ -739,7 +739,10 @@ function meterMeasure(){
  const resistance=meterResistance(black,red);$('meterDisplay').textContent=Number.isFinite(resistance)?resistance.toFixed(2):'OL';$('meterUnit').textContent='Ω';
  $('meterStatus').textContent=Number.isFinite(resistance)?'Trayecto cerrado en el modelo: resistencia didáctica.':'No existe un trayecto cerrado modelado entre estos terminales.';
 }
-$('meterMeasure').addEventListener('click',meterMeasure);$('meterTopology').addEventListener('change',meterRefreshNetwork);$('motorWindingTopology').addEventListener('change',()=>{meterRefreshMotorTopology();$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Conexión actualizada';$('meterStatus').textContent='Conexión del motor modificada. Selecciona terminales y vuelve a medir.'});$('voltage').addEventListener('input',meterRefreshNetwork);$('frequency').addEventListener('input',meterRefreshNetwork);meterRefreshNetwork();
+$('meterMeasure').addEventListener('click',meterMeasure);
+$('meterBlack').addEventListener('change',()=>{meterSyncTerminals();meterMeasure()});
+$('meterRed').addEventListener('change',()=>{meterSyncTerminals();meterMeasure()});
+$('meterTopology').addEventListener('change',()=>{meterRefreshNetwork();meterMeasure()});$('motorWindingTopology').addEventListener('change',()=>{meterRefreshMotorTopology();meterMeasure()});$('voltage').addEventListener('input',meterRefreshNetwork);$('frequency').addEventListener('input',meterRefreshNetwork);meterRefreshNetwork();
 function meterDialSync(){
  const mode=$('meterMode').value,angles={vac:-104,continuity:-53,current:40},values={vac:0,continuity:1,current:2};
  $('meterKnobNeedle').style.transform='rotate('+angles[mode]+'deg)';
@@ -759,17 +762,15 @@ function meterRefreshModeUI(){
  $('meterInstrument').classList.toggle('clamp-mode',clamp);
  meterDialSync();
 }
-$('meterMode').addEventListener('change',meterRefreshModeUI);
+$('meterMode').addEventListener('change',()=>{meterRefreshModeUI();meterMeasure()});
 $('meterClampPhase').addEventListener('change',()=>{
  $('meterClampPhaseLabel').textContent=$('meterClampPhase').value+' · UN SOLO CONDUCTOR';
- $('meterDisplay').textContent='---.-';$('meterUnit').textContent='Fase seleccionada';
- $('meterStatus').textContent='Pinza configurada en '+$('meterClampPhase').value+'. Pulsa Realizar medición.';
+ meterMeasure();
 });
 $('meterImbalance').addEventListener('input',()=>{
  $('meterImbalanceOut').textContent=$('meterImbalance').value+' %';
  meterUpdateImbalanceAnalysis();
- $('meterDisplay').textContent='---.-';$('meterUnit').textContent='Desequilibrio actualizado';
- $('meterStatus').textContent='Desequilibrio simulado en las fases. Pulsa Realizar medición para actualizar la lectura.';
+ meterMeasure();
 });
 $('meterDialSvg').addEventListener('click',e=>{
  const svg=$('meterDialSvg'),rect=svg.getBoundingClientRect();
@@ -788,6 +789,8 @@ $('meterDialSvg').addEventListener('keydown',e=>{
 });
 meterRefreshModeUI();
 meterSyncTerminals();meterRefreshMotorTopology();
+meterMeasure();
+window.setInterval(meterMeasure,500);
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
 const diagnosticCases=[
 {level:'Básico',symptom:'El motor no arranca. Al pulsar Marcha, KM1 no se energiza.',measurements:['QF1: salida sin tensión en una fase.','S0 NC: continuidad correcta.','RT1 95-96: cerrado.','Bobina KM1: resistencia dentro de rango.'],options:['QF1 abierto o disparado','Pulsador S0 abierto','Bobina KM1 interrumpida'],answer:0,solution:'QF1 está abierto/disparado: no entrega alimentación al circuito. Verifica la causa de la apertura y la protección antes de reponerlo.'},
