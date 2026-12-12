@@ -298,8 +298,12 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <section id="view-meter" class="mode-view hidden"><section class="panel" style="margin-top:18px" id="multimeterLab">
 <h2>Multímetro digital virtual</h2><p class="sub">Etapa 2: mide tensión entre dos terminales y continuidad/resistencia con el circuito desenergizado. Modelo educativo simplificado.</p>
 <div class="bottom" style="margin-top:0">
- <div class="metric"><span>Selector de función</span><select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select>
- <label class="meter-label">Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
+ <div class="metric"><span>Configuración de red</span>
+  <label class="meter-label">Tensión nominal entre fases<select id="meterSupply" class="meter-select"><option value="440">440/254 V</option><option value="380">380/220 V</option><option value="220">220/127 V</option></select></label>
+  <label class="meter-label">Topología de alimentación<select id="meterTopology" class="meter-select"><option value="wye">Estrella (Y) · neutro disponible</option><option value="delta">Delta (Δ) · sin neutro</option></select></label>
+  <div id="meterNetworkInfo" class="feedback" style="margin-top:9px">Red 440/254 V · Estrella con neutro disponible.</div>
+  <span style="display:block;margin-top:14px">Selector de función</span><select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select>
+ <label class="meter-label">Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
  <label class="meter-label">Punta roja · V / Ω<select id="meterRed" class="meter-select"><option value="L2">L2 · Entrada</option><option value="L1">L1 · Entrada</option><option value="L3">L3 · Entrada</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
  <label class="meter-label" style="display:flex;gap:8px;align-items:flex-start"><input id="meterIsolated" type="checkbox" style="margin-top:3px"> Confirmo que QF1 está abierto, el circuito está aislado y se verificó ausencia de tensión (condición didáctica).</label>
  <div class="meter-probes"><button type="button" class="probe probe-black" draggable="true" data-probe="black">Punta negra · arrastrar</button><button type="button" class="probe probe-red" draggable="true" data-probe="red">Punta roja · arrastrar</button></div>
@@ -428,7 +432,7 @@ $('fault').type='button';$('fault').addEventListener('click',()=>{
 ['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
 update();
 // Etapa 1: selectores y puntas visuales conectadas a terminales del esquema.
-const meterTerminalNames={L1:'L1 · Entrada',L2:'L2 · Entrada',L3:'L3 · Entrada',QF1_T1:'QF1 · Salida T1',KM1_T1:'KM1 · Salida T1',RT1_T1:'RT1 · Salida T1',M_U1:'Motor · U1',A1:'Bobina · A1',A2:'Bobina · A2',RT1_95:'RT1 · 95',RT1_96:'RT1 · 96',KM1_13:'KM1 · 13',KM1_14:'KM1 · 14'};
+const meterTerminalNames={L1:'L1 · Entrada',L2:'L2 · Entrada',L3:'L3 · Entrada',N:'N · Neutro',QF1_T1:'QF1 · Salida T1',KM1_T1:'KM1 · Salida T1',RT1_T1:'RT1 · Salida T1',M_U1:'Motor · U1',A1:'Bobina · A1',A2:'Bobina · A2',RT1_95:'RT1 · 95',RT1_96:'RT1 · 96',KM1_13:'KM1 · 13',KM1_14:'KM1 · 14'};
 let activeMeterProbe='red';
 function meterSyncTerminals(){const black=$('meterBlack').value,red=$('meterRed').value;document.querySelectorAll('.meter-terminal').forEach(n=>{n.classList.toggle('black-selected',n.dataset.terminal===black);n.classList.toggle('red-selected',n.dataset.terminal===red)});$('meterConnectionStatus').textContent='Negra: '+meterTerminalNames[black]+' · Roja: '+meterTerminalNames[red]}
 function meterSetTerminal(probe,terminal){$(probe==='black'?'meterBlack':'meterRed').value=terminal;meterSyncTerminals();$('meterStatus').textContent='Punta '+(probe==='black'?'negra':'roja')+' conectada a '+meterTerminalNames[terminal]+'.'}
@@ -437,15 +441,24 @@ document.querySelectorAll('.probe').forEach(btn=>{btn.addEventListener('click',(
 document.querySelectorAll('.meter-terminal').forEach(n=>{n.addEventListener('click',()=>meterSetTerminal(activeMeterProbe,n.dataset.terminal));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();meterSetTerminal(activeMeterProbe,n.dataset.terminal)}});n.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';n.classList.add('drop-target')});n.addEventListener('dragleave',()=>n.classList.remove('drop-target'));n.addEventListener('drop',e=>{e.preventDefault();n.classList.remove('drop-target');meterSetTerminal(e.dataTransfer.getData('text/plain')||activeMeterProbe,n.dataset.terminal)})});
 // Etapa 2: modelo de medición entre dos terminales seleccionados.
 const meterPhaseAngles={L1:0,L2:-120,L3:120};
-function meterPhasor(phase){const v=+$('voltage').value/Math.sqrt(3),a=meterPhaseAngles[phase]*Math.PI/180;return {re:v*Math.cos(a),im:v*Math.sin(a)}}
+function meterLineVoltage(){return +$('meterSupply').value}
+function meterPhasor(phase){const v=meterLineVoltage()/Math.sqrt(3),a=meterPhaseAngles[phase]*Math.PI/180;return {re:v*Math.cos(a),im:v*Math.sin(a)}}
 function meterTerminalPotential(id){
- const phase=id==='L1'||id==='QF1_T1'?'L1':id==='L2'?'L2':id==='L3'?'L3':null;
+ if(id==='N')return {re:0,im:0};
+ const phase=id==='L1'?'L1':id==='L2'?'L2':id==='L3'?'L3':null;
  if(phase)return meterPhasor(phase);
- if(id==='KM1_T1'||id==='RT1_T1'||id==='M_U1')return running&&!tripped?meterPhasor('L1'):{re:0,im:0};
- if(id==='A1')return running?{re:+$('voltage').value/Math.sqrt(3),im:0}:{re:0,im:0};
+ if(id==='QF1_T1')return qfClosed?meterPhasor('L1'):{re:0,im:0};
+ if(id==='KM1_T1'||id==='RT1_T1'||id==='M_U1')return running&&!tripped&&qfClosed?meterPhasor('L1'):{re:0,im:0};
+ if(id==='A1')return running&&qfClosed?meterPhasor('L1'):{re:0,im:0};
  return {re:0,im:0};
 }
 function meterVoltage(a,b){const p=meterTerminalPotential(a),q=meterTerminalPotential(b);return Math.hypot(p.re-q.re,p.im-q.im)}
+function meterRefreshNetwork(){
+ const topology=$('meterTopology').value,supply=meterLineVoltage(),neutral=topology==='wye';
+ $('meterNetworkInfo').textContent='Red '+supply+'/'+Math.round(supply/Math.sqrt(3))+' V · '+(neutral?'Estrella con neutro disponible.':'Delta sin neutro convencional: medición L-N no disponible.');
+ ['meterBlack','meterRed'].forEach(id=>{const select=$(id),n=select.querySelector('option[value="N"]');n.disabled=!neutral;if(!neutral&&select.value==='N')select.value='L1'});
+ meterSyncTerminals();$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Configuración actualizada';$('meterStatus').textContent='Red configurada. Selecciona los terminales y pulsa Medir.';
+}
 function meterResistance(a,b){
  const pair=[a,b].sort().join('|');
  if(pair==='RT1_95|RT1_96')return tripped?Infinity:0.2;
@@ -459,15 +472,17 @@ function meterMeasure(){
  if(black===red){$('meterDisplay').textContent='0.00';$('meterUnit').textContent=mode==='vac'?'V AC':'Ω';$('meterStatus').textContent='Ambas puntas están en el mismo terminal: lectura diferencial nula.';return}
  if(mode==='current'){$('meterDisplay').textContent='---';$('meterUnit').textContent='A AC';$('meterStatus').textContent='La pinza amperimétrica se implementará en una etapa posterior; la corriente no se mide entre dos puntas.';return}
  if(mode==='vac'){
+  if((black==='N'||red==='N')&&$('meterTopology').value!=='wye'){$('meterDisplay').textContent='OL';$('meterUnit').textContent='V AC RMS';$('meterStatus').textContent='Medición L-N no disponible: la configuración delta no dispone de neutro convencional.';return}
+  if(!qfClosed&&['QF1_T1','KM1_T1','RT1_T1','M_U1'].some(t=>black===t||red===t)){$('meterDisplay').textContent='0.0';$('meterUnit').textContent='V AC RMS';$('meterStatus').textContent='QF1 abierto: el circuito aguas abajo está sin alimentación en el modelo.';return}
   const value=meterVoltage(black,red);$('meterDisplay').textContent=value.toFixed(1);$('meterUnit').textContent='V AC RMS';
-  $('meterStatus').textContent='Diferencia de potencial calculada entre '+meterTerminalNames[black]+' y '+meterTerminalNames[red]+'. Modelo fasorial educativo y simplificado.';
+  $('meterStatus').textContent='Diferencia de potencial entre '+meterTerminalNames[black]+' y '+meterTerminalNames[red]+'. Red '+meterLineVoltage()+' V L-L, '+$('meterTopology').selectedOptions[0].text+'. Modelo fasorial educativo.';
   return;
  }
  if(running||!$('meterIsolated').checked){$('meterDisplay').textContent='---';$('meterUnit').textContent='Ω';$('meterStatus').textContent=running?'Medición bloqueada: el motor está en marcha. Detén la simulación antes de medir resistencia o continuidad.':'Medición bloqueada: confirma apertura de QF1, aislamiento y verificación de ausencia de tensión.';return}
  const resistance=meterResistance(black,red);$('meterDisplay').textContent=Number.isFinite(resistance)?resistance.toFixed(2):'OL';$('meterUnit').textContent='Ω';
  $('meterStatus').textContent=Number.isFinite(resistance)?'Trayecto cerrado en el modelo: resistencia didáctica.':'No existe un trayecto cerrado modelado entre estos terminales.';
 }
-$('meterMeasure').addEventListener('click',meterMeasure);
+$('meterMeasure').addEventListener('click',meterMeasure);$('meterSupply').addEventListener('change',meterRefreshNetwork);$('meterTopology').addEventListener('change',meterRefreshNetwork);meterRefreshNetwork();
 $('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona terminales y pulsa Medir';$('meterStatus').textContent='Función seleccionada: '+$('meterMode').selectedOptions[0].text+'.';});
 meterSyncTerminals();
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
