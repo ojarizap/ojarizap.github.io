@@ -107,18 +107,19 @@
       font-weight: 700;
     }
 
-    .app-footer {
+    .app-footer.app-footer {
       margin-top: 22px;
-      padding: 14px 16px;
+      padding: 22px 16px;
       border-top: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       text-align: center;
       font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
     }
-
-    .app-footer strong {
-      color: var(--text-primary);
-    }
+    .app-footer strong { color: var(--text-primary); font-size: 0.84rem; }
 
     /* Selector de modo */
     .mode-nav {
@@ -1058,8 +1059,9 @@
   </div>
 
   <footer class="app-footer">
-    Simulador educativo de electrónica · Desarrollado por <strong>Omar Ariza</strong> · 2026
-  </footer>
+  <strong>© 2026 Omar Ariza | Tecnología e Ingeniería</strong>
+  <span>Construir para aprender y aprender para construir.</span>
+</footer>
 
   <script>
     /**
