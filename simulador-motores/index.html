@@ -204,6 +204,46 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 #view-learn .learn-detail .learn-caution{color:#fde68a;background:rgba(251,191,36,.08);padding:8px;border-radius:7px}
 @media(max-width:900px){#view-learn .learn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#view-learn .learn-grid{grid-template-columns:1fr}#view-learn .learn-component summary img{height:150px}}
+
+/* Multímetro virtual: consola compacta e instrumento visual */
+.meter-shell{overflow:hidden}
+.meter-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.meter-heading h2{margin-bottom:5px}
+.meter-model-tag{font-size:10px;letter-spacing:1.2px;color:#7dd3fc;border:1px solid rgba(56,189,248,.35);border-radius:7px;padding:7px 9px;white-space:nowrap}
+.meter-console{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(290px,.92fr);gap:14px;align-items:stretch}
+.meter-controls,.meter-instrument-wrap{min-width:0;border:1px solid rgba(100,116,139,.28);border-radius:14px;padding:15px;background:rgba(15,23,42,.56)}
+.meter-section-title{font-size:11px;letter-spacing:1.1px;font-weight:800;color:#7dd3fc;margin:2px 0 10px}
+.meter-section-title:not(:first-child){margin-top:16px;padding-top:13px;border-top:1px solid rgba(148,163,184,.13)}
+.meter-supply{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border-radius:9px;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.17);font-size:11px;color:#94a3b8}
+.meter-supply strong{font-size:15px;color:#e2e8f0;letter-spacing:.2px}
+.meter-label{display:block;font-size:12px;color:#cbd5e1;margin-top:10px}
+.meter-select{width:100%;min-width:0;margin-top:5px;padding:9px 10px;border-radius:8px;background:#0b1426;color:#e2e8f0;border:1px solid rgba(100,116,139,.45);font-size:12px}
+.meter-probe-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.probe-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.probe-dot.black{background:#94a3b8}.probe-dot.red{background:#f87171}
+.meter-controls #meterIsolated{accent-color:#38bdf8}
+.meter-controls #meterConnectionStatus{font-size:11px;padding:8px 10px;margin-top:10px}
+.meter-measure-btn{width:100%;margin-top:12px;min-height:43px;font-weight:800}
+.meter-instrument-wrap{display:flex;flex-direction:column;justify-content:center;gap:10px;background:linear-gradient(145deg,rgba(30,41,59,.8),rgba(9,16,31,.96))}
+.meter-instrument{width:min(100%,370px);margin:0 auto;padding:17px 17px 12px;border-radius:25px;background:linear-gradient(145deg,#334155 0%,#1e293b 48%,#0f172a 100%);border:1px solid #64748b;box-shadow:inset 0 2px 4px rgba(255,255,255,.12),0 14px 28px rgba(0,0,0,.32)}
+.meter-brand{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#e2e8f0;font-size:12px;font-weight:900;letter-spacing:1.1px;margin-bottom:12px}
+.meter-brand small{font-size:8px;color:#94a3b8;letter-spacing:.8px;text-align:right}
+.meter-lcd{background:linear-gradient(180deg,#c9d7c5,#a8bea9);border:5px solid #0b1220;border-radius:9px;padding:9px 12px 10px;color:#102019;box-shadow:inset 0 2px 8px rgba(0,0,0,.18);min-height:116px;display:flex;flex-direction:column}
+.lcd-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:900;color:#34483b;letter-spacing:.5px}
+.lcd-battery{letter-spacing:2px}
+.meter-lcd #meterDisplay{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(36px,5vw,53px);line-height:1.05;text-align:right;color:#14251b;letter-spacing:1px;margin:9px 0 5px;font-weight:800;overflow-wrap:anywhere}
+.meter-lcd #meterUnit{font-size:10px;font-weight:800;color:#34483b}
+.meter-reading-status{font-size:9px;color:#405344;min-height:12px}
+.meter-dial-area{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 2px 2px}
+.meter-dial svg{display:block;width:100%;max-width:220px;margin:auto}
+.meter-jacks{display:flex;gap:12px;align-items:center;padding:8px 5px}
+.jack{display:flex;flex-direction:column;align-items:center;gap:4px;color:#cbd5e1;font-size:10px}
+.jack small{font-size:8px;color:#94a3b8;letter-spacing:.6px}
+.jack-hole{width:22px;height:22px;border-radius:50%;display:block;border:5px solid #0b1220;box-shadow:inset 0 0 0 2px #64748b}
+.jack-hole.black{background:#111827}.jack-hole.red{background:#dc2626}
+.meter-foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(148,163,184,.18);padding-top:9px;color:#94a3b8;font-size:7px;letter-spacing:.7px}
+.meter-caption{text-align:center;font-size:10px;color:#94a3b8;margin:0}
+@media(max-width:760px){.meter-console{grid-template-columns:1fr}.meter-instrument-wrap{order:-1}.meter-heading{flex-direction:column}.meter-model-tag{align-self:flex-start}}
+@media(max-width:430px){.meter-probe-grid{grid-template-columns:1fr}.meter-instrument{padding:13px}.meter-jacks{gap:7px}.meter-foot{font-size:6px}}
 </style>
 </head>
 <body>
@@ -352,20 +392,58 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <section class="panel"><h2>Registro de eventos</h2><p class="sub">Historial de acciones de la simulación</p><div id="log" class="log" aria-live="polite">[Sistema] Laboratorio inicializado. Motor detenido.</div></section>
 
 </section>
-<section id="view-meter" class="mode-view hidden"><section class="panel" style="margin-top:18px" id="multimeterLab">
-<h2>Multímetro digital virtual</h2><p class="sub">Etapa 2: mide tensión entre dos terminales y continuidad/resistencia con el circuito desenergizado. Modelo educativo simplificado.</p>
-<div class="bottom" style="margin-top:0">
- <div class="metric"><span>Configuración de red</span>
-  <div class="meter-label">Alimentación vinculada al simulador<div id="meterSupplyReadout" class="meter-select" aria-live="polite">400 V L-L · 231 V L-N · 60 Hz</div></div>
-  <label class="meter-label">Topología de alimentación<select id="meterTopology" class="meter-select"><option value="wye">Estrella (Y) · neutro disponible</option><option value="delta">Delta (Δ) · sin neutro</option></select></label>
-  <div id="meterNetworkInfo" class="feedback" style="margin-top:9px">Red 440/254 V · Estrella con neutro disponible.</div>
-  <span style="display:block;margin-top:14px">Selector de función</span><select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select>
- <label class="meter-label">Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
- <label class="meter-label">Punta roja · V / Ω<select id="meterRed" class="meter-select"><option value="L2">L2 · Entrada</option><option value="L1">L1 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
- <label class="meter-label" style="display:flex;gap:8px;align-items:flex-start"><input id="meterIsolated" type="checkbox" style="margin-top:3px"> Para medir Ω/continuidad: confirma QF1 abierto, circuito aislado y ausencia de tensión verificada (condición didáctica).</label>
- <p class="sub" style="margin:10px 0 0">Selecciona los terminales desde los selectores de punta negra y roja.</p><div id="meterConnectionStatus" class="feedback" aria-live="polite">Negra: L1 · Roja: L2</div><button class="btn" type="button" id="meterMeasure" style="margin-top:12px">Medir</button></div>
- <div class="metric"><span>Display del instrumento</span><strong id="meterDisplay" style="display:block;font-size:30px;margin:14px 0;color:#38bdf8">---.-</strong><span id="meterUnit">Preparado para medir</span><div id="meterStatus" class="feedback" style="margin-top:12px">Conecta las puntas a dos terminales.</div></div>
-</div><div class="note" style="margin-top:12px"><strong>Alcance:</strong> modelo educativo de medición fasorial para redes trifásicas. Las lecturas no sustituyen mediciones de campo.</div></section>
+<section id="view-meter" class="mode-view hidden">
+ <section class="panel meter-shell" style="margin-top:18px" id="multimeterLab">
+  <div class="meter-heading"><div><h2>Multímetro digital virtual</h2><p class="sub">Selecciona la función y los puntos de prueba. Observa la lectura en el instrumento.</p></div><span class="meter-model-tag">INSTRUMENTO · VIRTUAL</span></div>
+  <div class="meter-console">
+   <div class="meter-controls">
+    <div class="meter-section-title">01 · Configuración de red</div>
+    <div class="meter-supply"><span>Alimentación vinculada al simulador</span><strong id="meterSupplyReadout">400 V L-L · 231 V L-N · 60 Hz</strong></div>
+    <label class="meter-label">Topología de alimentación<select id="meterTopology" class="meter-select"><option value="wye">Estrella (Y) · neutro disponible</option><option value="delta">Delta (Δ) · sin neutro</option></select></label>
+    <div id="meterNetworkInfo" class="feedback" style="margin-top:7px">Red 400/231 V · Estrella con neutro disponible.</div>
+    <div class="meter-section-title">02 · Ajustes de medición</div>
+    <label class="meter-label">Selector de función<select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select></label>
+    <div class="meter-probe-grid">
+     <label class="meter-label"><span class="probe-dot black"></span> Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
+     <label class="meter-label"><span class="probe-dot red"></span> Punta roja · V / Ω<select id="meterRed" class="meter-select"><option value="L2">L2 · Entrada</option><option value="L1">L1 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
+    </div>
+    <label class="meter-label" style="display:flex;gap:8px;align-items:flex-start"><input id="meterIsolated" type="checkbox" style="margin-top:3px"> Para medir Ω/continuidad: confirma QF1 abierto, circuito aislado y ausencia de tensión verificada (condición didáctica).</label>
+    <div id="meterConnectionStatus" class="feedback" aria-live="polite">Negra: L1 · Roja: L2</div>
+    <button class="btn meter-measure-btn" type="button" id="meterMeasure">⏵ Realizar medición</button>
+   </div>
+   <div class="meter-instrument-wrap">
+    <div class="meter-instrument">
+     <div class="meter-brand"><span>OMAR ARIZA</span><small>DIGITAL MULTIMETER · DOL LAB</small></div>
+     <div class="meter-lcd">
+      <div class="lcd-top"><span id="meterUnit">V~ · Preparado</span><span class="lcd-battery">▰ ▰ ▰</span></div>
+      <strong id="meterDisplay">---.-</strong>
+      <div id="meterStatus" class="meter-reading-status">Selecciona terminales y pulsa medir.</div>
+     </div>
+     <div class="meter-dial-area">
+      <div class="meter-dial">
+       <svg viewBox="0 0 220 170" role="img" aria-label="Selector giratorio ilustrativo del multímetro">
+        <path d="M35 135 A75 75 0 0 1 185 135" fill="none" stroke="#475569" stroke-width="15" stroke-linecap="round"/>
+        <path d="M42 128 A68 68 0 0 1 178 128" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="3 7"/>
+        <g fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle"><text x="48" y="92">V~</text><text x="82" y="53">Ω</text><text x="137" y="53">V⎓</text><text x="173" y="92">A~</text></g>
+        <circle cx="110" cy="112" r="35" fill="#263449" stroke="#64748b" stroke-width="4"/>
+        <circle cx="110" cy="112" r="25" fill="#111827" stroke="#334155" stroke-width="2"/>
+        <path d="M110 112 L132 77" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="110" cy="112" r="7" fill="#94a3b8"/>
+        <text x="110" y="164" fill="#94a3b8" font-size="8" text-anchor="middle" letter-spacing="1.5">FUNCTION SELECT</text>
+       </svg>
+      </div>
+      <div class="meter-jacks">
+       <div class="jack"><span class="jack-hole black"></span><b>COM</b><small>NEGRO</small></div>
+       <div class="jack"><span class="jack-hole red"></span><b>V · Ω</b><small>ROJO</small></div>
+      </div>
+     </div>
+     <div class="meter-foot"><span>CAT III · SIMULACIÓN EDUCATIVA</span><span>NO ES EQUIPO DE MEDIDA REAL</span></div>
+    </div>
+    <p class="meter-caption">Diseño ilustrativo. Las lecturas corresponden al modelo eléctrico simplificado del laboratorio.</p>
+   </div>
+  </div>
+  <div class="note" style="margin-top:12px"><strong>Seguridad:</strong> Ω/continuidad solo se habilita con el circuito desenergizado, aislado y con ausencia de tensión verificada. Las lecturas no sustituyen mediciones de campo.</div>
+ </section>
 </section>
 <section id="view-diagnosis" class="mode-view hidden"><section class="panel" style="margin-top:18px" id="diagnosticLab">
 <h2>Práctica de diagnóstico de averías</h2>
