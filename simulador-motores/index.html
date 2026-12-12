@@ -418,6 +418,11 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
      <label class="meter-label">Conductor que abraza la pinza<select id="meterClampPhase" class="meter-select"><option value="L1">L1 · Fase 1</option><option value="L2">L2 · Fase 2</option><option value="L3">L3 · Fase 3</option></select></label>
      <label class="meter-label">Desequilibrio simulado: <strong id="meterImbalanceOut">0 %</strong><input id="meterImbalance" type="range" min="0" max="20" step="1" value="0" class="meter-select" style="padding:0;accent-color:#38bdf8"></label>
      <div class="feedback" style="margin-top:6px">Modelo didáctico: L1 aumenta, L2 permanece en el valor base y L3 disminuye según el porcentaje seleccionado.</div>
+     <div id="meterImbalanceResult" class="feedback" style="margin-top:8px;border:1px solid rgba(56,189,248,.25);padding:9px;border-radius:9px">
+      <strong>Analizador de desequilibrio</strong>
+      <div id="meterPhaseCurrents">L1: — A · L2: — A · L3: — A</div>
+      <div id="meterImbalanceValue">Desequilibrio calculado: —</div>
+     </div>
      <div class="clamp-visual" aria-label="Pinza amperimétrica abrazando un solo conductor">
       <svg viewBox="0 0 300 126" role="img" aria-label="Pinza abierta alrededor de un único conductor de fase">
        <path d="M105 94 C52 80 43 24 91 12 C119 5 141 20 150 43" fill="none" stroke="#38bdf8" stroke-width="13" stroke-linecap="round"/>
@@ -693,14 +698,28 @@ function meterResistance(a,b){
  if(a===b)return 0;
  return Infinity;
 }
+function meterPhaseCurrentValues(){
+ const base=current(),d=+$('meterImbalance').value/100;
+ return {L1:base*(1+d),L2:base,L3:base*(1-d)};
+}
+function meterUpdateImbalanceAnalysis(){
+ const energized=running&&qfClosed&&!tripped&&!emergencyLatched;
+ const values=meterPhaseCurrentValues();
+ const currents=energized?[values.L1,values.L2,values.L3]:[0,0,0];
+ const average=currents.reduce((sum,value)=>sum+value,0)/3;
+ const deviation=average>0?Math.max(...currents.map(value=>Math.abs(value-average))):null;
+ const percent=deviation===null?null:deviation/average*100;
+ $('meterPhaseCurrents').textContent='L1: '+currents[0].toFixed(1)+' A · L2: '+currents[1].toFixed(1)+' A · L3: '+currents[2].toFixed(1)+' A';
+ $('meterImbalanceValue').textContent=percent===null?'Desequilibrio calculado: no disponible (motor sin corriente).':'Promedio: '+average.toFixed(2)+' A · Desequilibrio: '+percent.toFixed(1)+' %';
+}
 function meterMeasure(){
  const mode=$('meterMode').value,black=$('meterBlack').value,red=$('meterRed').value;
  if(mode==='current'){
   const phase=$('meterClampPhase').value;
-  const imbalance=+$('meterImbalance').value/100;
-  const phaseFactor=phase==='L1'?1+imbalance:phase==='L3'?1-imbalance:1;
+  const phaseValues=meterPhaseCurrentValues();
   const energized=running&&qfClosed&&!tripped&&!emergencyLatched;
-  const value=energized?current()*phaseFactor:0;
+  const value=energized?phaseValues[phase]:0;
+  meterUpdateImbalanceAnalysis();
   $('meterDisplay').textContent=value.toFixed(1);
   $('meterUnit').textContent='A AC RMS · '+phase;
   $('meterStatus').textContent=energized
@@ -748,6 +767,7 @@ $('meterClampPhase').addEventListener('change',()=>{
 });
 $('meterImbalance').addEventListener('input',()=>{
  $('meterImbalanceOut').textContent=$('meterImbalance').value+' %';
+ meterUpdateImbalanceAnalysis();
  $('meterDisplay').textContent='---.-';$('meterUnit').textContent='Desequilibrio actualizado';
  $('meterStatus').textContent='Desequilibrio simulado en las fases. Pulsa Realizar medición para actualizar la lectura.';
 });
