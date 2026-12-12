@@ -416,6 +416,8 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
     </div>
     <div id="meterClampControls" class="clamp-controls" style="display:none">
      <label class="meter-label">Conductor que abraza la pinza<select id="meterClampPhase" class="meter-select"><option value="L1">L1 · Fase 1</option><option value="L2">L2 · Fase 2</option><option value="L3">L3 · Fase 3</option></select></label>
+     <label class="meter-label">Desequilibrio simulado: <strong id="meterImbalanceOut">0 %</strong><input id="meterImbalance" type="range" min="0" max="20" step="1" value="0" class="meter-select" style="padding:0;accent-color:#38bdf8"></label>
+     <div class="feedback" style="margin-top:6px">Modelo didáctico: L1 aumenta, L2 permanece en el valor base y L3 disminuye según el porcentaje seleccionado.</div>
      <div class="clamp-visual" aria-label="Pinza amperimétrica abrazando un solo conductor">
       <svg viewBox="0 0 300 126" role="img" aria-label="Pinza abierta alrededor de un único conductor de fase">
        <path d="M105 94 C52 80 43 24 91 12 C119 5 141 20 150 43" fill="none" stroke="#38bdf8" stroke-width="13" stroke-linecap="round"/>
@@ -695,12 +697,14 @@ function meterMeasure(){
  const mode=$('meterMode').value,black=$('meterBlack').value,red=$('meterRed').value;
  if(mode==='current'){
   const phase=$('meterClampPhase').value;
+  const imbalance=+$('meterImbalance').value/100;
+  const phaseFactor=phase==='L1'?1+imbalance:phase==='L3'?1-imbalance:1;
   const energized=running&&qfClosed&&!tripped&&!emergencyLatched;
-  const value=energized?current():0;
+  const value=energized?current()*phaseFactor:0;
   $('meterDisplay').textContent=value.toFixed(1);
   $('meterUnit').textContent='A AC RMS · '+phase;
   $('meterStatus').textContent=energized
-   ?'Pinza abrazando únicamente '+phase+'. Corriente estimada de fase en un sistema equilibrado. Modelo educativo.'
+   ?'Pinza en '+phase+'. Desequilibrio didáctico: '+$('meterImbalance').value+' %. Corriente calculada por fase; no representa un modelo de falla física.'
    :'Sin corriente: motor detenido, QF1 abierto o protección/parada activada.';
   return;
  }
@@ -741,6 +745,11 @@ $('meterClampPhase').addEventListener('change',()=>{
  $('meterClampPhaseLabel').textContent=$('meterClampPhase').value+' · UN SOLO CONDUCTOR';
  $('meterDisplay').textContent='---.-';$('meterUnit').textContent='Fase seleccionada';
  $('meterStatus').textContent='Pinza configurada en '+$('meterClampPhase').value+'. Pulsa Realizar medición.';
+});
+$('meterImbalance').addEventListener('input',()=>{
+ $('meterImbalanceOut').textContent=$('meterImbalance').value+' %';
+ $('meterDisplay').textContent='---.-';$('meterUnit').textContent='Desequilibrio actualizado';
+ $('meterStatus').textContent='Desequilibrio simulado en las fases. Pulsa Realizar medición para actualizar la lectura.';
 });
 $('meterDialSvg').addEventListener('click',e=>{
  const svg=$('meterDialSvg'),rect=svg.getBoundingClientRect();
