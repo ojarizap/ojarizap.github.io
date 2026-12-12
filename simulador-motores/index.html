@@ -219,6 +219,11 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 .meter-label{display:block;font-size:12px;color:#cbd5e1;margin-top:10px}
 .meter-select{width:100%;min-width:0;margin-top:5px;padding:9px 10px;border-radius:8px;background:#0b1426;color:#e2e8f0;border:1px solid rgba(100,116,139,.45);font-size:12px}
 .meter-probe-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clamp-controls{margin-top:8px;padding:10px;border:1px solid rgba(56,189,248,.25);border-radius:12px;background:rgba(15,23,42,.5)}
+.clamp-visual{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px;text-align:center}
+.clamp-visual svg{width:min(100%,270px);height:auto}
+.clamp-visual span{font-size:10px;line-height:1.4;color:#94a3b8}
+
 .probe-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.probe-dot.black{background:#94a3b8}.probe-dot.red{background:#f87171}
 .meter-controls #meterIsolated{accent-color:#38bdf8}
 .meter-controls #meterConnectionStatus{font-size:11px;padding:8px 10px;margin-top:10px}
@@ -409,12 +414,26 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
      <label class="meter-label"><span class="probe-dot black"></span> Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1" selected>L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="M_V1">Motor · V1</option><option value="M_W1">Motor · W1</option><option value="M_U2">Motor · U2</option><option value="M_V2">Motor · V2</option><option value="M_W2">Motor · W2</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
      <label class="meter-label"><span class="probe-dot red"></span> Punta roja · V / Ω<select id="meterRed" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2" selected>L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="M_V1">Motor · V1</option><option value="M_W1">Motor · W1</option><option value="M_U2">Motor · U2</option><option value="M_V2">Motor · V2</option><option value="M_W2">Motor · W2</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
     </div>
+    <div id="meterClampControls" class="clamp-controls" style="display:none">
+     <label class="meter-label">Conductor que abraza la pinza<select id="meterClampPhase" class="meter-select"><option value="L1">L1 · Fase 1</option><option value="L2">L2 · Fase 2</option><option value="L3">L3 · Fase 3</option></select></label>
+     <div class="clamp-visual" aria-label="Pinza amperimétrica abrazando un solo conductor">
+      <svg viewBox="0 0 300 126" role="img" aria-label="Pinza abierta alrededor de un único conductor de fase">
+       <path d="M105 94 C52 80 43 24 91 12 C119 5 141 20 150 43" fill="none" stroke="#38bdf8" stroke-width="13" stroke-linecap="round"/>
+       <path d="M195 94 C248 80 257 24 209 12 C181 5 159 20 150 43" fill="none" stroke="#38bdf8" stroke-width="13" stroke-linecap="round"/>
+       <path d="M105 94 L130 103 L150 90 L170 103 L195 94" fill="none" stroke="#64748b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+       <path d="M150 0 V62" stroke="#fbbf24" stroke-width="9" stroke-linecap="round"/>
+       <path d="M150 0 V62" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+       <text id="meterClampPhaseLabel" x="150" y="121" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">L1 · UN SOLO CONDUCTOR</text>
+      </svg>
+      <span>La pinza debe rodear una sola fase, nunca el cable multipolar completo.</span>
+     </div>
+    </div>
     <label id="meterIsolationLabel" class="meter-label" style="display:none;gap:8px;align-items:flex-start"><input id="meterIsolated" type="checkbox" style="margin-top:3px"> Para medir Ω/continuidad: confirma QF1 abierto, circuito aislado y ausencia de tensión verificada (condición didáctica).</label>
     <div id="meterConnectionStatus" class="feedback" aria-live="polite">Negra: L1 · Roja: L2</div>
     <button class="btn meter-measure-btn" type="button" id="meterMeasure">⏵ Realizar medición</button>
    </div>
    <div class="meter-instrument-wrap">
-    <div class="meter-instrument">
+    <div class="meter-instrument" id="meterInstrument">
      <div class="meter-brand"><span>OMAR ARIZA</span><small>DIGITAL MULTIMETER · DOL LAB</small></div>
      <div class="meter-lcd">
       <div class="lcd-top"><span id="meterUnit">V~ · Preparado</span><span class="lcd-battery">▰ ▰ ▰</span></div>
@@ -674,8 +693,18 @@ function meterResistance(a,b){
 }
 function meterMeasure(){
  const mode=$('meterMode').value,black=$('meterBlack').value,red=$('meterRed').value;
+ if(mode==='current'){
+  const phase=$('meterClampPhase').value;
+  const energized=running&&qfClosed&&!tripped&&!emergencyLatched;
+  const value=energized?current():0;
+  $('meterDisplay').textContent=value.toFixed(1);
+  $('meterUnit').textContent='A AC RMS · '+phase;
+  $('meterStatus').textContent=energized
+   ?'Pinza abrazando únicamente '+phase+'. Corriente estimada de fase en un sistema equilibrado. Modelo educativo.'
+   :'Sin corriente: motor detenido, QF1 abierto o protección/parada activada.';
+  return;
+ }
  if(black===red){$('meterDisplay').textContent='0.00';$('meterUnit').textContent=mode==='vac'?'V AC':'Ω';$('meterStatus').textContent='Ambas puntas están en el mismo terminal: lectura diferencial nula.';return}
- if(mode==='current'){$('meterDisplay').textContent='---';$('meterUnit').textContent='A AC';$('meterStatus').textContent='La pinza amperimétrica se implementará en una etapa posterior; la corriente no se mide entre dos puntas.';return}
  if(mode==='vac'){
   if((black==='N'||red==='N')&&$('meterTopology').value!=='wye'){$('meterDisplay').textContent='OL';$('meterUnit').textContent='V AC RMS';$('meterStatus').textContent='Medición L-N no disponible: la configuración delta no dispone de neutro convencional.';return}
   if(!qfClosed&&['QF1_T1','KM1_T1','RT1_T1','M_U1','M_V1','M_W1','M_U2','M_V2','M_W2'].some(t=>black===t||red===t)){$('meterDisplay').textContent='0.0';$('meterUnit').textContent='V AC RMS';$('meterStatus').textContent='QF1 abierto: el circuito aguas abajo está sin alimentación en el modelo.';return}
@@ -694,12 +723,24 @@ function meterDialSync(){
  $('meterDialSvg').setAttribute('aria-valuenow',values[mode]);
  $('meterDialSvg').setAttribute('aria-valuetext',$('meterMode').selectedOptions[0].text);
 }
-$('meterMode').addEventListener('change',()=>{
- const ohms=$('meterMode').value==='continuity';
+function meterRefreshModeUI(){
+ const mode=$('meterMode').value,ohms=mode==='continuity',clamp=mode==='current';
  $('meterIsolationLabel').style.display=ohms?'flex':'none';
- $('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona terminales y pulsa Medir';
- $('meterStatus').textContent=ohms?'Ω/continuidad requiere motor detenido, QF1 abierto, circuito aislado y ausencia de tensión verificada.':'Función seleccionada: '+$('meterMode').selectedOptions[0].text+'. La condición de aislamiento no aplica a V~.';
+ $('meterClampControls').style.display=clamp?'block':'none';
+ document.querySelector('#multimeterLab .meter-probe-grid').style.display=clamp?'none':'grid';
+ $('meterConnectionStatus').style.display=clamp?'none':'block';
+ document.querySelector('#multimeterLab .meter-jacks').style.display=clamp?'none':'flex';
+ $('meterDisplay').textContent='---.-';
+ $('meterUnit').textContent=clamp?'A~ · Pinza preparada':'Selecciona terminales y pulsa medir';
+ $('meterStatus').textContent=clamp?'Selecciona L1, L2 o L3. La pinza mide un solo conductor.':ohms?'Ω/continuidad requiere motor detenido, QF1 abierto, circuito aislado y ausencia de tensión verificada.':'Función seleccionada: '+$('meterMode').selectedOptions[0].text+'. La condición de aislamiento no aplica a V~.';
+ $('meterInstrument').classList.toggle('clamp-mode',clamp);
  meterDialSync();
+}
+$('meterMode').addEventListener('change',meterRefreshModeUI);
+$('meterClampPhase').addEventListener('change',()=>{
+ $('meterClampPhaseLabel').textContent=$('meterClampPhase').value+' · UN SOLO CONDUCTOR';
+ $('meterDisplay').textContent='---.-';$('meterUnit').textContent='Fase seleccionada';
+ $('meterStatus').textContent='Pinza configurada en '+$('meterClampPhase').value+'. Pulsa Realizar medición.';
 });
 $('meterDialSvg').addEventListener('click',e=>{
  const svg=$('meterDialSvg'),rect=svg.getBoundingClientRect();
@@ -716,7 +757,7 @@ $('meterDialSvg').addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();$('meterMode').value=modes[(index+1)%modes.length];$('meterMode').dispatchEvent(new Event('change',{bubbles:true}))}
  if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();$('meterMode').value=modes[(index+2)%modes.length];$('meterMode').dispatchEvent(new Event('change',{bubbles:true}))}
 });
-meterDialSync();
+meterRefreshModeUI();
 meterSyncTerminals();meterRefreshMotorTopology();
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
 const diagnosticCases=[
