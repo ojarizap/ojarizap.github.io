@@ -367,11 +367,50 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 </section>
 </section>
 <section id="view-learn" class="mode-view hidden">
-<div class="bottom" style="margin-top:0"><section class="panel"><h2>Secuencia de funcionamiento</h2><ol class="steps"><li>QF1 habilita la alimentación del circuito.</li><li>Al pulsar Marcha, se energiza la bobina KM1 si el contacto de paro y el térmico están cerrados.</li><li>Los tres contactos principales de KM1 cierran y alimentan el motor a través de RT1.</li><li>El auxiliar NO 13-14 de KM1, en paralelo con S1, realiza la retención después de soltar Marcha.</li><li>Paro S0 o disparo térmico (apertura de 95-96) interrumpe el mando, desenergiza KM1 y detiene el motor.</li></ol></section>
-
-</div>
-<section class="panel" style="margin-top:18px"><h2>Tu desarrollo técnico · Bitácora de aprendizaje</h2><p class="sub">Esta sección convierte la simulación en una práctica guiada: tú debes interpretar, calcular y justificar los resultados.</p><div class="bottom" style="margin-top:0"><div><strong>Conceptos que debes dominar</strong><ol class="steps"><li>Identificar el circuito de potencia y el de mando.</li><li>Explicar la función de QF1, KM1 y RT1.</li><li>Diferenciar los tres contactos principales de KM1 del auxiliar NO 13-14 de retención.</li><li>Calcular velocidad síncrona: Ns = 120 · f / p.</li><li>Explicar por qué el relé térmico necesita tiempo para actuar.</li></ol></div><div><strong>Reto práctico de esta versión</strong><ol class="steps"><li>Configura 60 Hz y 4 polos. Calcula Ns antes de arrancar.</li><li>Arranca con carga del 75 % y registra la corriente del modelo.</li><li>Eleva la carga al 125 % y cronometra el disparo térmico.</li><li>Explica qué contacto abre el circuito de mando al dispararse RT1.</li><li>Escribe una conclusión técnica con tus propias palabras.</li></ol></div></div><p class="note" style="margin-bottom:0"><strong>Entregable de aprendizaje:</strong> anota tus cálculos, observaciones y conclusión en tu bitácora. Yo revisaré tu razonamiento contigo antes de avanzar al siguiente módulo.</p></section>
-
+ <section class="panel" style="margin-top:0">
+  <h2>Centro de aprendizaje técnico</h2>
+  <p class="sub">Lecciones breves para comprender los componentes, interpretar el circuito y aplicar lo aprendido en el simulador.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+   <article class="metric"><span>01 · Fundamentos</span><strong style="display:block;font-size:16px;margin:5px 0">Arranque directo (DOL)</strong><p style="font-size:13px;color:#cbd5e1;margin:6px 0">El motor se conecta directamente a la red mediante los contactos principales del contactor. El arranque produce una corriente elevada que debe considerarse al seleccionar la protección.</p><span class="pill">Concepto esencial</span></article>
+   <article class="metric"><span>02 · Circuito de mando</span><strong style="display:block;font-size:16px;margin:5px 0">Marcha, paro y retención</strong><p style="font-size:13px;color:#cbd5e1;margin:6px 0">S1 energiza la bobina KM1. El auxiliar NO 13-14 mantiene el circuito después de soltar Marcha. S0 abre el mando y detiene el motor.</p><span class="pill">Secuencia de operación</span></article>
+   <article class="metric"><span>03 · Protección</span><strong style="display:block;font-size:16px;margin:5px 0">Relé térmico RT1</strong><p style="font-size:13px;color:#cbd5e1;margin:6px 0">Detecta sobrecargas según su ajuste y curva de disparo. Al actuar, abre 95-96 para interrumpir el mando; 97-98 puede utilizarse para señalización.</p><span class="pill">Protección del motor</span></article>
+  </div>
+ </section>
+ <section class="panel" style="margin-top:14px">
+  <h2>Interpreta el esquema</h2><p class="sub">Sigue el recorrido funcional del arranque directo.</p>
+  <div class="bottom" style="margin-top:0">
+   <div class="metric"><strong style="font-size:15px">Potencia</strong><p style="font-size:13px;color:#cbd5e1;margin-bottom:0">L1-L2-L3 → QF1 → contactos principales KM1 → RT1 → motor. Este recorrido conduce la energía que alimenta la carga.</p></div>
+   <div class="metric"><strong style="font-size:15px">Mando</strong><p style="font-size:13px;color:#cbd5e1;margin-bottom:0">Alimentación de mando → S0 (NC) → RT1 95-96 (NC) → S1 (NO) / KM1 13-14 (NO) → bobina A1-A2. Este recorrido gobierna el contactor.</p></div>
+  </div>
+  <p class="note" style="margin-bottom:0"><strong>Atención:</strong> es una descripción funcional simplificada. La tensión de bobina, el cableado y la protección deben corresponder al equipo y al plano del fabricante.</p>
+ </section>
+ <section class="panel" style="margin-top:14px">
+  <h2>Práctica guiada</h2><p class="sub">Comprueba tres relaciones entre los parámetros y el comportamiento del motor.</p>
+  <div class="bottom" style="margin-top:0">
+   <div class="metric"><strong style="font-size:15px">Velocidad síncrona</strong><div style="font-size:20px;color:#38bdf8;margin:8px 0">Ns = 120 × f / P</div><p style="font-size:13px;color:#cbd5e1;margin:0">Ejemplo: 60 Hz y 4 polos → 1.800 rpm síncronas. La velocidad real del motor de inducción es menor por el deslizamiento.</p></div>
+   <div class="metric"><strong style="font-size:15px">Corriente y carga</strong><p style="font-size:13px;color:#cbd5e1;margin:8px 0 0">Aumentar la carga mecánica suele elevar la corriente del motor. En esta simulación la corriente se calcula mediante un modelo didáctico simplificado, no mediante un modelo electromagnético completo.</p></div>
+  </div>
+  <div class="controls" style="margin-top:12px"><button class="btn" type="button" id="learnGoSimulator">Probar en el simulador</button><button class="btn reset" type="button" id="learnGoDiagnosis">Practicar diagnóstico</button></div>
+ </section>
+ <section class="panel" style="margin-top:14px">
+  <h2>Glosario técnico</h2><p class="sub">Busca una sigla, terminal o concepto del circuito.</p>
+  <input id="glossarySearch" type="search" placeholder="Buscar: contactor, 95-96, velocidad..." style="width:100%;padding:11px 12px;border:1px solid rgba(148,163,184,.3);border-radius:9px;background:#0b1020;color:#f1f5f9">
+  <div id="glossaryList" class="bottom" style="margin-top:12px">
+   <details class="metric glossary-item"><summary><strong>QF1 · Interruptor de protección</strong></summary><p>Permite seccionar la alimentación y proporciona protección según el dispositivo instalado. No debe confundirse la protección contra cortocircuito con la protección de sobrecarga del relé térmico.</p></details>
+   <details class="metric glossary-item"><summary><strong>KM1 · Contactor</strong></summary><p>Dispositivo electromagnético que conmuta el circuito de potencia mediante una bobina de mando. A1-A2 corresponden a la bobina; los contactos principales conducen la potencia.</p></details>
+   <details class="metric glossary-item"><summary><strong>RT1 · Relé térmico</strong></summary><p>Dispositivo de protección frente a sobrecargas. Su contacto NC 95-96 suele abrir al disparar y el contacto NO 97-98 suele cerrar para señalización.</p></details>
+   <details class="metric glossary-item"><summary><strong>S0 · Pulsador de paro</strong></summary><p>En este mando se utiliza un contacto normalmente cerrado (NC). Al pulsarlo, abre el circuito de la bobina del contactor.</p></details>
+   <details class="metric glossary-item"><summary><strong>S1 · Pulsador de marcha</strong></summary><p>En este mando se utiliza un contacto normalmente abierto (NO). Al pulsarlo, permite energizar la bobina KM1 si las demás condiciones están satisfechas.</p></details>
+   <details class="metric glossary-item"><summary><strong>13-14 · Contacto auxiliar NO</strong></summary><p>Contacto normalmente abierto del contactor. En el circuito clásico de tres hilos se conecta en paralelo con Marcha para realizar el enclavamiento o retención.</p></details>
+   <details class="metric glossary-item"><summary><strong>95-96 · Contacto auxiliar NC</strong></summary><p>Contacto normalmente cerrado asociado al relé térmico. Abre cuando el relé dispara e interrumpe el circuito de mando.</p></details>
+   <details class="metric glossary-item"><summary><strong>97-98 · Contacto auxiliar NO</strong></summary><p>Contacto normalmente abierto del relé térmico. Puede utilizarse para activar una lámpara o una señal de alarma cuando ocurre el disparo.</p></details>
+   <details class="metric glossary-item"><summary><strong>A1-A2 · Bobina</strong></summary><p>Terminales de alimentación de la bobina del contactor. La tensión nominal debe coincidir con la especificada en la placa o referencia del fabricante.</p></details>
+   <details class="metric glossary-item"><summary><strong>Ns · Velocidad síncrona</strong></summary><p>Velocidad del campo magnético giratorio. Se calcula como Ns = 120 × f / P, con frecuencia en Hz y número de polos P.</p></details>
+   <details class="metric glossary-item"><summary><strong>Deslizamiento</strong></summary><p>Diferencia relativa entre la velocidad síncrona y la velocidad mecánica del rotor en un motor de inducción.</p></details>
+   <details class="metric glossary-item"><summary><strong>LOTO</strong></summary><p>Bloqueo y etiquetado de fuentes de energía para controlar energizaciones inesperadas durante una intervención. Debe acompañarse de verificación de ausencia de tensión.</p></details>
+  </div>
+  <p id="glossaryEmpty" class="sub" hidden style="margin-top:12px">No se encontraron términos con esa búsqueda.</p>
+ </section>
 </section>
 <section id="view-quiz" class="mode-view hidden"><section class="panel" style="margin-top:18px" id="quiz"><h2>Comprueba lo aprendido</h2><p class="sub">Selecciona el nivel que deseas evaluar.</p><label for="quizLevelSelect" class="meter-label">Nivel de dificultad</label><select id="quizLevelSelect" class="meter-select"><option value="Básico">Básico</option><option value="Intermedio">Intermedio</option><option value="Avanzado">Avanzado</option></select><div class="status" id="quizScore" aria-live="polite">Selecciona un nivel e inicia la evaluación.</div><div id="quizQuestion"></div><button class="btn" type="button" id="quizStart" style="margin-top:12px">Iniciar evaluación</button></section>
 <section class="panel" style="margin-top:18px" id="quizHistory">
@@ -644,6 +683,17 @@ quizRenderHistory();
     btn.addEventListener('click',()=>switchModule(btn.dataset.mode));
   });
   switchModule('simulator');
+  $('learnGoSimulator').addEventListener('click',()=>switchModule('simulator'));
+  $('learnGoDiagnosis').addEventListener('click',()=>switchModule('diagnosis'));
+  $('glossarySearch').addEventListener('input',()=>{
+    const term=$('glossarySearch').value.trim().toLocaleLowerCase('es');
+    let visible=0;
+    document.querySelectorAll('.glossary-item').forEach(item=>{
+      const match=item.textContent.toLocaleLowerCase('es').includes(term);
+      item.hidden=!match;if(match)visible++;
+    });
+    $('glossaryEmpty').hidden=visible!==0;
+  });
 
 </script>
 </body></html>
