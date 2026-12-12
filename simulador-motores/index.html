@@ -401,6 +401,8 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
     <div class="meter-supply"><span>Alimentación vinculada al simulador</span><strong id="meterSupplyReadout">400 V L-L · 231 V L-N · 60 Hz</strong></div>
     <label class="meter-label">Topología de alimentación<select id="meterTopology" class="meter-select"><option value="wye">Estrella (Y) · neutro disponible</option><option value="delta">Delta (Δ) · sin neutro</option></select></label>
     <div id="meterNetworkInfo" class="feedback" style="margin-top:7px">Red 400/231 V · Estrella con neutro disponible.</div>
+    <label class="meter-label">Conexión de devanados del motor<select id="motorWindingTopology" class="meter-select"><option value="wye">Estrella (Y) · U2-V2-W2 unidos</option><option value="delta">Triángulo (Δ) · puentes U1-W2, V1-U2, W1-V2</option></select></label>
+    <div id="motorTopologyInfo" class="feedback" style="margin-top:6px">Motor en estrella: U2, V2 y W2 forman el punto común.</div>
     <div class="meter-section-title">02 · Ajustes de medición</div>
     <label class="meter-label">Selector de función<select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select></label>
     <div class="meter-probe-grid">
@@ -612,22 +614,40 @@ update();
 const meterTerminalNames={L1:'L1 · Entrada',L2:'L2 · Entrada',L3:'L3 · Entrada',N:'N · Neutro',QF1_T1:'QF1 · Salida T1',KM1_T1:'KM1 · Salida T1',RT1_T1:'RT1 · Salida T1',M_U1:'Motor · U1',M_V1:'Motor · V1',M_W1:'Motor · W1',M_U2:'Motor · U2',M_V2:'Motor · V2',M_W2:'Motor · W2',A1:'Bobina · A1',A2:'Bobina · A2',RT1_95:'RT1 · 95',RT1_96:'RT1 · 96',KM1_13:'KM1 · 13',KM1_14:'KM1 · 14'};
 function meterSyncTerminals(){const black=$('meterBlack').value,red=$('meterRed').value;document.querySelectorAll('.meter-terminal').forEach(n=>{n.classList.toggle('black-selected',n.dataset.terminal===black);n.classList.toggle('red-selected',n.dataset.terminal===red)});$('meterConnectionStatus').textContent='Negra: '+meterTerminalNames[black]+' · Roja: '+meterTerminalNames[red]}
 $('meterBlack').addEventListener('change',meterSyncTerminals);$('meterRed').addEventListener('change',meterSyncTerminals);
-// Etapa 2: modelo de medición entre dos terminales seleccionados.
+// Etapa 2: modelo fasorial de red y conexiones reales de los seis bornes del motor.
 const meterPhaseAngles={L1:0,L2:-120,L3:120};
 function meterLineVoltage(){return +$('voltage').value}
 function meterPhasor(phase){const v=meterLineVoltage()/Math.sqrt(3),a=meterPhaseAngles[phase]*Math.PI/180;return {re:v*Math.cos(a),im:v*Math.sin(a)}}
+function motorTerminalNode(id){
+ const topology=$('motorWindingTopology').value;
+ if(topology==='wye'){
+  const nodes={M_U1:'L1',M_V1:'L2',M_W1:'L3',M_U2:'STAR',M_V2:'STAR',M_W2:'STAR'};
+  return nodes[id]||null;
+ }
+ const nodes={M_U1:'L1',M_W2:'L1',M_V1:'L2',M_U2:'L2',M_W1:'L3',M_V2:'L3'};
+ return nodes[id]||null;
+}
 function meterTerminalPotential(id){
  if(id==='N')return {re:0,im:0};
  const phase=id==='L1'?'L1':id==='L2'?'L2':id==='L3'?'L3':null;
  if(phase)return meterPhasor(phase);
  if(id==='QF1_T1')return qfClosed?meterPhasor('L1'):{re:0,im:0};
  if(id==='KM1_T1'||id==='RT1_T1')return running&&!tripped&&qfClosed?meterPhasor('L1'):{re:0,im:0};
- const motorPhases={M_U1:'L1',M_U2:'L1',M_V1:'L2',M_V2:'L2',M_W1:'L3',M_W2:'L3'};
- if(motorPhases[id])return running&&!tripped&&qfClosed?meterPhasor(motorPhases[id]):{re:0,im:0};
+ if(id.startsWith('M_')){
+  if(!running||tripped||!qfClosed)return {re:0,im:0};
+  const node=motorTerminalNode(id);
+  return !node||node==='STAR'?{re:0,im:0}:meterPhasor(node);
+ }
  if(id==='A1')return running&&qfClosed?meterPhasor('L1'):{re:0,im:0};
  return {re:0,im:0};
 }
 function meterVoltage(a,b){const p=meterTerminalPotential(a),q=meterTerminalPotential(b);return Math.hypot(p.re-q.re,p.im-q.im)}
+function meterRefreshMotorTopology(){
+ const topology=$('motorWindingTopology').value;
+ $('motorTopologyInfo').textContent=topology==='wye'
+  ?'Motor en estrella: U2, V2 y W2 forman el punto común. Cada devanado recibe V línea / √3.'
+  :'Motor en triángulo: U1-W2, V1-U2 y W1-V2 quedan puenteados. Cada devanado recibe tensión de línea.';
+}
 function meterRefreshNetwork(){
  const topology=$('meterTopology').value,supply=meterLineVoltage(),neutral=topology==='wye';
  const frequency=+$('frequency').value;
@@ -642,10 +662,13 @@ function meterResistance(a,b){
  if(pair==='RT1_95|RT1_96')return tripped?Infinity:0.2;
  if(pair==='KM1_13|KM1_14')return running?0.2:Infinity;
  if(pair==='A1|A2')return running?Infinity:420;
- const windingPairs=['M_U1|M_U2','M_V1|M_V2','M_W1|M_W2'];
- if(windingPairs.includes(pair))return 2.4;
  const motorTerminals=['M_U1','M_V1','M_W1','M_U2','M_V2','M_W2'];
- if(motorTerminals.includes(a)&&motorTerminals.includes(b))return Infinity;
+ if(motorTerminals.includes(a)&&motorTerminals.includes(b)){
+  const nodeA=motorTerminalNode(a),nodeB=motorTerminalNode(b);
+  if(nodeA===nodeB)return 0;
+  if($('motorWindingTopology').value==='wye')return nodeA==='STAR'||nodeB==='STAR'?2.4:4.8;
+  return 1.6;
+ }
  if(a===b)return 0;
  return Infinity;
 }
@@ -664,9 +687,9 @@ function meterMeasure(){
  const resistance=meterResistance(black,red);$('meterDisplay').textContent=Number.isFinite(resistance)?resistance.toFixed(2):'OL';$('meterUnit').textContent='Ω';
  $('meterStatus').textContent=Number.isFinite(resistance)?'Trayecto cerrado en el modelo: resistencia didáctica.':'No existe un trayecto cerrado modelado entre estos terminales.';
 }
-$('meterMeasure').addEventListener('click',meterMeasure);$('meterTopology').addEventListener('change',meterRefreshNetwork);$('voltage').addEventListener('input',meterRefreshNetwork);$('frequency').addEventListener('input',meterRefreshNetwork);meterRefreshNetwork();
+$('meterMeasure').addEventListener('click',meterMeasure);$('meterTopology').addEventListener('change',meterRefreshNetwork);$('motorWindingTopology').addEventListener('change',()=>{meterRefreshMotorTopology();$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Conexión actualizada';$('meterStatus').textContent='Conexión del motor modificada. Selecciona terminales y vuelve a medir.'});$('voltage').addEventListener('input',meterRefreshNetwork);$('frequency').addEventListener('input',meterRefreshNetwork);meterRefreshNetwork();
 $('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona terminales y pulsa Medir';$('meterStatus').textContent='Función seleccionada: '+$('meterMode').selectedOptions[0].text+'.';});
-meterSyncTerminals();
+meterSyncTerminals();meterRefreshMotorTopology();
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
 const diagnosticCases=[
 {level:'Básico',symptom:'El motor no arranca. Al pulsar Marcha, KM1 no se energiza.',measurements:['QF1: salida sin tensión en una fase.','S0 NC: continuidad correcta.','RT1 95-96: cerrado.','Bobina KM1: resistencia dentro de rango.'],options:['QF1 abierto o disparado','Pulsador S0 abierto','Bobina KM1 interrumpida'],answer:0,solution:'QF1 está abierto/disparado: no entrega alimentación al circuito. Verifica la causa de la apertura y la protección antes de reponerlo.'},
