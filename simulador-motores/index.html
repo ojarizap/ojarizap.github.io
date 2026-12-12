@@ -404,7 +404,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
     <div class="meter-section-title">02 · Ajustes de medición</div>
     <label class="meter-label">Selector de función<select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select></label>
     <div class="meter-probe-grid">
-     <label class="meter-label"><span class="probe-dot black"></span> Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
+     <label class="meter-label"><span class="probe-dot black"></span> Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="M_V1">Motor · V1</option><option value="M_W1">Motor · W1</option><option value="M_U2">Motor · U2</option><option value="M_V2">Motor · V2</option><option value="M_W2">Motor · W2</option><option value="M_V1">Motor · V1</option><option value="M_W1">Motor · W1</option><option value="M_U2">Motor · U2</option><option value="M_V2">Motor · V2</option><option value="M_W2">Motor · W2</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
      <label class="meter-label"><span class="probe-dot red"></span> Punta roja · V / Ω<select id="meterRed" class="meter-select"><option value="L2">L2 · Entrada</option><option value="L1">L1 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
     </div>
     <label class="meter-label" style="display:flex;gap:8px;align-items:flex-start"><input id="meterIsolated" type="checkbox" style="margin-top:3px"> Para medir Ω/continuidad: confirma QF1 abierto, circuito aislado y ausencia de tensión verificada (condición didáctica).</label>
@@ -609,7 +609,7 @@ $('fault').type='button';$('fault').addEventListener('click',()=>{
 ['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
 update();
 // Etapa 1: selectores y puntas visuales conectadas a terminales del esquema.
-const meterTerminalNames={L1:'L1 · Entrada',L2:'L2 · Entrada',L3:'L3 · Entrada',N:'N · Neutro',QF1_T1:'QF1 · Salida T1',KM1_T1:'KM1 · Salida T1',RT1_T1:'RT1 · Salida T1',M_U1:'Motor · U1',A1:'Bobina · A1',A2:'Bobina · A2',RT1_95:'RT1 · 95',RT1_96:'RT1 · 96',KM1_13:'KM1 · 13',KM1_14:'KM1 · 14'};
+const meterTerminalNames={L1:'L1 · Entrada',L2:'L2 · Entrada',L3:'L3 · Entrada',N:'N · Neutro',QF1_T1:'QF1 · Salida T1',KM1_T1:'KM1 · Salida T1',RT1_T1:'RT1 · Salida T1',M_U1:'Motor · U1',M_V1:'Motor · V1',M_W1:'Motor · W1',M_U2:'Motor · U2',M_V2:'Motor · V2',M_W2:'Motor · W2',A1:'Bobina · A1',A2:'Bobina · A2',RT1_95:'RT1 · 95',RT1_96:'RT1 · 96',KM1_13:'KM1 · 13',KM1_14:'KM1 · 14'};
 function meterSyncTerminals(){const black=$('meterBlack').value,red=$('meterRed').value;document.querySelectorAll('.meter-terminal').forEach(n=>{n.classList.toggle('black-selected',n.dataset.terminal===black);n.classList.toggle('red-selected',n.dataset.terminal===red)});$('meterConnectionStatus').textContent='Negra: '+meterTerminalNames[black]+' · Roja: '+meterTerminalNames[red]}
 $('meterBlack').addEventListener('change',meterSyncTerminals);$('meterRed').addEventListener('change',meterSyncTerminals);
 // Etapa 2: modelo de medición entre dos terminales seleccionados.
@@ -621,7 +621,9 @@ function meterTerminalPotential(id){
  const phase=id==='L1'?'L1':id==='L2'?'L2':id==='L3'?'L3':null;
  if(phase)return meterPhasor(phase);
  if(id==='QF1_T1')return qfClosed?meterPhasor('L1'):{re:0,im:0};
- if(id==='KM1_T1'||id==='RT1_T1'||id==='M_U1')return running&&!tripped&&qfClosed?meterPhasor('L1'):{re:0,im:0};
+ if(id==='KM1_T1'||id==='RT1_T1')return running&&!tripped&&qfClosed?meterPhasor('L1'):{re:0,im:0};
+ const motorPhases={M_U1:'L1',M_U2:'L1',M_V1:'L2',M_V2:'L2',M_W1:'L3',M_W2:'L3'};
+ if(motorPhases[id])return running&&!tripped&&qfClosed?meterPhasor(motorPhases[id]):{re:0,im:0};
  if(id==='A1')return running&&qfClosed?meterPhasor('L1'):{re:0,im:0};
  return {re:0,im:0};
 }
@@ -640,6 +642,10 @@ function meterResistance(a,b){
  if(pair==='RT1_95|RT1_96')return tripped?Infinity:0.2;
  if(pair==='KM1_13|KM1_14')return running?0.2:Infinity;
  if(pair==='A1|A2')return running?Infinity:420;
+ const windingPairs=['M_U1|M_U2','M_V1|M_V2','M_W1|M_W2'];
+ if(windingPairs.includes(pair))return 2.4;
+ const motorTerminals=['M_U1','M_V1','M_W1','M_U2','M_V2','M_W2'];
+ if(motorTerminals.includes(a)&&motorTerminals.includes(b))return Infinity;
  if(a===b)return 0;
  return Infinity;
 }
@@ -649,7 +655,7 @@ function meterMeasure(){
  if(mode==='current'){$('meterDisplay').textContent='---';$('meterUnit').textContent='A AC';$('meterStatus').textContent='La pinza amperimétrica se implementará en una etapa posterior; la corriente no se mide entre dos puntas.';return}
  if(mode==='vac'){
   if((black==='N'||red==='N')&&$('meterTopology').value!=='wye'){$('meterDisplay').textContent='OL';$('meterUnit').textContent='V AC RMS';$('meterStatus').textContent='Medición L-N no disponible: la configuración delta no dispone de neutro convencional.';return}
-  if(!qfClosed&&['QF1_T1','KM1_T1','RT1_T1','M_U1'].some(t=>black===t||red===t)){$('meterDisplay').textContent='0.0';$('meterUnit').textContent='V AC RMS';$('meterStatus').textContent='QF1 abierto: el circuito aguas abajo está sin alimentación en el modelo.';return}
+  if(!qfClosed&&['QF1_T1','KM1_T1','RT1_T1','M_U1','M_V1','M_W1','M_U2','M_V2','M_W2'].some(t=>black===t||red===t)){$('meterDisplay').textContent='0.0';$('meterUnit').textContent='V AC RMS';$('meterStatus').textContent='QF1 abierto: el circuito aguas abajo está sin alimentación en el modelo.';return}
   const value=meterVoltage(black,red);$('meterDisplay').textContent=value.toFixed(1);$('meterUnit').textContent='V AC RMS';
   $('meterStatus').textContent='Diferencia de potencial entre '+meterTerminalNames[black]+' y '+meterTerminalNames[red]+'. Red '+meterLineVoltage()+' V L-L, '+$('meterTopology').selectedOptions[0].text+'. Modelo fasorial educativo.';
   return;
