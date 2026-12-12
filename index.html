@@ -15,6 +15,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(5,17,32,.88);backdrop-fi
 section{padding:82px 0}.section-head{max-width:720px;margin-bottom:34px}.section-head h2{font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.12;color:#f1f7fd;margin:9px 0 13px;letter-spacing:-.04em}.section-head p{color:var(--muted);margin:0}.intro-strip{border-bottom:1px solid var(--line);background:#091a2d;padding:22px 0}.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.strip-item{display:flex;align-items:center;gap:12px;color:#b7cadc;font-size:.88rem}.strip-icon{width:38px;height:38px;border:1px solid rgba(56,189,248,.28);background:rgba(56,189,248,.08);border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-size:1.1rem;flex:none}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(145deg,rgba(16,41,69,.94),rgba(10,29,50,.96));border:1px solid var(--line);border-radius:16px;padding:24px;transition:.22s}.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.45);box-shadow:0 18px 42px rgba(0,0,0,.2)}.card .icon{font-size:1.5rem;color:var(--cyan)}.card h3{color:#edf6ff;margin:12px 0 8px;font-size:1.08rem}.card p{color:#9fb4c9;font-size:.91rem;margin:0}
 .about{background:#091a2d;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.about-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:55px;align-items:center}.about-panel{background:linear-gradient(145deg,#10385b,#0b2037);border:1px solid rgba(56,189,248,.26);border-radius:18px;padding:30px;min-height:225px;display:flex;flex-direction:column;justify-content:space-between}.about-panel strong{display:block;font-size:1.65rem;line-height:1.2;margin-bottom:14px;color:white}.about-panel p{color:#b7cde0;margin:0}.about-copy p{color:#a9bdcf}.project{display:flex;flex-direction:column;min-height:260px}.project .tag{align-self:flex-start;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);color:#7dd3fc;padding:4px 10px;border-radius:30px;font-size:.7rem;font-weight:800}.project a{margin-top:auto;padding-top:20px;color:var(--cyan);font-weight:800;font-size:.9rem}.project a:hover{text-decoration:underline}
+.video-feature{background:radial-gradient(ellipse at 82% 15%,rgba(20,126,190,.2),transparent 42%),#07182a;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.video-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border:1px solid rgba(56,189,248,.35);border-radius:16px;overflow:hidden;background:#020914;box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-copy h3{font-size:1.45rem;line-height:1.2;margin:10px 0;color:#f2f8ff}
+.video-copy p{color:#a9bfd3}
+.video-meta{display:inline-block;color:#7dd3fc;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.22);border-radius:30px;padding:5px 11px;font-size:.72rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:850px){.video-grid{grid-template-columns:1fr}}
 .connect{background:radial-gradient(ellipse at 85% 20%,rgba(29,98,156,.16),transparent 45%),#08182a}.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.link-card{background:#0e2742;border:1px solid var(--line);border-radius:13px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:.2s}.link-card:hover{border-color:var(--cyan);transform:translateY(-3px)}.link-card strong{color:#eaf5ff}.link-card span{font-size:.8rem;color:#9db2c7}.link-card .arrow{color:var(--cyan);font-size:1.2rem}
 footer{background:#050f1d;border-top:1px solid var(--line);color:#d4e3f0;padding:27px 0;font-size:.85rem}.footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-row span{color:#829bb2}
 @media(max-width:850px){.hero-grid,.about-grid{grid-template-columns:1fr;gap:32px}.hero-visual{min-height:270px}.cards{grid-template-columns:repeat(2,1fr)}.links{grid-template-columns:repeat(2,1fr)}nav{display:none;position:absolute;top:76px;left:0;right:0;background:#081a2d;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open nav{display:flex}.menu{display:block}}
@@ -98,6 +106,21 @@ footer{background:#050f1d;border-top:1px solid var(--line);color:#d4e3f0;padding
         <article class="card project"><span class="tag">En desarrollo continuo</span><div class="icon">⚙</div><h3>Laboratorio de motores trifásicos</h3><p>Arranque directo, potencia y mando, contactor, relé térmico, multímetro, pinza amperimétrica y diagnóstico de perturbaciones.</p><a href="/simulador-motores/">Entrar al laboratorio ↗</a></article>
         <article class="card project"><span class="tag">En construcción</span><div class="icon">▤</div><h3>Prácticas de automatización</h3><p>Ejercicios de circuitos de potencia, mando y programación de PLC Siemens.</p><a href="https://github.com/ojarizap" target="_blank" rel="noopener noreferrer">Ver repositorios ↗</a></article>
         <article class="card project"><span class="tag">Próximos desarrollos</span><div class="icon">⌁</div><h3>Instrumentación y medición</h3><p>Recursos para comprender sensores, señales, instrumentos y técnicas de diagnóstico industrial.</p><a href="https://github.com/ojarizap" target="_blank" rel="noopener noreferrer">Explorar GitHub ↗</a></article>
+      </div>
+    </div></section>
+
+    <section id="video-destacado" class="video-feature"><div class="container">
+      <div class="section-head"><div class="eyebrow">Aula audiovisual · Episodio 01</div><h2>Automatización industrial en práctica</h2><p>Videos para llevar los fundamentos eléctricos y de control a ejemplos que puedas analizar paso a paso.</p></div>
+      <div class="video-grid">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/ndcE4p58f2Y" title="Arranque Directo de Motor Trifásico (DOL) | Omar Ariza Tecnología e Ingeniería" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="video-copy">
+          <span class="video-meta">Serie: Automatización industrial · 01</span>
+          <h3>Arranque Directo de Motor Trifásico (DOL)</h3>
+          <p>Conoce los elementos del circuito de potencia y mando, el contactor, las protecciones y la lógica básica de funcionamiento de un arranque directo.</p>
+          <div class="actions"><a class="btn" href="https://youtu.be/ndcE4p58f2Y" target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a><a class="btn secondary" href="https://youtube.com/@omarariza-r9x" target="_blank" rel="noopener noreferrer">Visitar canal</a></div>
+        </div>
       </div>
     </div></section>
 
