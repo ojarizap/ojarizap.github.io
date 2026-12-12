@@ -299,7 +299,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <h2>Multímetro digital virtual</h2><p class="sub">Etapa 2: mide tensión entre dos terminales y continuidad/resistencia con el circuito desenergizado. Modelo educativo simplificado.</p>
 <div class="bottom" style="margin-top:0">
  <div class="metric"><span>Configuración de red</span>
-  <label class="meter-label">Tensión nominal entre fases<select id="meterSupply" class="meter-select"><option value="440">440/254 V</option><option value="380">380/220 V</option><option value="220">220/127 V</option></select></label>
+  <div class="meter-label">Alimentación vinculada al simulador<div id="meterSupplyReadout" class="meter-select" aria-live="polite">400 V L-L · 231 V L-N · 60 Hz</div></div>
   <label class="meter-label">Topología de alimentación<select id="meterTopology" class="meter-select"><option value="wye">Estrella (Y) · neutro disponible</option><option value="delta">Delta (Δ) · sin neutro</option></select></label>
   <div id="meterNetworkInfo" class="feedback" style="margin-top:9px">Red 440/254 V · Estrella con neutro disponible.</div>
   <span style="display:block;margin-top:14px">Selector de función</span><select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select>
@@ -441,7 +441,7 @@ document.querySelectorAll('.probe').forEach(btn=>{btn.addEventListener('click',(
 document.querySelectorAll('.meter-terminal').forEach(n=>{n.addEventListener('click',()=>meterSetTerminal(activeMeterProbe,n.dataset.terminal));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();meterSetTerminal(activeMeterProbe,n.dataset.terminal)}});n.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';n.classList.add('drop-target')});n.addEventListener('dragleave',()=>n.classList.remove('drop-target'));n.addEventListener('drop',e=>{e.preventDefault();n.classList.remove('drop-target');meterSetTerminal(e.dataTransfer.getData('text/plain')||activeMeterProbe,n.dataset.terminal)})});
 // Etapa 2: modelo de medición entre dos terminales seleccionados.
 const meterPhaseAngles={L1:0,L2:-120,L3:120};
-function meterLineVoltage(){return +$('meterSupply').value}
+function meterLineVoltage(){return +$('voltage').value}
 function meterPhasor(phase){const v=meterLineVoltage()/Math.sqrt(3),a=meterPhaseAngles[phase]*Math.PI/180;return {re:v*Math.cos(a),im:v*Math.sin(a)}}
 function meterTerminalPotential(id){
  if(id==='N')return {re:0,im:0};
@@ -455,7 +455,9 @@ function meterTerminalPotential(id){
 function meterVoltage(a,b){const p=meterTerminalPotential(a),q=meterTerminalPotential(b);return Math.hypot(p.re-q.re,p.im-q.im)}
 function meterRefreshNetwork(){
  const topology=$('meterTopology').value,supply=meterLineVoltage(),neutral=topology==='wye';
- $('meterNetworkInfo').textContent='Red '+supply+'/'+Math.round(supply/Math.sqrt(3))+' V · '+(neutral?'Estrella con neutro disponible.':'Delta sin neutro convencional: medición L-N no disponible.');
+ const frequency=+$('frequency').value;
+ $('meterSupplyReadout').textContent=supply+' V L-L · '+Math.round(supply/Math.sqrt(3))+' V L-N · '+frequency+' Hz';
+ $('meterNetworkInfo').textContent='Red '+supply+'/'+Math.round(supply/Math.sqrt(3))+' V · '+frequency+' Hz · '+(neutral?'Estrella con neutro disponible.':'Delta sin neutro convencional: medición L-N no disponible.');
  ['meterBlack','meterRed'].forEach(id=>{const select=$(id),n=select.querySelector('option[value="N"]');n.disabled=!neutral;if(!neutral&&select.value==='N')select.value='L1'});
  meterSyncTerminals();$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Configuración actualizada';$('meterStatus').textContent='Red configurada. Selecciona los terminales y pulsa Medir.';
 }
@@ -482,7 +484,7 @@ function meterMeasure(){
  const resistance=meterResistance(black,red);$('meterDisplay').textContent=Number.isFinite(resistance)?resistance.toFixed(2):'OL';$('meterUnit').textContent='Ω';
  $('meterStatus').textContent=Number.isFinite(resistance)?'Trayecto cerrado en el modelo: resistencia didáctica.':'No existe un trayecto cerrado modelado entre estos terminales.';
 }
-$('meterMeasure').addEventListener('click',meterMeasure);$('meterSupply').addEventListener('change',meterRefreshNetwork);$('meterTopology').addEventListener('change',meterRefreshNetwork);meterRefreshNetwork();
+$('meterMeasure').addEventListener('click',meterMeasure);$('meterTopology').addEventListener('change',meterRefreshNetwork);$('voltage').addEventListener('input',meterRefreshNetwork);$('frequency').addEventListener('input',meterRefreshNetwork);meterRefreshNetwork();
 $('meterMode').addEventListener('change',()=>{$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona terminales y pulsa Medir';$('meterStatus').textContent='Función seleccionada: '+$('meterMode').selectedOptions[0].text+'.';});
 meterSyncTerminals();
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
