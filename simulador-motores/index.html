@@ -194,11 +194,11 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <div class="intro"><p>Explora el funcionamiento de un arranque directo. Acciona los pulsadores, modifica la carga y observa cómo responden el contactor, el relé térmico y el motor.</p><span class="tag">SIMULACIÓN EDUCATIVA · V2.0</span></div>
 
 <nav class="mode-nav" aria-label="Módulos del laboratorio">
-<button type="button" class="mode-btn active" data-mode="simulator">Simulador</button>
-<button type="button" class="mode-btn" data-mode="meter">Multímetro</button>
-<button type="button" class="mode-btn" data-mode="diagnosis">Diagnóstico</button>
-<button type="button" class="mode-btn" data-mode="learn">Aprendizaje</button>
-<button type="button" class="mode-btn" data-mode="quiz">Evaluación</button>
+<button type="button" class="mode-btn active" data-mode="learn" aria-pressed="true">Aprendizaje</button>
+<button type="button" class="mode-btn" data-mode="simulator" aria-pressed="false">Simulador</button>
+<button type="button" class="mode-btn" data-mode="meter" aria-pressed="false">Multímetro</button>
+<button type="button" class="mode-btn" data-mode="diagnosis" aria-pressed="false">Diagnóstico</button>
+<button type="button" class="mode-btn" data-mode="quiz" aria-pressed="false">Evaluación</button>
 </nav>
 <section id="view-simulator" class="mode-view">
 <div class="grid">
@@ -682,7 +682,7 @@ quizRenderHistory();
   document.querySelectorAll('.mode-btn').forEach(btn=>{
     btn.addEventListener('click',()=>switchModule(btn.dataset.mode));
   });
-  switchModule('simulator');
+  switchModule('learn');
   $('learnGoSimulator').addEventListener('click',()=>switchModule('simulator'));
   $('learnGoDiagnosis').addEventListener('click',()=>switchModule('diagnosis'));
   $('glossarySearch').addEventListener('input',()=>{
