@@ -234,7 +234,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 .meter-lcd #meterUnit{font-size:10px;font-weight:800;color:#34483b}
 .meter-reading-status{font-size:9px;color:#405344;min-height:12px}
 .meter-dial-area{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 2px 2px}
-.meter-dial svg{display:block;width:100%;max-width:220px;margin:auto}
+.meter-dial svg{display:block;width:100%;max-width:220px;margin:auto;cursor:pointer;touch-action:manipulation}.meter-dial svg:focus-visible{outline:2px solid #38bdf8;outline-offset:4px;border-radius:12px}
 .meter-jacks{display:flex;gap:12px;align-items:center;padding:8px 5px}
 .jack{display:flex;flex-direction:column;align-items:center;gap:4px;color:#cbd5e1;font-size:10px}
 .jack small{font-size:8px;color:#94a3b8;letter-spacing:.6px}
@@ -423,13 +423,13 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
      </div>
      <div class="meter-dial-area">
       <div class="meter-dial">
-       <svg viewBox="0 0 220 170" role="img" aria-label="Selector giratorio ilustrativo del multímetro">
+       <svg id="meterDialSvg" viewBox="0 0 220 170" role="slider" tabindex="0" aria-label="Perilla giratoria del multímetro. Haz clic en una posición para cambiar la función." aria-valuemin="0" aria-valuemax="2" aria-valuenow="0">
         <path d="M35 135 A75 75 0 0 1 185 135" fill="none" stroke="#475569" stroke-width="15" stroke-linecap="round"/>
         <path d="M42 128 A68 68 0 0 1 178 128" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="3 7"/>
         <g fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle"><text x="48" y="92">V~</text><text x="82" y="53">Ω</text><text x="137" y="53">V⎓</text><text x="173" y="92">A~</text></g>
         <circle cx="110" cy="112" r="35" fill="#263449" stroke="#64748b" stroke-width="4"/>
         <circle cx="110" cy="112" r="25" fill="#111827" stroke="#334155" stroke-width="2"/>
-        <path d="M110 112 L132 77" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+        <g id="meterKnobNeedle" style="transform-origin:110px 112px;transition:transform .22s ease"><path d="M110 112 L132 77" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/></g>
         <circle cx="110" cy="112" r="7" fill="#94a3b8"/>
         <text x="110" y="164" fill="#94a3b8" font-size="8" text-anchor="middle" letter-spacing="1.5">FUNCTION SELECT</text>
        </svg>
@@ -688,7 +688,35 @@ function meterMeasure(){
  $('meterStatus').textContent=Number.isFinite(resistance)?'Trayecto cerrado en el modelo: resistencia didáctica.':'No existe un trayecto cerrado modelado entre estos terminales.';
 }
 $('meterMeasure').addEventListener('click',meterMeasure);$('meterTopology').addEventListener('change',meterRefreshNetwork);$('motorWindingTopology').addEventListener('change',()=>{meterRefreshMotorTopology();$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Conexión actualizada';$('meterStatus').textContent='Conexión del motor modificada. Selecciona terminales y vuelve a medir.'});$('voltage').addEventListener('input',meterRefreshNetwork);$('frequency').addEventListener('input',meterRefreshNetwork);meterRefreshNetwork();
-$('meterMode').addEventListener('change',()=>{const ohms=$('meterMode').value==='continuity';$('meterIsolationLabel').style.display=ohms?'flex':'none';$('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona terminales y pulsa Medir';$('meterStatus').textContent=ohms?'Ω/continuidad requiere motor detenido, QF1 abierto, circuito aislado y ausencia de tensión verificada.':'Función seleccionada: '+$('meterMode').selectedOptions[0].text+'. La condición de aislamiento no aplica a V~.';});
+function meterDialSync(){
+ const mode=$('meterMode').value,angles={vac:-104,continuity:-53,current:40},values={vac:0,continuity:1,current:2};
+ $('meterKnobNeedle').style.transform='rotate('+angles[mode]+'deg)';
+ $('meterDialSvg').setAttribute('aria-valuenow',values[mode]);
+ $('meterDialSvg').setAttribute('aria-valuetext',$('meterMode').selectedOptions[0].text);
+}
+$('meterMode').addEventListener('change',()=>{
+ const ohms=$('meterMode').value==='continuity';
+ $('meterIsolationLabel').style.display=ohms?'flex':'none';
+ $('meterDisplay').textContent='---.-';$('meterUnit').textContent='Selecciona terminales y pulsa Medir';
+ $('meterStatus').textContent=ohms?'Ω/continuidad requiere motor detenido, QF1 abierto, circuito aislado y ausencia de tensión verificada.':'Función seleccionada: '+$('meterMode').selectedOptions[0].text+'. La condición de aislamiento no aplica a V~.';
+ meterDialSync();
+});
+$('meterDialSvg').addEventListener('click',e=>{
+ const svg=$('meterDialSvg'),rect=svg.getBoundingClientRect();
+ const x=(e.clientX-rect.left)*220/rect.width,y=(e.clientY-rect.top)*170/rect.height;
+ const angle=Math.atan2(y-112,x-110)*180/Math.PI;
+ const detents=[{mode:'vac',angle:-162},{mode:'continuity',angle:-111},{mode:'current',angle:-18}];
+ const circularDistance=(a,b)=>Math.abs(((a-b+540)%360)-180);
+ const nearest=detents.reduce((best,item)=>circularDistance(angle,item.angle)<circularDistance(angle,best.angle)?item:best,detents[0]);
+ $('meterMode').value=nearest.mode;
+ $('meterMode').dispatchEvent(new Event('change',{bubbles:true}));
+});
+$('meterDialSvg').addEventListener('keydown',e=>{
+ const modes=['vac','continuity','current'],index=modes.indexOf($('meterMode').value);
+ if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();$('meterMode').value=modes[(index+1)%modes.length];$('meterMode').dispatchEvent(new Event('change',{bubbles:true}))}
+ if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();$('meterMode').value=modes[(index+2)%modes.length];$('meterMode').dispatchEvent(new Event('change',{bubbles:true}))}
+});
+meterDialSync();
 meterSyncTerminals();meterRefreshMotorTopology();
 // Banco de fallas didácticas: casos independientes del mando principal del simulador.
 const diagnosticCases=[
