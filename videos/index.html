@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biblioteca de videos técnicos de Omar Ariza sobre electrónica, instrumentación y automatización industrial.">
+  <meta name="theme-color" content="#071426">
+  <title>Videos técnicos | Omar Ariza – Tecnología e Ingeniería</title>
+  <style>
+    :root{--bg:#071426;--panel:#0d2038;--panel2:#102945;--line:rgba(148,190,225,.17);--text:#e8f2fc;--muted:#9bb0c5;--cyan:#38bdf8;--blue:#4f83ff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:rgba(5,17,32,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;letter-spacing:.06em;color:#fff}.brand span{display:block;font-size:.68rem;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase}nav{display:flex;gap:22px;color:#c1d1e2;font-size:.9rem}nav a:hover,.back:hover{color:var(--cyan)}
+    .hero{padding:65px 0 40px;background:radial-gradient(ellipse at 80% 10%,rgba(42,111,190,.25),transparent 45%),linear-gradient(135deg,#071426,#0b1e35)}.eyebrow{color:var(--cyan);font-size:.74rem;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.045em;margin:12px 0}.hero p{color:#afc3d7;max-width:700px;margin:0}.back{display:inline-block;margin-top:22px;color:#c9e9fb;font-weight:700}
+    main{padding:38px 0 80px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.75fr);gap:26px;align-items:start}.player-panel,.list-panel{background:linear-gradient(145deg,rgba(16,41,69,.94),rgba(10,29,50,.96));border:1px solid var(--line);border-radius:17px;padding:20px}.player{position:relative;aspect-ratio:16/9;background:#020914;border-radius:12px;overflow:hidden}.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-info{padding:18px 2px 3px}.video-info .tag,.video-item .tag{color:#7dd3fc;font-size:.7rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.video-info h2{font-size:1.45rem;line-height:1.2;margin:7px 0}.video-info p{color:var(--muted);margin:0 0 15px}.yt-link{display:inline-flex;padding:10px 14px;border:1px solid rgba(56,189,248,.4);border-radius:9px;color:#8bdcff;font-weight:750;font-size:.88rem}.yt-link:hover{background:rgba(56,189,248,.1)}
+    .list-panel h2{font-size:1.08rem;margin:2px 0 14px}.video-list{display:grid;gap:11px}.video-item{display:grid;grid-template-columns:116px 1fr;gap:12px;text-align:left;width:100%;padding:9px;border:1px solid transparent;border-radius:12px;background:rgba(3,15,28,.35);color:var(--text);cursor:pointer;font:inherit}.video-item:hover,.video-item.active{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.08)}.video-item img{width:116px;aspect-ratio:16/9;object-fit:cover;border-radius:7px}.video-item strong{display:block;font-size:.87rem;line-height:1.3;margin:4px 0}.video-item small{color:var(--muted);font-size:.75rem}.empty-note{color:var(--muted);font-size:.85rem;margin-top:16px}
+    footer{border-top:1px solid var(--line);background:#050f1d;padding:24px 0;color:#a9bfd3;font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.list-panel{order:2}}@media(max-width:560px){.container{width:calc(100% - 28px)}.nav{min-height:66px}nav{gap:12px;font-size:.8rem}.hero{padding:48px 0 30px}.player-panel,.list-panel{padding:13px}.video-item{grid-template-columns:100px 1fr}.video-item img{width:100px}}
+  </style>
+</head>
+<body>
+  <header><div class="container nav"><a class="brand" href="/">OMAR ARIZA<span>Tecnología e Ingeniería</span></a><nav><a href="/">Inicio</a><a href="/#proyectos">Proyectos</a><a href="https://youtube.com/@omarariza-r9x" target="_blank" rel="noopener noreferrer">Canal de YouTube ↗</a></nav></div></header>
+  <section class="hero"><div class="container"><div class="eyebrow">Biblioteca audiovisual</div><h1>Videos técnicos</h1><p>Explicaciones y demostraciones sobre electrónica, potencia, instrumentación y automatización industrial. Selecciona un episodio para reproducirlo aquí o ábrelo directamente en YouTube.</p><a class="back" href="/">← Volver al portafolio</a></div></section>
+  <main class="container"><div class="layout">
+    <section class="player-panel" aria-label="Reproductor de video"><div class="player"><iframe id="youtube-player" src="https://www.youtube-nocookie.com/embed/ndcE4p58f2Y?rel=0" title="Arranque Directo de Motor Trifásico (DOL)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><span class="tag" id="current-category">Automatización industrial · Episodio 01</span><h2 id="current-title">Arranque Directo de Motor Trifásico (DOL)</h2><p id="current-description">Explicación visual del circuito de potencia, mando y funcionamiento del arranque directo.</p><a class="yt-link" id="youtube-link" href="https://youtu.be/ndcE4p58f2Y" target="_blank" rel="noopener noreferrer">Ver este video en YouTube ↗</a></div></section>
+    <aside class="list-panel"><h2>Todos los episodios</h2><div class="video-list" id="video-list">
+      <button class="video-item active" type="button" data-id="ndcE4p58f2Y" data-title="Arranque Directo de Motor Trifásico (DOL)" data-category="Automatización industrial · Episodio 01" data-description="Explicación visual del circuito de potencia, mando y funcionamiento del arranque directo." data-url="https://youtu.be/ndcE4p58f2Y" aria-pressed="true"><img src="https://img.youtube.com/vi/ndcE4p58f2Y/mqdefault.jpg" alt="" loading="lazy"><span><span class="tag">Episodio 01</span><strong>Arranque Directo de Motor Trifásico (DOL)</strong><small>Potencia y mando</small></span></button>
+    </div><p class="empty-note">Los nuevos videos se irán incorporando a esta lista.</p></aside>
+  </div></main>
+  <footer><div class="container foot"><strong>© 2026 Omar Ariza | Tecnología e Ingeniería</strong><span>Construir para aprender y aprender para construir.</span></div></footer>
+  <script>
+    const player = document.getElementById('youtube-player');
+    const title = document.getElementById('current-title');
+    const category = document.getElementById('current-category');
+    const description = document.getElementById('current-description');
+    const youtubeLink = document.getElementById('youtube-link');
+    document.querySelectorAll('.video-item').forEach(item => item.addEventListener('click', () => {
+      const id = item.dataset.id;
+      player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      player.title = item.dataset.title;
+      title.textContent = item.dataset.title;
+      category.textContent = item.dataset.category;
+      description.textContent = item.dataset.description;
+      youtubeLink.href = item.dataset.url;
+      document.querySelectorAll('.video-item').forEach(button => {
+        button.classList.remove('active');
+        button.setAttribute('aria-pressed', 'false');
+      });
+      item.classList.add('active');
+      item.setAttribute('aria-pressed', 'true');
+    }));
+  </script>
+</body>
+</html>
