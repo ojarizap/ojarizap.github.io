@@ -448,20 +448,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
   </div>
   <p id="glossaryEmpty" class="sub" hidden style="margin-top:12px">No se encontraron términos con esa búsqueda.</p>
  </section>
-</section><section id="view-quiz" class="mode-view hidden"><section class="panel" style="margin-top:18px" id="quiz"><h2>Comprueba lo aprendido</h2><p class="sub">Selecciona el nivel que deseas evaluar.</p><label for="quizLevelSelect" class="meter-label">Nivel de dificultad</label><select id="quizLevelSelect" class="meter-select"><option value="Básico">Básico</option><option value="Intermedio">Intermedio</option><option value="Avanzado">Avanzado</option></select><div class="status" id="quizScore" aria-live="polite">Selecciona un nivel e inicia la evaluación.</div><div id="quizQuestion"></div><button class="btn" type="button" id="quizStart" style="margin-top:12px">Iniciar evaluación</button></section>
-<section class="panel" style="margin-top:18px" id="quizHistory">
-<h2>Historial de resultados</h2>
-<p class="sub">Tus últimos resultados quedan guardados en este navegador. Puedes comparar tu progreso por nivel.</p>
-<div class="bottom" style="margin-top:0">
- <div class="metric"><span>Básico · mejor resultado</span><strong id="bestBasic">—</strong></div>
- <div class="metric"><span>Intermedio · mejor resultado</span><strong id="bestIntermediate">—</strong></div>
- <div class="metric"><span>Avanzado · mejor resultado</span><strong id="bestAdvanced">—</strong></div>
- <div class="metric"><span>Evaluaciones completadas</span><strong id="quizAttempts">0</strong></div>
-</div>
-<div id="quizHistoryList" class="log" style="margin-top:12px">Aún no hay evaluaciones registradas.</div>
-<button class="btn reset" type="button" id="clearQuizHistory" style="margin-top:10px">Borrar historial de este navegador</button>
-</section>
-</section>
+</section><section id="view-quiz" class="mode-view hidden"><section class="panel" style="margin-top:18px" id="quiz"><h2>Reto técnico · Arranque directo</h2><p class="sub">15 preguntas aleatorias con situaciones de operación, medición y diagnóstico. Recibirás una explicación después de cada respuesta.</p><div class="bottom" style="margin-top:0"><div class="metric"><span>Preguntas por reto</span><strong>15</strong></div><div class="metric"><span>Banco disponible</span><strong id="quizBankCount">30</strong></div><div class="metric"><span>Mejor resultado</span><strong id="quizBest">—</strong></div></div><div class="status" id="quizScore" aria-live="polite">Cuando estés listo, inicia el reto.</div><div style="height:8px;background:rgba(148,163,184,.18);border-radius:99px;overflow:hidden;margin:12px 0"><div id="quizProgressBar" style="height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,#4f46e5);transition:width .2s"></div></div><div id="quizQuestion"></div><button class="btn" type="button" id="quizStart" style="margin-top:12px">Iniciar reto de 15 preguntas</button></section><section class="panel" style="margin-top:18px" id="quizHistory"><h2>Tu progreso</h2><p class="sub">Los últimos resultados se guardan únicamente en este navegador.</p><div id="quizHistoryList" class="log" style="margin-top:12px">Aún no hay retos completados.</div><button class="btn reset" type="button" id="clearQuizHistory" style="margin-top:10px">Borrar historial</button></section></section>
 <div class="note"><strong>Alcance y seguridad:<div class="note"><strong>Alcance y seguridad:</strong> simulador conceptual para formación. El esquema está simplificado y no sustituye planos, coordinación de protecciones, cálculo de conductores, normativa aplicable ni procedimientos LOTO. No representa una instalación real ni debe utilizarse para cablear equipos.</div>
 </div>
 </main><footer>Omar Ariza · Tecnología e Ingeniería · Laboratorio virtual educativo</footer>
@@ -643,65 +630,35 @@ const quizBank=[
 {l:'Básico',q:'¿Qué indica el testigo verde H1 en este laboratorio?',o:['Disparo térmico','Motor en marcha','Emergencia activada'],a:1,e:'H1 verde indica que KM1 está energizado y el motor está en marcha en el modelo.'},
 {l:'Intermedio',q:'¿Para qué sirve el contacto auxiliar KM1 13-14?',o:['Enclavamiento eléctrico','Protección contra cortocircuito','Medición de corriente'],a:0,e:'13-14 es un contacto NO auxiliar que mantiene la bobina energizada tras soltar S1.'},
 {l:'Intermedio',q:'¿Cómo se conecta S1 respecto a KM1 13-14 en un mando clásico de tres hilos?',o:['En serie','En paralelo','En serie con A2'],a:1,e:'S1 y el auxiliar 13-14 se conectan en paralelo para realizar el enclavamiento.'},
-{l:'Intermedio',q:'¿Qué sucede cuando RT1 dispara?',o:['Abre 95-96 y desenergiza KM1','Cierra 95-96 y acelera el motor','Abre solamente el circuito de señalización'],a:0,e:'Al disparar, 95-96 abre el mando y la bobina KM1 cae.'},
+{l:'Intermedio',q:'RETO DE AVERÍA: El motor se detuvo y RT1 aparece disparado. ¿Qué sucede en el circuito de mando?',o:['Abre 95-96 y desenergiza KM1','Cierra 95-96 y acelera el motor','Abre solamente el circuito de señalización'],a:0,e:'Al disparar, 95-96 abre el mando y la bobina KM1 cae.'},
 {l:'Intermedio',q:'¿Qué debe ocurrir después de liberar una parada de emergencia enclavada?',o:['El motor arranca automáticamente','El motor permanece detenido hasta una orden de marcha','Se puentea RT1'],a:1,e:'La liberación y rearme no deben provocar rearranque automático.'},
 {l:'Intermedio',q:'¿Qué indica un contacto KM1 13-14 abierto con la bobina energizada?',o:['Posible fallo del auxiliar o mecanismo','Cortocircuito entre fases confirmado','RT1 necesariamente disparado'],a:0,e:'Si el auxiliar no cierra, puede fallar el enclavamiento aunque la bobina se energice.'},
-{l:'Intermedio',q:'¿Qué ocurre al abrir QF1 en este modelo?',o:['Se interrumpe la alimentación trifásica y cae KM1','Solo se apaga H1','El motor invierte el giro'],a:0,e:'QF1 abierto interrumpe las tres fases y detiene el motor.'},
-{l:'Intermedio',q:'¿Qué condición debe cumplirse antes de medir resistencia o continuidad?',o:['Motor en marcha','Circuito aislado y ausencia de tensión verificada','QF1 cerrado'],a:1,e:'La medición de resistencia exige circuito desenergizado, aislado y verificado.'},
+{l:'Intermedio',q:'RETO DE OPERACIÓN: Abres QF1 durante la simulación. ¿Qué efecto debe observarse?',o:['Se interrumpe la alimentación trifásica y cae KM1','Solo se apaga H1','El motor invierte el giro'],a:0,e:'QF1 abierto interrumpe las tres fases y detiene el motor.'},
+{l:'Intermedio',q:'RETO DE MEDICIÓN: Vas a medir continuidad entre 95-96. ¿Qué condición debe cumplirse primero?',o:['Motor en marcha','Circuito aislado y ausencia de tensión verificada','QF1 cerrado'],a:1,e:'La medición de resistencia exige circuito desenergizado, aislado y verificado.'},
 {l:'Intermedio',q:'¿Qué representa la velocidad síncrona de un motor de inducción?',o:['120·f/P','60·P/f','f·P/120'],a:0,e:'La velocidad síncrona en rpm es Ns = 120 f / P.'},
 {l:'Intermedio',q:'En un motor de 4 polos a 60 Hz, ¿cuál es la velocidad síncrona?',o:['900 rpm','1200 rpm','1800 rpm'],a:2,e:'Ns = 120 × 60 / 4 = 1800 rpm.'},
 {l:'Intermedio',q:'¿Qué diferencia existe entre 95-96 y 97-98 de RT1?',o:['95-96 NC abre al disparar; 97-98 NO cierra al disparar','Ambos son NC','95-96 mide corriente y 97-98 tensión'],a:0,e:'95-96 interrumpe el mando; 97-98 puede activar señalización de disparo.'},
-{l:'Avanzado',q:'Un motor arranca solo mientras se mantiene S1. ¿Qué revisarías primero?',o:['El auxiliar KM1 13-14 y su cableado','El color de las fases','El testigo H2'],a:0,e:'La pérdida de enclavamiento apunta al auxiliar 13-14 o a sus conexiones.'},
-{l:'Avanzado',q:'La bobina KM1 está energizada, pero una fase no llega al motor. ¿Qué revisar?',o:['Los tres polos principales de KM1 y conexiones de potencia','Solo el contacto 13-14','El pulsador S1'],a:0,e:'Un polo principal defectuoso puede provocar pérdida de fase aguas abajo.'},
-{l:'Avanzado',q:'¿Por qué no debe puentearse 95-96 para evitar disparos?',o:['Porque anula una función de protección','Porque aumenta el factor de potencia','Porque invierte dos fases'],a:0,e:'Puenteando 95-96 se elimina la interrupción de mando por sobrecarga.'},
+{l:'Avanzado',q:'RETO DE CAMPO: El motor solo funciona mientras mantienes pulsado S1; al soltarlo se detiene. ¿Qué revisarías primero?',o:['El auxiliar KM1 13-14 y su cableado','El color de las fases','El testigo H2'],a:0,e:'La pérdida de enclavamiento apunta al auxiliar 13-14 o a sus conexiones.'},
+{l:'Avanzado',q:'RETO DE CAMPO: KM1 está energizado, pero mides que una fase no llega al motor. ¿Qué revisarías?',o:['Los tres polos principales de KM1 y conexiones de potencia','Solo el contacto 13-14','El pulsador S1'],a:0,e:'Un polo principal defectuoso puede provocar pérdida de fase aguas abajo.'},
+{l:'Avanzado',q:'RETO DE SEGURIDAD: Un operador propone puentear 95-96 porque RT1 dispara repetidamente. ¿Cuál es el problema de esa solución?',o:['Porque anula una función de protección','Porque aumenta el factor de potencia','Porque invierte dos fases'],a:0,e:'Puenteando 95-96 se elimina la interrupción de mando por sobrecarga.'},
 {l:'Avanzado',q:'¿Qué dispositivo se recomienda para implementar una parada de emergencia real?',o:['Solo un pulsador conectado a una entrada estándar','Arquitectura de seguridad adecuada a la evaluación de riesgos','Un piloto rojo'],a:1,e:'La función requiere componentes y arquitectura de seguridad apropiados al riesgo.'},
 {l:'Avanzado',q:'¿Qué ocurre si se intercambian dos fases de alimentación de un motor trifásico?',o:['Se invierte el sentido de giro','Se duplica la frecuencia','Se anula la corriente'],a:0,e:'Intercambiar dos fases invierte la secuencia de fases y el sentido de giro.'},
 {l:'Avanzado',q:'¿Qué magnitud determina principalmente la velocidad síncrona?',o:['Frecuencia y número de polos','Corriente nominal y ajuste térmico','Resistencia del devanado únicamente'],a:0,e:'Ns depende de la frecuencia de alimentación y del número de polos.'},
 {l:'Avanzado',q:'¿Por qué un relé térmico no sustituye a la protección contra cortocircuito?',o:['Porque su función y capacidad de interrupción son diferentes','Porque solo funciona en corriente continua','Porque no tiene contactos auxiliares'],a:0,e:'El relé térmico protege frente a sobrecarga; la protección de cortocircuito corresponde al dispositivo adecuado.'},
 {l:'Avanzado',q:'En el arranque directo, ¿qué tensión recibe inicialmente el motor?',o:['La tensión de línea aplicada directamente a sus bornes','La mitad de la tensión de línea siempre','Una tensión regulada por RT1'],a:0,e:'En DOL el motor se conecta directamente a la red, por lo que recibe la tensión de alimentación.'},
 {l:'Avanzado',q:'¿Qué significa que un motor tenga un deslizamiento del 4%?',o:['Su velocidad es aproximadamente 4% menor que la síncrona','Su corriente es 4% de la nominal','Tiene cuatro polos'],a:0,e:'El deslizamiento expresa la diferencia relativa entre velocidad síncrona y velocidad del rotor.'},
-{l:'Avanzado',q:'¿Qué debe hacerse antes de intervenir físicamente un circuito industrial?',o:['Aplicar procedimiento LOTO y verificar ausencia de tensión','Pulsar Marcha para probar','Confiar solo en el indicador luminoso'],a:0,e:'Se debe aislar, bloquear/etiquetar y verificar ausencia de tensión con instrumento adecuado.'}
+{l:'Avanzado',q:'RETO DE SEGURIDAD: Debes intervenir el circuito del motor. ¿Qué acción debe realizarse antes de tocar conductores?',o:['Aplicar procedimiento LOTO y verificar ausencia de tensión','Pulsar Marcha para probar','Confiar solo en el indicador luminoso'],a:0,e:'Se debe aislar, bloquear/etiquetar y verificar ausencia de tensión con instrumento adecuado.'}
 ];
-let quizDeck=[],quizIndex=0,quizScoreValue=0,quizAnswered=false,quizLevelScores={Básico:[0,0],Intermedio:[0,0],Avanzado:[0,0]};
-function quizShuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function quizHistory(){try{return JSON.parse(localStorage.getItem('dolQuizHistory')||'[]')}catch(e){return []}}
-function quizRenderHistory(){
- const h=quizHistory();$('quizAttempts').textContent=h.length;
- ['Básico','Intermedio','Avanzado'].forEach((level,i)=>{const best=h.reduce((m,x)=>Math.max(m,x.levels?.[level]?.[1]||0),0);$('best'+['Basic','Intermediate','Advanced'][i]).textContent=best?best+'/10':'—'});
- $('quizHistoryList').textContent=h.length?h.slice(-8).reverse().map(x=>x.date+' · '+x.level+' · '+x.score+'/10').join('\\n'):'Aún no hay evaluaciones registradas.';
-}
-function quizBegin(){
- const selectedLevel=$('quizLevelSelect').value;quizDeck=quizShuffle(quizBank.filter(q=>q.l===selectedLevel));quizIndex=0;quizScoreValue=0;quizAnswered=false;quizLevelScores={Básico:[0,0],Intermedio:[0,0],Avanzado:[0,0]};
- $('quizStart').hidden=true;$('quizScore').textContent='Evaluación '+selectedLevel+' · '+quizDeck.length+' preguntas · orden aleatorio';quizShow();
-}
-function quizShow(){
- if(quizIndex>=quizDeck.length){quizFinish();return}
- const q=quizDeck[quizIndex];quizAnswered=false;
- $('quizQuestion').innerHTML='<div class="metric"><span>Pregunta '+(quizIndex+1)+' de 10 · Nivel '+q.l+'</span><strong style="font-size:17px;display:block;margin:8px 0">'+q.q+'</strong>'+q.o.map((o,i)=>'<label style="display:block;margin:10px 0;color:#cbd5e1"><input type="radio" name="quizAnswer" value="'+i+'"> '+o+'</label>').join('')+'<button class="btn" type="button" id="quizCheck">Comprobar respuesta</button><div id="quizFeedback" class="feedback" aria-live="polite"></div></div>';
- $('quizCheck').addEventListener('click',quizCheckAnswer);
-}
-function quizCheckAnswer(){
- if(quizAnswered)return;const sel=document.querySelector('input[name="quizAnswer"]:checked');
- if(!sel){$('quizFeedback').textContent='Selecciona una respuesta antes de continuar.';return}
- quizAnswered=true;const q=quizDeck[quizIndex],ok=Number(sel.value)===q.a;
- quizLevelScores[q.l][0]++;if(ok){quizScoreValue++;quizLevelScores[q.l][1]++}
- $('quizFeedback').textContent=(ok?'Correcto. ':'Respuesta incorrecta. ')+q.e;
- $('quizFeedback').className='feedback '+(ok?'correct':'incorrect');
- $('quizCheck').textContent=quizIndex===quizDeck.length-1?'Ver resultados':'Siguiente pregunta';
- $('quizCheck').onclick=()=>{quizIndex++;quizShow()};
- $('quizScore').textContent='Progreso: '+(quizIndex+1)+'/30 · Aciertos: '+quizScoreValue;
-}
-function quizFinish(){
- $('quizQuestion').innerHTML='<div class="metric"><strong style="font-size:22px">Resultado: '+quizScoreValue+'/10</strong><p>Nivel: '+$('quizLevelSelect').value+'</p><p>'+ (quizScoreValue>=8?'Dominio sólido del nivel.':quizScoreValue>=6?'Buen avance; revisa las explicaciones de las preguntas falladas.':'Conviene repasar los conceptos y volver a intentarlo.')+'</p></div>';
- $('quizScore').textContent='Evaluación completada · '+Math.round(quizScoreValue/10*100)+' %';
- const h=quizHistory();h.push({date:new Date().toLocaleDateString('es-CO'),level:$('quizLevelSelect').value,score:quizScoreValue,levels:Object.fromEntries(Object.entries(quizLevelScores).map(([k,v])=>[k,v.slice()] ))});
- try{localStorage.setItem('dolQuizHistory',JSON.stringify(h.slice(-30)))}catch(e){}
- $('quizStart').hidden=false;$('quizStart').textContent='Repetir evaluación';quizRenderHistory();
-}
-$('quizStart').addEventListener('click',quizBegin);
-$('clearQuizHistory').addEventListener('click',()=>{try{localStorage.removeItem('dolQuizHistory')}catch(e){}quizRenderHistory()});
-quizRenderHistory();
 
+function quizShuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+let quizDeck=[],quizIndex=0,quizScoreValue=0,quizAnswered=false;
+function quizHistory(){try{return JSON.parse(localStorage.getItem('dolQuizHistory')||'[]')}catch(e){return []}}
+function quizRenderHistory(){const h=quizHistory(),best=h.reduce((m,x)=>Math.max(m,x.score||0),0);$('quizBankCount').textContent=quizBank.length;$('quizBest').textContent=h.length?best+'/15':'—';$('quizHistoryList').textContent=h.length?h.slice(-8).reverse().map(x=>x.date+' · '+x.score+'/15 ('+Math.round(x.score/15*100)+' %)').join('\\n'):'Aún no hay retos completados.'}
+function quizBegin(){quizDeck=quizShuffle(quizBank).slice(0,15);quizIndex=0;quizScoreValue=0;quizAnswered=false;$('quizStart').hidden=true;$('quizProgressBar').style.width='0%';$('quizScore').textContent='Reto iniciado · 15 preguntas aleatorias';quizShow()}
+function quizShow(){if(quizIndex>=quizDeck.length){quizFinish();return}const q=quizDeck[quizIndex];quizAnswered=false;$('quizProgressBar').style.width=(quizIndex/15*100)+'%';$('quizQuestion').innerHTML='<div class="metric"><span>Pregunta '+(quizIndex+1)+' de 15</span><strong style="font-size:17px;display:block;margin:10px 0">'+q.q+'</strong>'+q.o.map((o,i)=>'<label style="display:flex;gap:9px;align-items:flex-start;margin:12px 0;padding:10px;border:1px solid rgba(148,163,184,.2);border-radius:9px;color:#cbd5e1;cursor:pointer"><input type="radio" name="quizAnswer" value="'+i+'" style="margin-top:3px"><span>'+o+'</span></label>').join('')+'<button class="btn" type="button" id="quizCheck">Comprobar respuesta</button><div id="quizFeedback" class="feedback" aria-live="polite"></div></div>';$('quizCheck').addEventListener('click',quizCheckAnswer);$('quizScore').textContent='Pregunta '+(quizIndex+1)+' / 15 · Aciertos: '+quizScoreValue}
+function quizCheckAnswer(){if(quizAnswered)return;const sel=document.querySelector('input[name="quizAnswer"]:checked');if(!sel){$('quizFeedback').textContent='Selecciona una opción para continuar.';return}quizAnswered=true;const q=quizDeck[quizIndex],ok=Number(sel.value)===q.a;if(ok)quizScoreValue++;$('quizFeedback').textContent=(ok?'¡Bien resuelto! ':'Revisa este concepto. ')+q.e;$('quizFeedback').className='feedback '+(ok?'correct':'incorrect');document.querySelectorAll('input[name="quizAnswer"]').forEach(x=>x.disabled=true);$('quizCheck').textContent=quizIndex===14?'Ver resultado':'Siguiente pregunta';$('quizCheck').onclick=()=>{quizIndex++;quizShow()};$('quizProgressBar').style.width=((quizIndex+1)/15*100)+'%';$('quizScore').textContent='Progreso: '+(quizIndex+1)+'/15 · Aciertos: '+quizScoreValue}
+function quizFinish(){const pct=Math.round(quizScoreValue/15*100),msg=quizScoreValue>=13?'Excelente criterio técnico.':quizScoreValue>=10?'Buen resultado. Refuerza los temas de las respuestas falladas.':quizScoreValue>=7?'Vas avanzando. Repasa las explicaciones y vuelve a intentarlo.':'Conviene repasar las fichas y practicar el diagnóstico antes de repetir el reto.';$('quizQuestion').innerHTML='<div class="metric"><span>Resultado final</span><strong style="font-size:30px;display:block;margin:8px 0">'+quizScoreValue+' / 15</strong><p>'+pct+' % de respuestas correctas</p><p>'+msg+'</p><button class="btn" type="button" id="quizReview">Revisar aprendizaje</button></div>';$('quizReview').addEventListener('click',()=>switchModule('learn'));$('quizScore').textContent='Reto completado';$('quizProgressBar').style.width='100%';const h=quizHistory();h.push({date:new Date().toLocaleDateString('es-CO'),score:quizScoreValue});try{localStorage.setItem('dolQuizHistory',JSON.stringify(h.slice(-30)))}catch(e){}$('quizStart').hidden=false;$('quizStart').textContent='Nuevo reto · otras 15 preguntas';quizRenderHistory()}
+$('quizStart').addEventListener('click',quizBegin);$('clearQuizHistory').addEventListener('click',()=>{try{localStorage.removeItem('dolQuizHistory')}catch(e){}quizRenderHistory()});quizRenderHistory();
 
   // Navegación modular: cada herramienta ocupa su propia vista.
   const moduleViews={simulator:'view-simulator',meter:'view-meter',diagnosis:'view-diagnosis',learn:'view-learn',quiz:'view-quiz'};
