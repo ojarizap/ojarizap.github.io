@@ -249,6 +249,13 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 .meter-caption{text-align:center;font-size:10px;color:#94a3b8;margin:0}
 @media(max-width:760px){.meter-console{grid-template-columns:1fr}.meter-instrument-wrap{order:-1}.meter-heading{flex-direction:column}.meter-model-tag{align-self:flex-start}}
 @media(max-width:430px){.meter-probe-grid{grid-template-columns:1fr}.meter-instrument{padding:13px}.meter-jacks{gap:7px}.meter-foot{font-size:6px}}
+
+/* Navegación común de los laboratorios */
+.mode-nav{display:flex!important;flex-wrap:nowrap!important;align-items:stretch;gap:9px;margin:0 0 18px!important;padding:8px!important;background:rgba(18,26,48,.9)!important;border:1px solid rgba(148,163,184,.16)!important;border-radius:14px!important;width:100%;box-sizing:border-box}
+.mode-nav .mode-btn{display:flex;flex:1 1 0!important;min-width:0;align-items:center;justify-content:center;text-align:center;white-space:normal;border:1px solid transparent!important;border-radius:9px!important;padding:12px 8px!important;background:transparent;color:#94a3b8;font-family:inherit;font-size:12px;font-weight:750;line-height:1.2;cursor:pointer;transition:.2s}
+.mode-nav .mode-btn:hover{background:rgba(56,189,248,.09);color:#e2e8f0}
+.mode-nav .mode-btn.active{background:linear-gradient(135deg,#0284c7,#4f46e5)!important;color:#fff!important;box-shadow:0 5px 16px rgba(56,189,248,.18)}
+@media(max-width:560px){.mode-nav{gap:4px!important;padding:5px!important}.mode-nav .mode-btn{padding:10px 3px!important;font-size:10px;letter-spacing:-.15px}}
 </style>
 </head>
 <body>
