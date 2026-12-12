@@ -384,6 +384,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <div class="field"><label for="poles">Número de polos</label><output id="polesOut">4 polos</output><select id="poles"><option value="2">2 polos</option><option value="4" selected>4 polos</option><option value="6">6 polos</option><option value="8">8 polos</option></select></div>
 <div class="field"><label for="rated">Corriente nominal del motor</label><output id="ratedOut">8.0 A</output><input id="rated" type="range" min="1" max="40" step=".5" value="8"></div>
 <div class="field"><label for="load">Carga mecánica estimada</label><output id="loadOut">75 %</output><input id="load" type="range" min="0" max="150" step="5" value="75"></div>
+<div class="field"><label for="disturbance">Perturbación eléctrica</label><select id="disturbance"><option value="normal">Normal · sin perturbación</option><option value="lossL1">Pérdida de fase L1</option><option value="lossL2">Pérdida de fase L2</option><option value="lossL3">Pérdida de fase L3</option><option value="dipL1">Caída de tensión en L1</option><option value="dipL2">Caída de tensión en L2</option><option value="dipL3">Caída de tensión en L3</option></select><small id="disturbanceInfo" style="grid-column:1/-1;color:#94a3b8">Funcionamiento equilibrado.</small></div>
 <div class="field"><label for="overload">Ajuste del relé térmico</label><output id="overloadOut">8.0 A</output><input id="overload" type="range" min="1" max="40" step=".5" value="8"></div>
 <div class="field"><label>Modelo térmico acumulado</label><output id="thermalOut">0 %</output><div style="grid-column:1/-1;height:10px;background:#e8eef3;border-radius:20px;overflow:hidden"><div id="thermalBar" style="height:100%;width:0%;background:#13845b;transition:width .15s"></div></div></div>
 <div class="metrics">
@@ -568,10 +569,21 @@ const $=id=>document.getElementById(id);
 let running=false,tripped=false,emergencyLatched=false,qfClosed=true,events=[],thermal=0,thermalTimer=null,lastThermal=0,demoOverload=false,demoPreviousLimit=null;
 function log(msg){const t=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',second:'2-digit'});events.unshift('['+t+'] '+msg);$('log').textContent=events.slice(0,12).join('\n')}
 function current(){const load=+$('load').value;const rated=+$('rated').value;return rated*(.25+.75*load/100)}
+function phaseCurrents(){
+ const base=current(),fault=$('disturbance')?.value||'normal';
+ if(fault.startsWith('loss')){const failed=fault.slice(-2);return {L1:failed==='L1'?0:base*1.5,L2:failed==='L2'?0:base*1.5,L3:failed==='L3'?0:base*1.5}}
+ if(fault.startsWith('dip')){const affected=fault.slice(-2);return {L1:affected==='L1'?base*.7:base*1.1,L2:affected==='L2'?base*.7:base*1.1,L3:affected==='L3'?base*.7:base*1.1}}
+ return {L1:base,L2:base,L3:base};
+}
+function maximumPhaseCurrent(){const values=phaseCurrents();return Math.max(values.L1,values.L2,values.L3)}
+function disturbanceDescription(){
+ const descriptions={normal:'Funcionamiento equilibrado.',lossL1:'Pérdida simulada de L1: corriente nula en L1 y elevada en las otras fases.',lossL2:'Pérdida simulada de L2: corriente nula en L2 y elevada en las otras fases.',lossL3:'Pérdida simulada de L3: corriente nula en L3 y elevada en las otras fases.',dipL1:'Caída simulada de tensión en L1: corriente reducida en L1 y elevada en las otras fases.',dipL2:'Caída simulada de tensión en L2: corriente reducida en L2 y elevada en las otras fases.',dipL3:'Caída simulada de tensión en L3: corriente reducida en L3 y elevada en las otras fases.'};
+ return descriptions[$('disturbance').value]||descriptions.normal;
+}
 function update(){
 const v=+$('voltage').value,f=+$('frequency').value,p=+$('poles').value,load=+$('load').value,rated=+$('rated').value,limit=+$('overload').value;
 $('voltageOut').textContent=v+' V';$('frequencyOut').textContent=f+' Hz';$('polesOut').textContent=p+' polos';$('ratedOut').textContent=rated.toFixed(1)+' A';$('loadOut').textContent=load+' %';$('overloadOut').textContent=limit.toFixed(1)+' A';
-const amps=running?current():0;const rpm=running?Math.round(120*f/p*.96):0;
+const amps=running?maximumPhaseCurrent():0;const rpm=running?Math.round(120*f/p*.96):0;
 $('rpm').textContent=rpm+' rpm';$('amps').textContent=amps.toFixed(1)+' A';$('km').textContent=running?'CERRADO':'ABIERTO';$('rt').textContent=tripped?'DISPARADO':'LISTA';
 $('statusDot').className='dot '+(tripped?'trip':running?'run':'');$('statusText').textContent=tripped?'Protección disparada · motor detenido':running?'Motor en marcha · KM1 energizado':'Motor detenido · KM1 abierto';
 $('start').disabled=running||tripped||emergencyLatched;$('stop').disabled=!running;$('reset').disabled=!tripped;$('emergency').disabled=emergencyLatched;$('emergencyReset').disabled=!emergencyLatched;
@@ -586,7 +598,7 @@ $('coilLamp').setAttribute('fill',tripped?'#f7dada':running?'#35c98b':'#e4ebf1')
 }
 function start(){if(!qfClosed){log('Marcha bloqueada: QF1 está abierto; cierre la protección trifásica.');return}if(emergencyLatched){log('Marcha bloqueada: parada de emergencia enclavada. Libere y rearme manualmente.');return}if(tripped){log('Marcha bloqueada: rearme RT1 requerido.');return}if(running)return;$('meterIsolated').checked=false;running=true;lastThermal=Date.now();log('Pulsador S1: KM1 energizado; contactos principales cerrados; motor en marcha.');update();startThermalModel()}
 function trip(){running=false;tripped=true;thermal=100;demoOverload=false;stopThermalModel();log('DISPARO RT1: sobrecarga detectada; abre 95-96, cae KM1 y el motor se detiene.');update()}
-function startThermalModel(){stopThermalModel();thermalTimer=setInterval(()=>{if(!running){if(!tripped){thermal=Math.max(0,thermal-1.8*.1);update()}return}const ratio=current()/Math.max(0.1,+$('overload').value);const dt=.1; if(ratio>1){const rate=Math.pow(ratio*ratio-1,0.7)*3.2*(demoOverload?18:1);thermal=Math.min(100,thermal+rate*dt)}else{thermal=Math.max(0,thermal-1.8*dt)}if(thermal>=100){trip();return}update()},100)}
+function startThermalModel(){stopThermalModel();thermalTimer=setInterval(()=>{if(!running){if(!tripped){thermal=Math.max(0,thermal-1.8*.1);update()}return}const ratio=maximumPhaseCurrent()/Math.max(0.1,+$('overload').value);const dt=.1; if(ratio>1){const rate=Math.pow(ratio*ratio-1,0.7)*3.2*(demoOverload?18:1);thermal=Math.min(100,thermal+rate*dt)}else{thermal=Math.max(0,thermal-1.8*dt)}if(thermal>=100){trip();return}update()},100)}
 function stopThermalModel(){if(thermalTimer){clearInterval(thermalTimer);thermalTimer=null}}
 const originalUpdate=update;
 update=function(){originalUpdate();$('start').disabled=running||tripped||emergencyLatched||!qfClosed;$('qfToggle').textContent=qfClosed?'QF1 · Abrir alimentación':'QF1 · Cerrar alimentación';
@@ -634,6 +646,11 @@ $('fault').type='button';$('fault').addEventListener('click',()=>{
  log('PRUEBA DE SOBRECARGA: carga al 150 %, ajuste didáctico temporal '+demoLimit.toFixed(1)+' A. RT1 acumulará térmicamente y disparará en unos segundos.');
 });
 ['voltage','frequency','poles','rated','load','overload'].forEach(id=>$(id).addEventListener('input',()=>{update();if(running)log('Parámetro modificado: '+id+'. Se actualizó el modelo de operación.')}));
+$('disturbance').addEventListener('change',()=>{
+ $('disturbanceInfo').textContent=disturbanceDescription();
+ log('Perturbación seleccionada: '+$('disturbance').selectedOptions[0].text+'. Corrientes por fase recalculadas.');
+ update();if(typeof meterMeasure==='function')meterMeasure();
+});
 update();
 // Etapa 1: selectores y puntas visuales conectadas a terminales del esquema.
 const meterTerminalNames={L1:'L1 · Entrada',L2:'L2 · Entrada',L3:'L3 · Entrada',N:'N · Neutro',QF1_T1:'QF1 · Salida T1',KM1_T1:'KM1 · Salida T1',RT1_T1:'RT1 · Salida T1',M_U1:'Motor · U1',M_V1:'Motor · V1',M_W1:'Motor · W1',M_U2:'Motor · U2',M_V2:'Motor · V2',M_W2:'Motor · W2',A1:'Bobina · A1',A2:'Bobina · A2',RT1_95:'RT1 · 95',RT1_96:'RT1 · 96',KM1_13:'KM1 · 13',KM1_14:'KM1 · 14'};
@@ -697,12 +714,7 @@ function meterResistance(a,b){
  if(a===b)return 0;
  return Infinity;
 }
-function meterPhaseCurrentValues(){
- const base=current();
- // Modelo trifásico equilibrado: las tres fases comparten la corriente estimada.
- // Las asimetrías reales requerirán incorporar fallas por fase al modelo del motor.
- return {L1:base,L2:base,L3:base};
-}
+function meterPhaseCurrentValues(){return phaseCurrents();}
 function meterUpdateImbalanceAnalysis(){
  const energized=running&&qfClosed&&!tripped&&!emergencyLatched;
  const values=meterPhaseCurrentValues();
@@ -724,7 +736,7 @@ function meterMeasure(){
   $('meterDisplay').textContent=value.toFixed(1);
   $('meterUnit').textContent='A AC RMS · '+phase;
   $('meterStatus').textContent=energized
-   ?'Pinza en '+phase+'. Modelo trifásico equilibrado; corriente estimada por fase.'
+   ?'Pinza en '+phase+'. '+disturbanceDescription()+' Modelo educativo.'
    :'Sin corriente: motor detenido, QF1 abierto o protección/parada activada.';
   return;
  }
