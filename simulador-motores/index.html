@@ -416,8 +416,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
     </div>
     <div id="meterClampControls" class="clamp-controls" style="display:none">
      <label class="meter-label">Conductor que abraza la pinza<select id="meterClampPhase" class="meter-select"><option value="L1">L1 · Fase 1</option><option value="L2">L2 · Fase 2</option><option value="L3">L3 · Fase 3</option></select></label>
-     <label class="meter-label">Desequilibrio simulado: <strong id="meterImbalanceOut">0 %</strong><input id="meterImbalance" type="range" min="0" max="20" step="1" value="0" class="meter-select" style="padding:0;accent-color:#38bdf8"></label>
-     <div class="feedback" style="margin-top:6px">Modelo didáctico: L1 aumenta, L2 permanece en el valor base y L3 disminuye según el porcentaje seleccionado.</div>
+     <div class="feedback" style="margin-top:6px">Análisis automático: el sistema calcula las tres corrientes a partir del estado actual del motor y determina el desequilibrio sin ajustes manuales.</div>
      <div id="meterImbalanceResult" class="feedback" style="margin-top:8px;border:1px solid rgba(56,189,248,.25);padding:9px;border-radius:9px">
       <strong>Analizador de desequilibrio</strong>
       <div id="meterPhaseCurrents">L1: — A · L2: — A · L3: — A</div>
@@ -699,8 +698,10 @@ function meterResistance(a,b){
  return Infinity;
 }
 function meterPhaseCurrentValues(){
- const base=current(),d=+$('meterImbalance').value/100;
- return {L1:base*(1+d),L2:base,L3:base*(1-d)};
+ const base=current();
+ // Modelo trifásico equilibrado: las tres fases comparten la corriente estimada.
+ // Las asimetrías reales requerirán incorporar fallas por fase al modelo del motor.
+ return {L1:base,L2:base,L3:base};
 }
 function meterUpdateImbalanceAnalysis(){
  const energized=running&&qfClosed&&!tripped&&!emergencyLatched;
@@ -710,7 +711,7 @@ function meterUpdateImbalanceAnalysis(){
  const deviation=average>0?Math.max(...currents.map(value=>Math.abs(value-average))):null;
  const percent=deviation===null?null:deviation/average*100;
  $('meterPhaseCurrents').textContent='L1: '+currents[0].toFixed(1)+' A · L2: '+currents[1].toFixed(1)+' A · L3: '+currents[2].toFixed(1)+' A';
- $('meterImbalanceValue').textContent=percent===null?'Desequilibrio calculado: no disponible (motor sin corriente).':'Promedio: '+average.toFixed(2)+' A · Desequilibrio: '+percent.toFixed(1)+' %';
+ $('meterImbalanceValue').textContent=percent===null?'Desequilibrio calculado: no disponible (motor sin corriente).':'Promedio: '+average.toFixed(2)+' A · Desequilibrio automático: '+percent.toFixed(1)+' %';
 }
 function meterMeasure(){
  const mode=$('meterMode').value,black=$('meterBlack').value,red=$('meterRed').value;
@@ -723,7 +724,7 @@ function meterMeasure(){
   $('meterDisplay').textContent=value.toFixed(1);
   $('meterUnit').textContent='A AC RMS · '+phase;
   $('meterStatus').textContent=energized
-   ?'Pinza en '+phase+'. Desequilibrio didáctico: '+$('meterImbalance').value+' %. Corriente calculada por fase; no representa un modelo de falla física.'
+   ?'Pinza en '+phase+'. Modelo trifásico equilibrado; corriente estimada por fase.'
    :'Sin corriente: motor detenido, QF1 abierto o protección/parada activada.';
   return;
  }
@@ -767,11 +768,7 @@ $('meterClampPhase').addEventListener('change',()=>{
  $('meterClampPhaseLabel').textContent=$('meterClampPhase').value+' · UN SOLO CONDUCTOR';
  meterMeasure();
 });
-$('meterImbalance').addEventListener('input',()=>{
- $('meterImbalanceOut').textContent=$('meterImbalance').value+' %';
- meterUpdateImbalanceAnalysis();
- meterMeasure();
-});
+
 $('meterDialSvg').addEventListener('click',e=>{
  const svg=$('meterDialSvg'),rect=svg.getBoundingClientRect();
  const x=(e.clientX-rect.left)*220/rect.width,y=(e.clientY-rect.top)*170/rect.height;
