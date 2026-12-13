@@ -435,7 +435,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
   <path id="doorLeaf" d="M55 115H250V405H55Z" fill="url(#steel)" stroke="#647b8f" stroke-width="5"/>
   <path d="M78 138H228V382H78Z" fill="none" stroke="#8197a9" stroke-width="3"/>
   <path d="M88 150H218M88 175H218M88 200H218M88 225H218M88 250H218M88 275H218M88 300H218M88 325H218M88 350H218" stroke="#8da0af" stroke-width="2"/>
-  <rect x="226" y="235" width="28" height="64" rx="5" fill="#26394b" stroke="#0f2538" stroke-width="2"/>
+  <rect id="doorActuator" x="226" y="235" width="28" height="64" rx="5" fill="#26394b" stroke="#0f2538" stroke-width="2"/>
   <text x="151" y="455" text-anchor="middle" class="dtext" font-weight="800">PUERTA / RESGUARDO</text><text id="doorLabel" x="151" y="477" text-anchor="middle" class="small">CERRADA</text>
  </g>
  <!-- sensor coded actuator and fixed switch -->
@@ -689,7 +689,7 @@ function trip(){running=false;tripped=true;thermal=100;demoOverload=false;stopTh
 function startThermalModel(){stopThermalModel();thermalTimer=setInterval(()=>{if(!running){if(!tripped){thermal=Math.max(0,thermal-1.8*.1);update()}return}const ratio=maximumPhaseCurrent()/Math.max(0.1,+$('overload').value);const dt=.1; if(ratio>1){const rate=Math.pow(ratio*ratio-1,0.7)*3.2*(demoOverload?18:1);thermal=Math.min(100,thermal+rate*dt)}else{thermal=Math.max(0,thermal-1.8*dt)}if(thermal>=100){trip();return}update()},100)}
 function stopThermalModel(){if(thermalTimer){clearInterval(thermalTimer);thermalTimer=null}}
 const originalUpdate=update;
-update=function(){originalUpdate();safetyRender();$('start').disabled=running||tripped||emergencyLatched||!qfClosed||!safetyReady;$('qfToggle').textContent=qfClosed?'QF1 · Abrir alimentación':'QF1 · Cerrar alimentación';
+update=function(){originalUpdate();safetyRender();if(!running&&!safetyReady&&!tripped)$('statusText').textContent='Motor detenido · permiso de seguridad pendiente';$('start').disabled=running||tripped||emergencyLatched||!qfClosed||!safetyReady;$('qfToggle').textContent=qfClosed?'QF1 · Abrir alimentación':'QF1 · Cerrar alimentación';
 const qfState=$('qfDiagramState');if(qfState){qfState.textContent=qfClosed?'QF1: CERRADO · 3 POLOS':'QF1: ABIERTO · 3 POLOS';qfState.setAttribute('fill',qfClosed?'#34d399':'#fb7185')}
 [1,2,3].forEach(n=>{const blade=$('qfBlade'+n);if(blade){const x=[80,180,280][n-1];blade.setAttribute('d',qfClosed?('M'+x+' 119 L'+x+' 105'):('M'+x+' 119 L'+(x+12)+' 105'));blade.style.stroke=qfClosed?'#34d399':'#fb7185';blade.style.strokeWidth='3.5';blade.style.strokeLinecap='round';}});
 const pct=Math.round(thermal);$('thermalOut').textContent=pct+' %';$('thermalBar').style.width=pct+'%';$('thermalBar').style.background=tripped?'#c43d3d':pct>70?'#b87912':'#13845b';
@@ -758,7 +758,7 @@ function motorTerminalNode(id){
  return nodes[id]||null;
 }
 function meterTerminalPotential(id){
- if(id==='SAFE_24')return {re:24,im:0};if(id==='SAFE_0')return {re:0,im:0};if(['S11','S21'].includes(id))return {re:24,im:0};if(id==='S12')return {re:safetyCh1?24:0,im:0};if(id==='S22')return {re:safetyCh2?24:0,im:0};if(id==='SAFE_OUT')return {re:safetyReady?24:0,im:0};
+ if(id==='SAFE_24')return {re:24,im:0};if(id==='SAFE_0')return {re:0,im:0};if(['S11','S21'].includes(id))return {re:24,im:0};if(id==='S12')return {re:safetyDoorClosed&&safetyCh1?24:0,im:0};if(id==='S22')return {re:safetyDoorClosed&&safetyCh2?24:0,im:0};if(id==='SAFE_OUT')return {re:safetyReady?24:0,im:0};
  if(id==='N')return {re:0,im:0};
  const phase=id==='L1'?'L1':id==='L2'?'L2':id==='L3'?'L3':null;
  if(phase)return meterPhasor(phase);
@@ -790,7 +790,7 @@ function meterRefreshNetwork(){
 }
 function meterResistance(a,b){
  const pair=[a,b].sort().join('|');
- if(pair==='S11|S12')return safetyCh1?0.2:Infinity;if(pair==='S21|S22')return safetyCh2?0.2:Infinity;
+ 
  if(pair==='RT1_95|RT1_96')return tripped?Infinity:0.2;
  if(pair==='KM1_13|KM1_14')return running?0.2:Infinity;
  if(pair==='A1|A2')return running?Infinity:420;
@@ -1016,7 +1016,7 @@ $('quizStart').addEventListener('click',quizBegin);$('clearQuizHistory').addEven
 // Seguridad de puerta: modelo educativo integrado con el permiso de marcha.
 function safetyRender(){
  const ch1=safetyDoorClosed&&safetyCh1,ch2=safetyDoorClosed&&safetyCh2,channels=ch1&&ch2,ready=channels&&safetyFeedback&&safetyReady;
- $('doorLeaf').setAttribute('transform',safetyDoorClosed?'rotate(0 55 115)':'rotate(-38 55 115)');
+ $('doorLeaf').setAttribute('transform',safetyDoorClosed?'rotate(0 55 115)':'rotate(-38 55 115)');$('doorActuator').setAttribute('transform',safetyDoorClosed?'translate(0 0)':'translate(-62 0)');
  $('doorLabel').textContent=safetyDoorClosed?'CERRADA':'ABIERTA';
  $('guardSensorLed').setAttribute('fill',channels?'#22c55e':'#ef4444');
  $('sensorField1').style.opacity=safetyDoorClosed?'.9':'.15';
