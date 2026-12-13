@@ -1054,7 +1054,8 @@ safetyRender();
   document.querySelectorAll('.mode-btn').forEach(btn=>{
     btn.addEventListener('click',()=>switchModule(btn.dataset.mode));
   });
-  switchModule('learn');
+  const requestedModule=new URLSearchParams(window.location.search).get('module');
+  switchModule(Object.prototype.hasOwnProperty.call(moduleViews,requestedModule)?requestedModule:'learn');
   $('learnGoSimulator').addEventListener('click',()=>switchModule('simulator'));
   $('learnGoDiagnosis').addEventListener('click',()=>switchModule('diagnosis'));
   $('glossarySearch').addEventListener('input',()=>{
