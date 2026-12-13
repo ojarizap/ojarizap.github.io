@@ -274,6 +274,7 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <nav class="mode-nav" aria-label="Módulos del laboratorio">
 <button type="button" class="mode-btn active" data-mode="learn" aria-pressed="true">Aprendizaje</button>
 <button type="button" class="mode-btn" data-mode="simulator" aria-pressed="false">Simulador</button>
+<button type="button" class="mode-btn" data-mode="safety" aria-pressed="false">Puerta de seguridad</button>
 <button type="button" class="mode-btn" data-mode="meter" aria-pressed="false">Multímetro</button>
 <button type="button" class="mode-btn" data-mode="diagnosis" aria-pressed="false">Diagnóstico</button>
 <button type="button" class="mode-btn" data-mode="quiz" aria-pressed="false">Evaluación</button>
@@ -412,6 +413,74 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
 <section class="panel"><h2>Registro de eventos</h2><p class="sub">Historial de acciones de la simulación</p><div id="log" class="log" aria-live="polite">[Sistema] Laboratorio inicializado. Motor detenido.</div></section>
 
 </section>
+<section id="view-safety" class="mode-view hidden">
+<section class="panel" style="margin-top:18px">
+ <div class="intro" style="margin-bottom:8px"><div><h2>Enclavamiento de puerta · Relé de seguridad Pilz</h2><p class="sub">Un único sistema: resguardo móvil, sensor de seguridad codificado, dos canales, rearme, contactor y motor.</p></div><span class="tag">24 VDC · DOBLE CANAL</span></div>
+ <div class="safety-statusbar"><span id="guardState" class="status"><i class="dot"></i>Puerta cerrada · esperando rearme</span><span id="safetyOutputState" class="tag">SALIDAS DESHABILITADAS</span></div>
+ <div class="diagram safety-diagram" id="safetyDiagram">
+ <svg id="safetySvg" viewBox="0 0 1100 650" role="img" aria-label="Sistema interactivo de puerta de seguridad, sensor codificado, relé Pilz, contactor y motor">
+ <defs>
+  <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f7fafc"/><stop offset=".45" stop-color="#a9b7c4"/><stop offset="1" stop-color="#526577"/></linearGradient>
+  <linearGradient id="relayYellow" x2="0" y2="1"><stop stop-color="#ffe66a"/><stop offset="1" stop-color="#d3a900"/></linearGradient>
+  <linearGradient id="doorRed" x2="0" y2="1"><stop stop-color="#f87171"/><stop offset="1" stop-color="#991b1b"/></linearGradient>
+  <filter id="safeGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="safeArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#16a34a"/></marker>
+ </defs>
+ <rect x="8" y="8" width="1084" height="634" rx="18" fill="#f8fbff" stroke="#b8c9d8" stroke-width="2"/>
+ <text x="30" y="38" class="dtext" font-weight="800">RESGUARDO MÓVIL · DETECCIÓN SIN CONTACTO · CIRCUITO DE SEGURIDAD 24 VDC</text>
+ <!-- door guard, clickable -->
+ <g id="guardDoor" class="guard-click" role="button" tabindex="0" aria-label="Abrir o cerrar puerta de seguridad">
+  <rect x="35" y="95" width="235" height="330" rx="8" fill="#dbe7ef" stroke="#58748a" stroke-width="5"/>
+  <path id="doorLeaf" d="M55 115H250V405H55Z" fill="url(#steel)" stroke="#647b8f" stroke-width="5"/>
+  <path d="M78 138H228V382H78Z" fill="none" stroke="#8197a9" stroke-width="3"/>
+  <path d="M88 150H218M88 175H218M88 200H218M88 225H218M88 250H218M88 275H218M88 300H218M88 325H218M88 350H218" stroke="#8da0af" stroke-width="2"/>
+  <rect x="226" y="235" width="28" height="64" rx="5" fill="#26394b" stroke="#0f2538" stroke-width="2"/>
+  <text x="151" y="455" text-anchor="middle" class="dtext" font-weight="800">PUERTA / RESGUARDO</text><text id="doorLabel" x="151" y="477" text-anchor="middle" class="small">CERRADA</text>
+ </g>
+ <!-- sensor coded actuator and fixed switch -->
+ <rect x="284" y="224" width="24" height="82" rx="6" fill="#fbbf24" stroke="#9a6b0c" stroke-width="3"/>
+ <rect x="322" y="212" width="95" height="105" rx="10" fill="#243b53" stroke="#607b91" stroke-width="3"/>
+ <rect x="334" y="226" width="71" height="47" rx="6" fill="#0b1724" stroke="#42d6a0" stroke-width="2"/>
+ <circle id="guardSensorLed" cx="370" cy="249" r="10" fill="#64748b"/><text x="370" y="294" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">SENSOR</text>
+ <text x="370" y="339" text-anchor="middle" class="small">INTERRUPTOR</text><text x="370" y="355" text-anchor="middle" class="small">CODIFICADO</text>
+ <path id="sensorField1" d="M312 220Q300 265 312 310M318 213Q300 265 318 317" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="7 6" opacity=".85"/>
+ <text x="350" y="390" text-anchor="middle" class="small">Actuador separado = canales abiertos</text>
+ <!-- channels wiring -->
+ <path id="ch1Wire" d="M417 235H470V170H550" class="wire"/>
+ <path id="ch2Wire" d="M417 290H490V480H550" class="wire"/>
+ <path d="M417 235H470V170H550" class="safety-flow" id="ch1Flow"/>
+ <path d="M417 290H490V480H550" class="safety-flow" id="ch2Flow"/>
+ <text x="455" y="145" class="small" font-weight="800">CANAL 1 · S11 / S12</text><text x="465" y="510" class="small" font-weight="800">CANAL 2 · S21 / S22</text>
+ <!-- safety relay -->
+ <rect x="550" y="85" width="270" height="440" rx="14" fill="url(#relayYellow)" stroke="#9b7c13" stroke-width="3"/>
+ <rect x="566" y="101" width="238" height="48" rx="7" fill="#243b53"/><text x="685" y="131" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">PILZ · PNOZ X4</text>
+ <text x="685" y="171" text-anchor="middle" fill="#3c3000" font-size="14" font-weight="800">RELÉ DE SEGURIDAD · 24 VDC</text>
+ <g fill="#3c3000" font-size="13" font-weight="800"><text x="585" y="220">PWR</text><text x="585" y="257">CH1</text><text x="585" y="294">CH2</text><text x="585" y="331">OUT</text></g>
+ <circle id="safePwrLed" cx="740" cy="215" r="11" fill="#64748b" stroke="#fff" stroke-width="2"/><circle id="safeCh1Led" cx="740" cy="252" r="11" fill="#64748b" stroke="#fff" stroke-width="2"/><circle id="safeCh2Led" cx="740" cy="289" r="11" fill="#64748b" stroke="#fff" stroke-width="2"/><circle id="safeOutLed" cx="740" cy="326" r="11" fill="#64748b" stroke="#fff" stroke-width="2"/>
+ <path d="M575 360H795" stroke="#9b7c13" stroke-width="2"/>
+ <g fill="#3c3000" font-size="12" font-weight="800" text-anchor="middle"><text x="600" y="392">A1</text><text x="660" y="392">S11</text><text x="720" y="392">S12</text><text x="600" y="463">A2</text><text x="660" y="463">S21</text><text x="720" y="463">S22</text></g>
+ <g fill="#e7c83f" stroke="#6b5712" stroke-width="2"><rect x="582" y="400" width="36" height="18" rx="3"/><rect x="642" y="400" width="36" height="18" rx="3"/><rect x="702" y="400" width="36" height="18" rx="3"/><rect x="582" y="471" width="36" height="18" rx="3"/><rect x="642" y="471" width="36" height="18" rx="3"/><rect x="702" y="471" width="36" height="18" rx="3"/></g>
+ <g id="safeResetButton" class="guard-click" role="button" tabindex="0" aria-label="Rearmar relé de seguridad"><rect x="754" y="374" width="52" height="104" rx="8" fill="#26394b"/><circle cx="780" cy="415" r="18" fill="#16a34a" stroke="#fff" stroke-width="3"/><text x="780" y="450" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">RESET</text></g>
+ <!-- output to contactor and motor -->
+ <path id="safeOutputWire" d="M820 250H865V280H900" class="wire"/>
+ <path id="safeOutputFlow" d="M820 250H865V280H900" class="safety-flow"/>
+ <rect x="900" y="205" width="165" height="160" rx="12" fill="#e8f3fa" stroke="#4c6a82" stroke-width="3"/>
+ <text x="982" y="231" text-anchor="middle" class="dtext" font-weight="800">KM1 · CONTACTOR</text>
+ <circle id="safeKmCoil" cx="982" cy="278" r="20" fill="#e2e8f0" stroke="#526d82" stroke-width="3"/><text x="982" y="319" text-anchor="middle" class="small">Bobina A1/A2</text><text id="safeKmState" x="982" y="345" text-anchor="middle" class="small">DESENERGIZADO</text>
+ <path d="M982 365V410" stroke="#526d82" stroke-width="4"/>
+ <circle cx="982" cy="472" r="48" fill="#dcecf7" stroke="#1769aa" stroke-width="4"/><circle id="safeMotorRotor" cx="982" cy="472" r="18" fill="#1769aa"/><path d="M982 424V520M934 472H1030M948 438L1016 506M1016 438L948 506" stroke="#7b9ab0" stroke-width="3"/>
+ <text x="982" y="548" text-anchor="middle" class="dtext" font-weight="800">MOTOR 3~</text><text id="safeMotorState" x="982" y="570" text-anchor="middle" class="small">PARADO</text>
+ <text x="550" y="580" class="small">Salida de seguridad → circuito de mando de KM1 → motor.</text>
+ <text x="550" y="601" class="small">Abrir la puerta desenergiza la salida; el rearme no debe ser automático.</text>
+ <text x="550" y="622" class="small">Representación educativa: no es un esquema certificado de instalación.</text>
+ </svg>
+ </div>
+ <div class="safety-actions"><button type="button" class="btn" id="safetyFault">Simular fallo de canal</button><button type="button" class="btn" id="safetyFeedbackFault">Fallo de realimentación</button><button type="button" class="btn" id="safetyToMeter">Medir circuito de seguridad</button></div>
+ <div class="feedback" id="safetyExplanation" aria-live="polite">Cierra la puerta y pulsa RESET en el relé para habilitar el circuito de mando.</div>
+ <div class="note"><strong>Secuencia:</strong> puerta cerrada y actuador detectado → canales de entrada coherentes → rearme manual válido → salidas habilitadas → permiso al contactor KM1. Al abrir la puerta o detectar una falla, la salida cae y el motor se detiene. El rearme es manual.</div>
+ <p class="note"><strong>Referencia didáctica:</strong> Pilz PNOZ X4 DC. La asignación de bornes y el circuito exacto dependen de la variante y del manual aplicable; este modelo no sustituye el diseño ni la validación de una función de seguridad.</p>
+</section>
+</section>
 <section id="view-meter" class="mode-view hidden">
  <section class="panel meter-shell" style="margin-top:18px" id="multimeterLab">
   <div class="meter-heading"><div><h2>Multímetro digital virtual</h2><p class="sub">Selecciona la función y los puntos de prueba. Observa la lectura en el instrumento.</p></div><span class="meter-model-tag">INSTRUMENTO · VIRTUAL</span></div>
@@ -424,10 +493,10 @@ footer{color:#94a3b8;border-top:1px solid rgba(148,163,184,.16);max-width:1280px
     <label class="meter-label">Conexión de devanados del motor<select id="motorWindingTopology" class="meter-select"><option value="wye">Estrella (Y) · U2-V2-W2 unidos</option><option value="delta">Triángulo (Δ) · puentes U1-W2, V1-U2, W1-V2</option></select></label>
     <div id="motorTopologyInfo" class="feedback" style="margin-top:6px">Motor en estrella: U2, V2 y W2 forman el punto común.</div>
     <div class="meter-section-title">02 · Ajustes de medición</div>
-    <label class="meter-label">Selector de función<select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select></label>
+    <label class="meter-label">Selector de función<select id="meterMode" class="meter-select"><option value="vac">V~ · Tensión AC</option><option value="vdc">V⎓ · Tensión DC</option><option value="continuity">Continuidad / Ω</option><option value="current">A~ · Corriente (pinza)</option></select></label>
     <div class="meter-probe-grid">
-     <label class="meter-label"><span class="probe-dot black"></span> Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1" selected>L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="M_V1">Motor · V1</option><option value="M_W1">Motor · W1</option><option value="M_U2">Motor · U2</option><option value="M_V2">Motor · V2</option><option value="M_W2">Motor · W2</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
-     <label class="meter-label"><span class="probe-dot red"></span> Punta roja · V / Ω<select id="meterRed" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2" selected>L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="M_V1">Motor · V1</option><option value="M_W1">Motor · W1</option><option value="M_U2">Motor · U2</option><option value="M_V2">Motor · V2</option><option value="M_W2">Motor · W2</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option></select></label>
+     <label class="meter-label"><span class="probe-dot black"></span> Punta negra · COM<select id="meterBlack" class="meter-select"><option value="L1" selected>L1 · Entrada</option><option value="L2">L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="M_V1">Motor · V1</option><option value="M_W1">Motor · W1</option><option value="M_U2">Motor · U2</option><option value="M_V2">Motor · V2</option><option value="M_W2">Motor · W2</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option><option value="SAFE_24">Seguridad · +24 V</option><option value="SAFE_0">Seguridad · 0 V</option><option value="S11">Pilz · S11</option><option value="S12">Pilz · S12</option><option value="S21">Pilz · S21</option><option value="S22">Pilz · S22</option><option value="SAFE_OUT">Pilz · salida habilitada</option></select></label>
+     <label class="meter-label"><span class="probe-dot red"></span> Punta roja · V / Ω<select id="meterRed" class="meter-select"><option value="L1">L1 · Entrada</option><option value="L2" selected>L2 · Entrada</option><option value="L3">L3 · Entrada</option><option value="N">N · Neutro</option><option value="QF1_T1">QF1 · Salida T1</option><option value="KM1_T1">KM1 · Salida T1</option><option value="RT1_T1">RT1 · Salida T1</option><option value="M_U1">Motor · U1</option><option value="M_V1">Motor · V1</option><option value="M_W1">Motor · W1</option><option value="M_U2">Motor · U2</option><option value="M_V2">Motor · V2</option><option value="M_W2">Motor · W2</option><option value="A1">Bobina · A1</option><option value="A2">Bobina · A2</option><option value="RT1_95">RT1 · 95</option><option value="RT1_96">RT1 · 96</option><option value="KM1_13">KM1 · 13</option><option value="KM1_14">KM1 · 14</option><option value="SAFE_24">Seguridad · +24 V</option><option value="SAFE_0">Seguridad · 0 V</option><option value="S11">Pilz · S11</option><option value="S12">Pilz · S12</option><option value="S21">Pilz · S21</option><option value="S22">Pilz · S22</option><option value="SAFE_OUT">Pilz · salida habilitada</option></select></label>
     </div>
     <div id="meterClampControls" class="clamp-controls" style="display:none">
      <label class="meter-label">Conductor que abraza la pinza<select id="meterClampPhase" class="meter-select"><option value="L1">L1 · Fase 1</option><option value="L2">L2 · Fase 2</option><option value="L3">L3 · Fase 3</option></select></label>
@@ -613,7 +682,7 @@ $('diagram').classList.toggle('running',running);
 $('coilLamp').classList.toggle('on',running);
 $('coilLamp').setAttribute('fill',tripped?'#f7dada':running?'#35c98b':'#e4ebf1');
 }
-function start(){if(!qfClosed){log('Marcha bloqueada: QF1 está abierto; cierre la protección trifásica.');return}if(emergencyLatched){log('Marcha bloqueada: parada de emergencia enclavada. Libere y rearme manualmente.');return}if(tripped){log('Marcha bloqueada: rearme RT1 requerido.');return}if(running)return;$('meterIsolated').checked=false;running=true;lastThermal=Date.now();log('Pulsador S1: KM1 energizado; contactos principales cerrados; motor en marcha.');update();startThermalModel()}
+function start(){if(!safetyReady){log('Marcha bloqueada: relé de seguridad sin permiso. Cierre la puerta y realice el rearme en el módulo de seguridad.');return}if(!qfClosed){log('Marcha bloqueada: QF1 está abierto; cierre la protección trifásica.');return}if(emergencyLatched){log('Marcha bloqueada: parada de emergencia enclavada. Libere y rearme manualmente.');return}if(tripped){log('Marcha bloqueada: rearme RT1 requerido.');return}if(running)return;$('meterIsolated').checked=false;running=true;lastThermal=Date.now();log('Pulsador S1: KM1 energizado; contactos principales cerrados; motor en marcha.');update();startThermalModel()}
 function trip(){running=false;tripped=true;thermal=100;demoOverload=false;stopThermalModel();log('DISPARO RT1: sobrecarga detectada; abre 95-96, cae KM1 y el motor se detiene.');update()}
 function startThermalModel(){stopThermalModel();thermalTimer=setInterval(()=>{if(!running){if(!tripped){thermal=Math.max(0,thermal-1.8*.1);update()}return}const ratio=maximumPhaseCurrent()/Math.max(0.1,+$('overload').value);const dt=.1; if(ratio>1){const rate=Math.pow(ratio*ratio-1,0.7)*3.2*(demoOverload?18:1);thermal=Math.min(100,thermal+rate*dt)}else{thermal=Math.max(0,thermal-1.8*dt)}if(thermal>=100){trip();return}update()},100)}
 function stopThermalModel(){if(thermalTimer){clearInterval(thermalTimer);thermalTimer=null}}
@@ -670,7 +739,7 @@ $('disturbance').addEventListener('change',()=>{
 });
 update();
 // Etapa 1: selectores y puntas visuales conectadas a terminales del esquema.
-const meterTerminalNames={L1:'L1 · Entrada',L2:'L2 · Entrada',L3:'L3 · Entrada',N:'N · Neutro',QF1_T1:'QF1 · Salida T1',KM1_T1:'KM1 · Salida T1',RT1_T1:'RT1 · Salida T1',M_U1:'Motor · U1',M_V1:'Motor · V1',M_W1:'Motor · W1',M_U2:'Motor · U2',M_V2:'Motor · V2',M_W2:'Motor · W2',A1:'Bobina · A1',A2:'Bobina · A2',RT1_95:'RT1 · 95',RT1_96:'RT1 · 96',KM1_13:'KM1 · 13',KM1_14:'KM1 · 14'};
+const meterTerminalNames={L1:'L1 · Entrada',L2:'L2 · Entrada',L3:'L3 · Entrada',N:'N · Neutro',QF1_T1:'QF1 · Salida T1',KM1_T1:'KM1 · Salida T1',RT1_T1:'RT1 · Salida T1',M_U1:'Motor · U1',M_V1:'Motor · V1',M_W1:'Motor · W1',M_U2:'Motor · U2',M_V2:'Motor · V2',M_W2:'Motor · W2',A1:'Bobina · A1',A2:'Bobina · A2',RT1_95:'RT1 · 95',RT1_96:'RT1 · 96',KM1_13:'KM1 · 13',KM1_14:'KM1 · 14',SAFE_24:'Seguridad · +24 V',SAFE_0:'Seguridad · 0 V',S11:'Pilz · S11',S12:'Pilz · S12',S21:'Pilz · S21',S22:'Pilz · S22',SAFE_OUT:'Pilz · salida habilitada'};
 function meterSyncTerminals(){const black=$('meterBlack').value,red=$('meterRed').value;document.querySelectorAll('.meter-terminal').forEach(n=>{n.classList.toggle('black-selected',n.dataset.terminal===black);n.classList.toggle('red-selected',n.dataset.terminal===red)});$('meterConnectionStatus').textContent='Negra: '+meterTerminalNames[black]+' · Roja: '+meterTerminalNames[red]}
 $('meterBlack').addEventListener('change',meterSyncTerminals);$('meterRed').addEventListener('change',meterSyncTerminals);
 // Etapa 2: modelo fasorial de red y conexiones reales de los seis bornes del motor.
@@ -687,6 +756,7 @@ function motorTerminalNode(id){
  return nodes[id]||null;
 }
 function meterTerminalPotential(id){
+ if(id==='SAFE_24')return {re:24,im:0};if(id==='SAFE_0')return {re:0,im:0};if(['S11','S21'].includes(id))return {re:24,im:0};if(id==='S12')return {re:safetyCh1?24:0,im:0};if(id==='S22')return {re:safetyCh2?24:0,im:0};if(id==='SAFE_OUT')return {re:safetyReady?24:0,im:0};
  if(id==='N')return {re:0,im:0};
  const phase=id==='L1'?'L1':id==='L2'?'L2':id==='L3'?'L3':null;
  if(phase)return meterPhasor(phase);
@@ -718,6 +788,7 @@ function meterRefreshNetwork(){
 }
 function meterResistance(a,b){
  const pair=[a,b].sort().join('|');
+ if(pair==='S11|S12')return safetyCh1?0.2:Infinity;if(pair==='S21|S22')return safetyCh2?0.2:Infinity;
  if(pair==='RT1_95|RT1_96')return tripped?Infinity:0.2;
  if(pair==='KM1_13|KM1_14')return running?0.2:Infinity;
  if(pair==='A1|A2')return running?Infinity:420;
@@ -758,6 +829,7 @@ function meterMeasure(){
   return;
  }
  if(black===red){$('meterDisplay').textContent='0.00';$('meterUnit').textContent=mode==='vac'?'V AC':'Ω';$('meterStatus').textContent='Ambas puntas están en el mismo terminal: lectura diferencial nula.';return}
+ if(mode==='vdc'){const val=meterTerminalPotential(black).re-meterTerminalPotential(red).re;$('meterDisplay').textContent=Math.abs(val)<.005?'0.00':val.toFixed(2);$('meterUnit').textContent='V DC';$('meterStatus').textContent='Medición DC entre '+(meterTerminalNames[black]||black)+' y '+(meterTerminalNames[red]||red)+'. Modelo didáctico de circuito de seguridad.';return}
  if(mode==='vac'){
   if((black==='N'||red==='N')&&$('meterTopology').value!=='wye'){$('meterDisplay').textContent='OL';$('meterUnit').textContent='V AC RMS';$('meterStatus').textContent='Medición L-N no disponible: la configuración delta no dispone de neutro convencional.';return}
   if(!qfClosed&&['QF1_T1','KM1_T1','RT1_T1','M_U1','M_V1','M_W1','M_U2','M_V2','M_W2'].some(t=>black===t||red===t)){$('meterDisplay').textContent='0.0';$('meterUnit').textContent='V AC RMS';$('meterStatus').textContent='QF1 abierto: el circuito aguas abajo está sin alimentación en el modelo.';return}
@@ -774,7 +846,7 @@ $('meterBlack').addEventListener('change',()=>{meterSyncTerminals();meterMeasure
 $('meterRed').addEventListener('change',()=>{meterSyncTerminals();meterMeasure()});
 $('meterTopology').addEventListener('change',()=>{meterRefreshNetwork();meterMeasure()});$('motorWindingTopology').addEventListener('change',()=>{meterRefreshMotorTopology();meterMeasure()});$('voltage').addEventListener('input',meterRefreshNetwork);$('frequency').addEventListener('input',meterRefreshNetwork);meterRefreshNetwork();
 function meterDialSync(){
- const mode=$('meterMode').value,angles={vac:-104,continuity:-53,current:40},values={vac:0,continuity:1,current:2};
+ const mode=$('meterMode').value,angles={vac:-104,vdc:-78,continuity:-53,current:40},values={vac:0,vdc:1,continuity:2,current:3};
  $('meterKnobNeedle').style.transform='rotate('+angles[mode]+'deg)';
  $('meterDialSvg').setAttribute('aria-valuenow',values[mode]);
  $('meterDialSvg').setAttribute('aria-valuetext',$('meterMode').selectedOptions[0].text);
@@ -802,14 +874,14 @@ $('meterDialSvg').addEventListener('click',e=>{
  const svg=$('meterDialSvg'),rect=svg.getBoundingClientRect();
  const x=(e.clientX-rect.left)*220/rect.width,y=(e.clientY-rect.top)*170/rect.height;
  const angle=Math.atan2(y-112,x-110)*180/Math.PI;
- const detents=[{mode:'vac',angle:-162},{mode:'continuity',angle:-111},{mode:'current',angle:-18}];
+ const detents=[{mode:'vac',angle:-162},{mode:'vdc',angle:-137},{mode:'continuity',angle:-111},{mode:'current',angle:-18}];
  const circularDistance=(a,b)=>Math.abs(((a-b+540)%360)-180);
  const nearest=detents.reduce((best,item)=>circularDistance(angle,item.angle)<circularDistance(angle,best.angle)?item:best,detents[0]);
  $('meterMode').value=nearest.mode;
  $('meterMode').dispatchEvent(new Event('change',{bubbles:true}));
 });
 $('meterDialSvg').addEventListener('keydown',e=>{
- const modes=['vac','continuity','current'],index=modes.indexOf($('meterMode').value);
+ const modes=['vac','vdc','continuity','current'],index=modes.indexOf($('meterMode').value);
  if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();$('meterMode').value=modes[(index+1)%modes.length];$('meterMode').dispatchEvent(new Event('change',{bubbles:true}))}
  if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();$('meterMode').value=modes[(index+2)%modes.length];$('meterMode').dispatchEvent(new Event('change',{bubbles:true}))}
 });
@@ -940,7 +1012,7 @@ function quizFinish(){const pct=Math.round(quizScoreValue/15*100),msg=quizScoreV
 $('quizStart').addEventListener('click',quizBegin);$('clearQuizHistory').addEventListener('click',()=>{try{localStorage.removeItem('dolQuizHistory')}catch(e){}quizRenderHistory()});quizRenderHistory();
 
   // Navegación modular: cada herramienta ocupa su propia vista.
-  const moduleViews={simulator:'view-simulator',meter:'view-meter',diagnosis:'view-diagnosis',learn:'view-learn',quiz:'view-quiz'};
+  const moduleViews={simulator:'view-simulator',safety:'view-safety',meter:'view-meter',diagnosis:'view-diagnosis',learn:'view-learn',quiz:'view-quiz'};
   function switchModule(name){
     Object.entries(moduleViews).forEach(([key,id])=>{
       document.getElementById(id).classList.toggle('hidden',key!==name);
