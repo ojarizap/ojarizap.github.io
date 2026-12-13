@@ -17,6 +17,7 @@
 <section id="wiring" class="page"><div class="grid"><div>
 <div class="panel"><div class="row"><h2>Banco de conexión virtual</h2><span class="pill">24 VDC · PELV/SELV didáctico</span></div><p class="muted">Configura el sensor y observa el recorrido de corriente. El esquema cambia con la topología seleccionada.</p>
 <div class="controls">
+<div class="field"><label for="sensorTech">Tecnología de detección</label><select id="sensorTech"><option value="inductive">Inductivo · detecta metal</option><option value="capacitive">Capacitivo · detecta distintos materiales</option></select></div>
 <div class="field"><label for="kind">Tipo de salida</label><select id="kind"><option value="pnp">PNP · salida sourcing</option><option value="npn">NPN · salida sinking</option></select></div>
 <div class="field"><label for="wires">Configuración</label><select id="wires"><option value="3">3 hilos · marrón, azul, negro</option><option value="4">4 hilos · salida negra y blanca</option></select></div>
 <div class="field"><label for="logic">Función de conmutación</label><select id="logic"><option value="NO">NO · activa al detectar</option><option value="NC">NC · activa sin detectar</option></select></div>
@@ -37,19 +38,32 @@
 <path d="M95 100H945" stroke="#f1b66e" stroke-width="5" stroke-linecap="round"/><path d="M95 448H945" stroke="#70a9ed" stroke-width="5" stroke-linecap="round"/>
 <rect x="35" y="72" width="120" height="58" rx="9" fill="#3c2d1d" stroke="#c58b4b"/><text x="95" y="95" fill="#ffd59e" text-anchor="middle" font-size="13" font-weight="700">FUENTE DC</text><text x="95" y="114" fill="#fff" text-anchor="middle" font-size="17">24 V</text>
 <text x="170" y="91" fill="#ffd59e" font-size="13" font-weight="700">L+ / +24 V</text><text x="170" y="474" fill="#9fcaff" font-size="13" font-weight="700">M / 0 V</text>
-<!-- Sensor body -->
+<!-- Sensor industrial cilíndrico roscado -->
 <rect x="205" y="150" width="300" height="230" rx="15" fill="url(#sensorGrad)" stroke="#4e7899" stroke-width="2"/>
-<text x="355" y="180" fill="#fff" text-anchor="middle" font-size="19" font-weight="800">SENSOR 3 HILOS</text>
-<rect x="230" y="205" width="100" height="105" rx="10" fill="#0b1b2c" stroke="#527797"/>
-<circle id="sensorFace" cx="280" cy="250" r="19" fill="#64748b" stroke="#d6e5f2" stroke-width="2"/>
-<text x="280" y="290" fill="#b7cce0" text-anchor="middle" font-size="11">CARA ACTIVA</text>
-<rect id="targetObject" x="170" y="232" width="25" height="36" rx="4" fill="#c6d4e2" stroke="#fff" stroke-width="2"/>
-<text x="182" y="220" fill="#9db0c6" text-anchor="middle" font-size="10">OBJETO</text>
-<rect x="355" y="205" width="125" height="105" rx="10" fill="#0b1b2c" stroke="#527797"/>
-<text x="417" y="228" fill="#a9c3d9" text-anchor="middle" font-size="12">ETAPA DE SALIDA</text>
-<path id="transistorSymbol" d="M385 250H405M405 235V275M405 250L438 230M405 260L438 280" stroke="#e8f4ff" stroke-width="3" fill="none"/>
-<text id="svgType" x="417" y="299" fill="#9be5ff" text-anchor="middle" font-size="15" font-weight="800">PNP</text>
-<text id="sensorLedLabel" x="355" y="350" fill="#9db0c6" text-anchor="middle" font-size="12">LED SENSOR · OFF</text>
+<text x="355" y="180" fill="#fff" text-anchor="middle" font-size="19" font-weight="800">SENSOR INDUSTRIAL</text>
+<!-- Cuerpo cilíndrico en perspectiva -->
+<g filter="url(#glow)">
+ <path d="M245 225L270 210H425L450 225V292L425 307H270L245 292Z" fill="#aeb9c4" stroke="#e4edf4" stroke-width="2"/>
+ <path d="M270 210V307M288 212V305M306 212V305M324 212V305M342 212V305M360 212V305M378 212V305M396 212V305M414 212V305" stroke="#718292" stroke-width="3" opacity=".8"/>
+ <path d="M245 225L270 210V307L245 292Z" fill="#7f8e9b"/>
+ <path d="M425 210L450 225V292L425 307Z" fill="#647482"/>
+ <rect x="450" y="230" width="24" height="58" rx="6" fill="#188cae" stroke="#80e5ff" stroke-width="2"/>
+ <rect x="438" y="235" width="9" height="48" rx="4" fill="#e7bd55" opacity=".95"/>
+ <circle id="sensorFace" cx="477" cy="259" r="7" fill="#64748b" stroke="#d6e5f2" stroke-width="2"/>
+</g>
+<text id="sensorLedLabel" x="355" y="335" fill="#9db0c6" text-anchor="middle" font-size="12">LED SENSOR · OFF</text>
+<text id="sensorModelLabel" x="355" y="355" fill="#9be5ff" text-anchor="middle" font-size="12" font-weight="800">INDUCTIVO · PNP</text>
+<!-- Campo de detección -->
+<g id="detectField" fill="none" stroke="#42c8f5" stroke-width="3" opacity=".2">
+ <path d="M490 225Q535 259 490 293"/><path d="M500 208Q565 259 500 310"/><path d="M510 190Q595 259 510 328"/>
+</g>
+<!-- Objeto móvil -->
+<g id="targetObject" transform="translate(0 0)">
+ <path d="M575 236L594 225L613 236V278L594 289L575 278Z" fill="#c6d4e2" stroke="#fff" stroke-width="2"/>
+ <path d="M575 236L594 247L613 236M594 247V289" stroke="#8398aa" stroke-width="2" fill="none"/>
+</g>
+<text x="594" y="215" fill="#9db0c6" text-anchor="middle" font-size="11">OBJETO</text>
+<text x="355" y="202" fill="#b7cce0" text-anchor="middle" font-size="11">CUERPO ROSCADO · M18</text>
 <!-- PLC input block -->
 <rect x="700" y="150" width="295" height="230" rx="15" fill="url(#plcGrad)" stroke="#4e7899" stroke-width="2"/>
 <text x="847" y="180" fill="#fff" text-anchor="middle" font-size="19" font-weight="800">PLC · ENTRADA DIGITAL</text>
@@ -163,17 +177,17 @@
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const controls=['kind','wires','logic','target','plc','fault'];
+const controls=['sensorTech','kind','wires','logic','target','plc','fault'];
 let cycleTimer=null,cyclePhase=0;
 function setTarget(detected){$('target').value=detected?'yes':'no';calc();}
-function toggleCycle(){if(cycleTimer){clearInterval(cycleTimer);cycleTimer=null;$('autoCycle').textContent='▶ Iniciar ciclo automático';$('cycleStatus').textContent='Simulación en pausa';$('targetObject').style.transform='translateX(0px)';return}$('autoCycle').textContent='Ⅱ Pausar ciclo';$('cycleStatus').textContent='Objeto en movimiento';cycleTimer=setInterval(()=>{cyclePhase++;const detected=cyclePhase%2===0;setTarget(detected);$('targetObject').style.transform=detected?'translateX(-34px)':'translateX(0px)';$('targetObject').style.transition='transform .55s ease-in-out';$('cycleStatus').textContent=detected?'Objeto detectado · salida conmuta':'Objeto retirado · salida retorna';},1800);}
-$('autoCycle').addEventListener('click',toggleCycle);$('singleDetect').addEventListener('click',()=>{const next=$('target').value!=='yes';setTarget(next);$('targetObject').style.transition='transform .45s ease';$('targetObject').style.transform=next?'translateX(-34px)':'translateX(0px)';$('cycleStatus').textContent=next?'Objeto detectado manualmente':'Objeto retirado manualmente';});
+function toggleCycle(){if(cycleTimer){clearInterval(cycleTimer);cycleTimer=null;$('autoCycle').textContent='▶ Iniciar ciclo automático';$('cycleStatus').textContent='Simulación en pausa';$('targetObject').setAttribute('transform','translate(0 0)');return}$('autoCycle').textContent='Ⅱ Pausar ciclo';$('cycleStatus').textContent='Objeto en movimiento';cycleTimer=setInterval(()=>{cyclePhase++;const detected=cyclePhase%2===0;setTarget(detected);$('targetObject').setAttribute('transform',detected?'translate(-75 0)':'translate(0 0)');$('targetObject').style.transition='transform .55s ease-in-out';$('cycleStatus').textContent=detected?'Objeto detectado · salida conmuta':'Objeto retirado · salida retorna';},1800);}
+$('autoCycle').addEventListener('click',toggleCycle);$('singleDetect').addEventListener('click',()=>{const next=$('target').value!=='yes';setTarget(next);$('targetObject').style.transition='transform .45s ease';$('targetObject').setAttribute('transform',next?'translate(-75 0)':'translate(0 0)');$('cycleStatus').textContent=next?'Objeto detectado manualmente':'Objeto retirado manualmente';});
 
 function state(){const kind=$('kind').value,logic=$('logic').value,det=$('target').value==='yes',active=(logic==='NO'?det:!det);return{kind,logic,det,active,wires:$('wires').value,plc:$('plc').value,fault:$('fault').value}}
 function calc(){const s=state();let supply=s.fault!=='supply',active=s.active&&supply,signal=s.kind==='pnp'?(active?24:null):(active?0:null);let faultText='';if(s.fault==='open'){signal=null;faultText='El conductor BK está abierto: el PLC queda separado de la salida.'}if(s.fault==='short0'){signal=0;faultText='BK está derivado a 0 V. Puede simular una activación permanente en una entrada PNP.'}if(s.fault==='short24'){signal=24;faultText='BK está derivado a +24 V. Puede simular una activación permanente en una entrada compatible.'}if(s.fault==='supply'){signal=null;faultText='Sin alimentación no se puede asumir un nivel de salida válido.'}if(s.fault==='common')faultText='La referencia/común del PLC no corresponde a la topología elegida.';if(s.fault==='none')faultText='Sin falla insertada.';if(s.fault==='common'){} 
-const compatible=(s.kind==='pnp'&&s.plc==='pnp')||(s.kind==='npn'&&s.plc==='npn');const faultCommon=s.fault==='common';const energized=supply&&s.fault!=='open';$('svgType').textContent=s.kind.toUpperCase();$('sensorLedLabel').textContent='LED SENSOR · '+(active&&supply?'ON':'OFF');$('sensorFace').setAttribute('fill',active&&supply?'#42d6a0':'#64748b');$('sensorFace').classList.toggle('targetPulse',active&&supply);const plcOn=compatible&&!faultCommon&&signal!==null&&((s.kind==='pnp'&&signal>10)||(s.kind==='npn'&&signal<5));$('diLed').setAttribute('fill',plcOn?'#42d6a0':'#4b5c70');$('inputState').textContent=plcOn?'1':'0';$('currentRoutePnp').style.opacity=(s.kind==='pnp'&&active&&supply&&s.fault==='none')?'.9':'0';$('currentRouteNpn').style.opacity=(s.kind==='npn'&&active&&supply&&s.fault==='none')?'.9':'0';$('currentRoutePnp').style.animation=(s.kind==='pnp'&&active&&supply&&s.fault==='none')?'flowDash .7s linear infinite':'none';$('currentRouteNpn').style.animation=(s.kind==='npn'&&active&&supply&&s.fault==='none')?'flowDash .7s linear infinite':'none';$('flowCaption').textContent=active?(s.kind==='pnp'?'PNP activo: +24 V → transistor del sensor → BK → entrada PLC → M.':'NPN activo: +24 V → carga de entrada PLC → BK → transistor del sensor → M.'):'Sin corriente de carga en el modelo: transistor de salida en corte.';
+const compatible=(s.kind==='pnp'&&s.plc==='pnp')||(s.kind==='npn'&&s.plc==='npn');const faultCommon=s.fault==='common';const energized=supply&&s.fault!=='open';$('svgType').textContent=s.kind.toUpperCase();$('sensorModelLabel').textContent=($('sensorTech').value==='inductive'?'INDUCTIVO':'CAPACITIVO')+' · '+s.kind.toUpperCase();$('detectField').style.opacity=active&&supply?'.95':'.18';$('detectField').style.filter=active&&supply?'drop-shadow(0 0 8px #42c8f5)':'none';$('sensorFace').setAttribute('fill',active&&supply?'#42d6a0':'#64748b');$('sensorLedLabel').textContent='LED SENSOR · '+(active&&supply?'ON':'OFF');$('sensorFace').setAttribute('fill',active&&supply?'#42d6a0':'#64748b');$('sensorFace').classList.toggle('targetPulse',active&&supply);const plcOn=compatible&&!faultCommon&&signal!==null&&((s.kind==='pnp'&&signal>10)||(s.kind==='npn'&&signal<5));$('diLed').setAttribute('fill',plcOn?'#42d6a0':'#4b5c70');$('inputState').textContent=plcOn?'1':'0';$('currentRoutePnp').style.opacity=(s.kind==='pnp'&&active&&supply&&s.fault==='none')?'.9':'0';$('currentRouteNpn').style.opacity=(s.kind==='npn'&&active&&supply&&s.fault==='none')?'.9':'0';$('currentRoutePnp').style.animation=(s.kind==='pnp'&&active&&supply&&s.fault==='none')?'flowDash .7s linear infinite':'none';$('currentRouteNpn').style.animation=(s.kind==='npn'&&active&&supply&&s.fault==='none')?'flowDash .7s linear infinite':'none';$('flowCaption').textContent=active?(s.kind==='pnp'?'PNP activo: +24 V → transistor del sensor → BK → entrada PLC → M.':'NPN activo: +24 V → carga de entrada PLC → BK → transistor del sensor → M.'):'Sin corriente de carga en el modelo: transistor de salida en corte.';
 $('brownWire').setAttribute('opacity',supply?'1':'.22');$('blueWire').setAttribute('opacity',supply?'1':'.22');$('blackWire').setAttribute('opacity',s.fault==='open'?'.16':'1');$('blackWire').setAttribute('stroke',signal===24?'#42d6a0':signal===0?'#ffd166':'#f2f4f7');$('whiteWire').style.display=s.wires==='4'?'block':'none';$('whiteLabel').textContent=s.wires==='4'?'WH · salida complementaria*':'WH · no instalado';$('loadPath').setAttribute('stroke',active?'#42d6a0':'#64748b');$('blackFlow').classList.toggle('paused',!(active&&supply&&s.fault==='none'));$('blackFlow').setAttribute('stroke',s.kind==='pnp'?'#42d6a0':'#ffd166');$('blackFlow').style.animationDirection=s.kind==='pnp'?'normal':'reverse';$('diLed').classList.toggle('ledPulse',plcOn);$('wave').setAttribute('d',plcOn?'M10 88H55V12H150V88H245V12H340V88H435V12H530V88H625V12H690':'M10 88H690');$('waveLabel').textContent=plcOn?'I0.0 = 1 · entrada energizada en el modelo':'I0.0 = 0 · entrada desenergizada o no reconocida';
-let desc=s.kind==='pnp'?'PNP (sourcing): cuando activa, el transistor conecta BK hacia el positivo. La corriente sale por BK, atraviesa la entrada/carga y retorna por M (0 V).':'NPN (sinking): cuando activa, el transistor conecta BK hacia 0 V. La corriente convencional llega desde el positivo de la entrada/carga y retorna por BK hacia M.';if(s.wires==='4')desc+=' El conductor blanco puede ser una segunda salida (por ejemplo NC mientras negro es NO), pero debes verificar la ficha del sensor: no es una asignación universal.';$('explain').textContent=desc;
+let desc=( $('sensorTech').value==='inductive'?'Sensor inductivo: genera un campo electromagnético de alta frecuencia y detecta principalmente objetos metálicos por corrientes inducidas.':'Sensor capacitivo: detecta cambios de capacitancia; puede detectar materiales metálicos y no metálicos según ajuste, distancia y constante dieléctrica.')+' '+(s.kind==='pnp'?'Salida PNP (sourcing): al activarse, conecta BK al positivo y suministra corriente a la entrada compatible.':'Salida NPN (sinking): al activarse, conecta BK hacia 0 V y absorbe corriente desde una entrada compatible.');if(s.wires==='4')desc+=' El conductor blanco puede ser una segunda salida (por ejemplo NC mientras negro es NO), pero debes verificar la ficha del sensor: no es una asignación universal.';$('explain').textContent=desc;
 $('compat').className='status '+(compatible&&!faultCommon?'good':'warn');$('compat').textContent=compatible&&!faultCommon?'Topología teórica coincidente: '+(s.kind==='pnp'?'PNP con entrada de común M.':'NPN con entrada de común positivo.'):'No coincide o se insertó una falla de común. Confirma el circuito de entrada del módulo; no basta con el nombre del PLC.';
 $('result').className='status '+(s.fault==='none'&&compatible?'good':'warn');$('result').textContent='Estado: '+(active?'sensor en condición de salida activa':'sensor en condición de salida inactiva')+'. '+faultText+' '+(signal===null?'Tensión BK: indeterminada/alta impedancia; no fuerces una lectura ideal de 0 o 24 V.': 'Nivel ideal modelado en BK–BU: '+signal+' V.')+' '+(compatible?'La topología de entrada seleccionada coincide en este modelo.':'Revisa compatibilidad y común PLC.');
 meter();diagnose();}
