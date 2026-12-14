@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Notas técnicas breves de Omar Ariza sobre electrónica digital, microcontroladores, semiconductores y electrónica de potencia, con fuentes de fabricantes y documentación técnica.">
+<meta name="theme-color" content="#071426">
+<link rel="canonical" href="https://ojarizap.github.io/conocimiento/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Conocimiento en ingeniería | Omar Ariza">
+<meta property="og:description" content="Conceptos de electrónica y automatización explicados en notas breves y respaldados por documentación técnica.">
+<meta property="og:url" content="https://ojarizap.github.io/conocimiento/">
+<title>Conocimiento en ingeniería | Omar Ariza</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102945;--line:rgba(148,190,225,.18);--text:#e8f2fc;--muted:#9bb0c5;--cyan:#38bdf8;--blue:#4f83ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}a{color:#69d2ff}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid var(--line);background:#08182a}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{color:white;font-weight:850;letter-spacing:.06em;text-decoration:none}.brand small{display:block;color:var(--cyan);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase}.back{border:1px solid var(--line);padding:8px 13px;border-radius:9px;text-decoration:none;color:#dcecf9;font-size:.88rem}.hero{padding:58px 0 36px;background:radial-gradient(ellipse at 85% 10%,rgba(56,189,248,.17),transparent 42%),linear-gradient(135deg,#071426,#0b1e35)}.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:850}.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:10px 0;color:#f4f9ff}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:#b4c7d9;max-width:720px;margin:0}.intro{padding:25px 0 10px}.filters{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 24px}.filter{border:1px solid var(--line);border-radius:30px;background:#102945;color:#c8d9e8;padding:8px 14px;cursor:pointer;font:inherit;font-size:.84rem}.filter.active{background:linear-gradient(110deg,#1686c6,#356be0);border-color:#48c8f5;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:56px}.card{background:linear-gradient(145deg,rgba(16,41,69,.97),rgba(10,29,50,.98));border:1px solid var(--line);border-radius:16px;padding:21px;min-width:0}.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#8eaac3;font-size:.74rem}.tag{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.22);border-radius:30px;color:#7dd3fc;padding:3px 9px;font-weight:750}.card h2{font-size:1.25rem;line-height:1.25;margin:12px 0 8px;color:#f0f7ff}.lead{color:#b5c8da;margin:0 0 14px}.key{border-left:3px solid var(--cyan);background:rgba(56,189,248,.07);padding:11px 13px;border-radius:0 9px 9px 0;margin:14px 0;color:#d7e9f8;font-size:.91rem}.card h3{font-size:.9rem;margin:15px 0 5px;color:#7dd3fc}.card p,.card li{font-size:.9rem;color:#b2c5d7}.card ul{padding-left:19px;margin:6px 0}.formula{background:#061321;border:1px solid var(--line);padding:10px 12px;border-radius:9px;color:#d7efff;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;overflow:auto}.source{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;text-decoration:none}.source:hover{text-decoration:underline}.note{font-size:.78rem;color:#8ea5ba;margin-top:8px}.empty{display:none;color:var(--muted);padding:25px}.footer{border-top:1px solid var(--line);padding:23px 0;color:#8ea5ba;font-size:.82rem}.footer a{color:#8edcff}@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:42px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">OMAR ARIZA<small>Tecnología e Ingeniería</small></a><a class="back" href="/">← Volver al portafolio</a></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">Biblioteca de consulta · Notas técnicas</div><h1>Conocimiento en <em>ingeniería.</em></h1><p>Electrónica explicada en pequeñas dosis: conceptos clave, ejemplos de aplicación y documentación para profundizar. Cada nota distingue la explicación didáctica de las especificaciones que deben verificarse en la hoja de datos.</p></div></section>
+<section class="wrap intro"><div class="eyebrow">Explora por tema</div><div class="filters" role="group" aria-label="Filtrar notas"><button class="filter active" data-filter="all">Todo</button><button class="filter" data-filter="digital">Electrónica digital</button><button class="filter" data-filter="micro">Microcontroladores</button><button class="filter" data-filter="power">Semiconductores y potencia</button><button class="filter" data-filter="analog">Señales y medición</button></div></section>
+<section class="wrap grid" id="notes">
+<article class="card" data-category="digital">
+<div class="meta"><span class="tag">Electrónica digital</span><span>Lectura · 2 min</span></div>
+<h2>01 · Compuertas lógicas: decisiones con 0 y 1</h2>
+<p class="lead">Una compuerta lógica recibe una o más señales binarias y produce una salida según una función booleana.</p>
+<div class="key"><strong>Idea clave:</strong> AND solo entrega 1 cuando todas sus entradas son 1. OR entrega 1 si al menos una entrada es 1. NOT invierte el estado.</div>
+<div class="formula">A B | AND | OR | NAND<br>0 0 |  0  |  0 |  1<br>0 1 |  0  |  1 |  1<br>1 0 |  0  |  1 |  1<br>1 1 |  1  |  1 |  0</div>
+<h3>¿Dónde se utilizan?</h3><p>En enclavamientos digitales, decodificadores, temporización lógica y dentro de circuitos de control. En automatización, una condición AND puede representar que varias condiciones deben cumplirse antes de permitir una acción.</p>
+<a class="source" href="https://www.ti.com/en-us/product-category/logic-voltage-translation/logic-gates" target="_blank" rel="noopener noreferrer">Fuente técnica: Texas Instruments · Familias y funciones de compuertas ↗</a>
+<a class="source" href="https://www.ti.com/lit/an/scla007a/scla007a.pdf" target="_blank" rel="noopener noreferrer">Profundizar: TI · HCMOS Design Considerations ↗</a>
+</article>
+<article class="card" data-category="micro">
+<div class="meta"><span class="tag">Microcontroladores</span><span>Lectura · 2 min</span></div>
+<h2>02 · ¿Qué hace realmente un microcontrolador?</h2>
+<p class="lead">Es un circuito integrado que reúne un procesador, memoria y periféricos para leer señales, ejecutar instrucciones y controlar salidas.</p>
+<div class="key"><strong>Idea clave:</strong> el microcontrolador no es solamente una CPU: integra recursos para interactuar con el mundo físico.</div>
+<h3>Bloques que conviene reconocer</h3><ul><li><strong>CPU:</strong> ejecuta instrucciones.</li><li><strong>Flash:</strong> almacena el programa.</li><li><strong>RAM:</strong> guarda datos temporales.</li><li><strong>GPIO:</strong> entradas y salidas digitales.</li><li><strong>Temporizadores, ADC y comunicaciones:</strong> conectan el programa con señales y dispositivos externos.</li></ul>
+<p>Ejemplo documentado: el ATmega328P dispone de 32 KB de Flash, 2 KB de SRAM, 1 KB de EEPROM y periféricos como temporizadores, USART, SPI, I²C y ADC. Es un ejemplo didáctico conocido; Microchip lo marca actualmente como no recomendado para diseños nuevos.</p>
+<a class="source" href="https://www.microchip.com/en-us/product/ATmega328p" target="_blank" rel="noopener noreferrer">Fuente primaria: Microchip · Ficha del ATmega328P ↗</a>
+</article>
+<article class="card" data-category="power">
+<div class="meta"><span class="tag">Semiconductores y potencia</span><span>Lectura · 2 min</span></div>
+<h2>03 · MOSFET: un interruptor controlado por tensión</h2>
+<p class="lead">El MOSFET es un transistor de efecto de campo con terminales Gate, Drain y Source. La tensión entre Gate y Source controla la conducción del canal.</p>
+<div class="key"><strong>Idea clave:</strong> no basta con mirar VGS(th). La tensión umbral indica el inicio de conducción bajo condiciones de prueba; para diseñar un interruptor hay que revisar RDS(on) a la tensión de compuerta disponible.</div>
+<h3>En una aplicación real</h3><p>Un MOSFET de canal N puede utilizarse como interruptor de lado bajo: la carga se conecta a la alimentación y el transistor queda entre la carga y 0 V. Para cargas inductivas y conmutación rápida hay que considerar protección, disipación y accionamiento de compuerta.</p>
+<a class="source" href="https://www.infineon.com/product-information/how-does-a-mosfet-work" target="_blank" rel="noopener noreferrer">Fuente técnica: Infineon · Estructura y funcionamiento del MOSFET ↗</a>
+<a class="source" href="https://www.infineon.com/product-information/how-does-a-mosfet-work-as-a-switch" target="_blank" rel="noopener noreferrer">Aplicación: Infineon · MOSFET como interruptor ↗</a>
+</article>
+<article class="card" data-category="analog">
+<div class="meta"><span class="tag">Señales y medición</span><span>Lectura · 2 min</span></div>
+<h2>04 · ADC: convertir una tensión en un número</h2>
+<p class="lead">Un convertidor analógico-digital toma una señal de tensión y la representa mediante un código numérico. La resolución determina cuántos niveles puede representar.</p>
+<div class="key"><strong>Idea clave:</strong> un ADC de n bits ofrece 2ⁿ códigos posibles. Con 10 bits son 1024 niveles; con 12 bits son 4096.</div>
+<div class="formula">Código ideal ≈ (VIN / VREF) × (2ⁿ − 1)</div>
+<h3>Ejemplo rápido</h3><p>Con un ADC ideal de 10 bits y VREF = 5 V, una entrada de 2,5 V corresponde aproximadamente al código 512. El resultado real depende de la referencia, el ruido, el error y la arquitectura del convertidor.</p>
+<a class="source" href="https://developerhelp.microchip.com/xwiki/bin/view/products/data-converters/adc-specs/basics/" target="_blank" rel="noopener noreferrer">Fuente primaria: Microchip · Fundamentos del ADC ↗</a>
+<a class="source" href="https://ww1.microchip.com/downloads/en/Appnotes/TB3209-Getting-Started-with-ADC-DS90003209.pdf" target="_blank" rel="noopener noreferrer">Documento técnico: Microchip TB3209 · Getting Started with ADC ↗</a>
+</article>
+<article class="card" data-category="power">
+<div class="meta"><span class="tag">Electrónica de potencia</span><span>Lectura · 2 min</span></div>
+<h2>05 · ¿Por qué un MOSFET necesita un driver?</h2>
+<p class="lead">Aunque la compuerta está aislada y prácticamente no consume corriente continua, presenta capacitancia y necesita carga para cambiar de estado.</p>
+<div class="key"><strong>Idea clave:</strong> el driver suministra y retira carga de la compuerta para controlar los tiempos de encendido y apagado.</div>
+<h3>¿Qué se gana?</h3><p>Un accionamiento adecuado permite controlar la velocidad de conmutación y las pérdidas. La selección depende de la carga de compuerta, la frecuencia, la tensión de accionamiento y el diseño del circuito.</p>
+<a class="source" href="https://www.infineon.com/product-information/how-does-a-gate-driver-work" target="_blank" rel="noopener noreferrer">Fuente técnica: Infineon · Funcionamiento de un gate driver ↗</a>
+<a class="source" href="https://www.infineon.com/assets/row/public/documents/24/42/infineon-gate-drive-for-power-mosfets-in-switchtin-applications-applicationnotes-en.pdf" target="_blank" rel="noopener noreferrer">Nota de aplicación: Infineon · Gate drive for power MOSFETs ↗</a>
+</article>
+</section>
+<div class="wrap empty" id="empty">No hay notas en esta categoría todavía. Pronto agregaremos más contenido.</div>
+</main>
+<footer class="footer"><div class="wrap">© 2026 Omar Ariza · Tecnología e Ingeniería · <a href="/">Volver al portafolio</a><p>Contenido educativo resumido y redactado con fines didácticos. Consulta siempre la hoja de datos del componente y las normas aplicables antes de diseñar o intervenir un equipo.</p></div></footer>
+<script>
+const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.toggle('active',b===btn));let count=0;cards.forEach(card=>{const show=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter;card.hidden=!show;if(show)count++});empty.style.display=count?'none':'block'}));
+</script>
+</body></html>
