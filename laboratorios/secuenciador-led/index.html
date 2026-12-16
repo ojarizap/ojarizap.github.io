@@ -14,7 +14,7 @@
 <section class="panel"><div class="eyebrow">03 · Código para Arduino</div><h2>Programa base del montaje real</h2><p class="muted">El programa usa <code>millis()</code> en lugar de <code>delay()</code>, por lo que el control del tiempo no bloquea el microcontrolador. Cambia el patrón y la velocidad desde las constantes.</p><pre class="code" id="sketch">const byte leds[] = {2,3,4,5,6,7,8,9,10,11};
 const byte N = sizeof(leds) / sizeof(leds[0]);
 const unsigned long intervalo = 350;
-byte posicion = 0;
+int posicion = 0;
 int sentido = 1;
 unsigned long anterior = 0;
 
